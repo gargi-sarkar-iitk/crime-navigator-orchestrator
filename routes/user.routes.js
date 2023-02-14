@@ -3,13 +3,12 @@ const { verifyToken } = require("../middleware/verifyToken");
 const {
   verifyRoleAndPermission,
 } = require("../middleware/verifyRoleAndPermission");
-const { getProfile } = require("../controller/user.controller");
+const { getProfile, registerUser } = require("../controller/user.controller");
 
-router.post("/user/register", verifyToken, verifyRoleAndPermission);
 router.get(
   "/user/profile",
-  [verifyToken, verifyRoleAndPermission("user", "DASHBOARD", "read")],
+  [verifyToken, verifyRoleAndPermission("PROFILE", "read")],
   getProfile
 );
-
+router.post("/user/register", verifyToken, registerUser);
 module.exports = router;

@@ -4,22 +4,23 @@ const userRoutes = require("./routes/user.routes");
 // const adminRoutes = require("./routes/admin.routes");
 const app = express();
 require("dotenv").config();
-// const db = require("./models");
-// const dbConfig = require("./config/db.config");
+const db = require("./model/index");
 
-// db.mongoose
-//   .connect(`mongodb://${dbConfig.HOST}:${dbConfig.PORT}/${dbConfig.DB}`, {
-//     useNewUrlParser: true,
-//     useUnifiedTopology: true,
-//   })
-//   .then(() => {
-//     console.log("Successfully connect to MongoDB.");
-//     // initial();
-//   })
-//   .catch((err) => {
-//     console.error("Connection error", err);
-//     process.exit();
-//   });
+db.mongoose
+  .connect(
+    `mongodb://${process.env.DB_HOST}:${process.env.DB_PORT}/${process.env.DB_NAME}`,
+    {
+      useNewUrlParser: true,
+      useUnifiedTopology: true,
+    }
+  )
+  .then(() => {
+    console.log("Successfully connect to MongoDB.");
+  })
+  .catch((err) => {
+    console.error("Connection error", err);
+    process.exit();
+  });
 
 var corsOptions = {
   origin: "*",

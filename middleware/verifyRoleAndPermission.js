@@ -1,16 +1,16 @@
 const axios = require("axios").create();
-const verifyRoleAndPermission = (role, permission, type) => {
+const verifyRoleAndPermission = (permission, type) => {
   return async (req, res, next) => {
     let token = req.headers["x-access-token"];
 
     if (!token) {
       return res.status(403).send({ message: "No token provided!" });
     }
+
     axios
       .post(
         `${process.env.ROLES_BASE_URL}/checkPermission`,
         {
-          role: role,
           permission: permission,
           type: type,
         },
@@ -33,7 +33,7 @@ const verifyRoleAndPermission = (role, permission, type) => {
         return;
       })
       .catch((err) => {
-        res.send({ message: err.response.data.message });
+        res.send({ message: err?.response?.data?.message });
         return;
       });
   };
