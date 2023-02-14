@@ -3,6 +3,7 @@ const cors = require("cors");
 const userRoutes = require("./routes/user.routes");
 // const adminRoutes = require("./routes/admin.routes");
 const app = express();
+require("dotenv").config();
 // const db = require("./models");
 // const dbConfig = require("./config/db.config");
 

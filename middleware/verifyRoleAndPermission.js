@@ -8,7 +8,7 @@ const verifyRoleAndPermission = (role, permission, type) => {
     }
     axios
       .post(
-        "http://localhost:8081/checkPermission",
+        `${process.env.ROLES_BASE_URL}/checkPermission`,
         {
           role: role,
           permission: permission,
