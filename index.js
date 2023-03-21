@@ -16,11 +16,28 @@ db.mongoose
   )
   .then(() => {
     console.log("Successfully connect to MongoDB.");
+    // initial();
   })
   .catch((err) => {
     console.error("Connection error", err);
     process.exit();
   });
+
+// function initial() {
+//   Layer.estimatedDocumentCount((err, count) => {
+//     if (!err && count === 0) {
+//       new Layer({
+//         name: "user",
+//       }).save((err) => {
+//         if (err) {
+//           console.log("error", err);
+//         }
+
+//         console.log("added 'Layer' to Layers collection");
+//       });
+//     }
+//   });
+// }
 
 var corsOptions = {
   origin: "*",
