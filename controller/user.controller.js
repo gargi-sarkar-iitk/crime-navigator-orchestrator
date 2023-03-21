@@ -14,7 +14,6 @@ const createLayer = (req, res) => {
       res.status(404).send({ message: "User not found" });
       return;
     } else {
-      console.log(user);
       if (user.layers) {
         const newLayer = new Layer({
           title: req.body.title,
@@ -33,8 +32,7 @@ const createLayer = (req, res) => {
               res.status(500).send(err);
               return;
             }
-            console.log(savedUserInfo, "Saved Info");
-            if (savedUserInfo) res.status(200).send(savedUserInfo);
+            if (savedUserInfo) res.status(200).send(layerInfo);
             return;
           });
         });
@@ -56,7 +54,7 @@ const getAllLayers = (req, res) => {
 };
 
 const getLayer = (req, res) => {
-  Layer.find({ userId: req.userId, _id: req.body.layerId }).exec(
+  Layer.find({ userId: req.userId, _id: req.params.layerID }).exec(
     (err, layer) => {
       if (err) {
         res.status(500).send({ message: "Error finding a layer" });
@@ -72,15 +70,15 @@ const getLayer = (req, res) => {
 
 const updateLayer = (req, res) => {
   Layer.findOneAndUpdate(
-    { userId: req.userId, _id: req.body.layerId },
-    req.body.layer,
+    { userId: req.userId, _id: req.params.layerID },
+    {},
     { upsert: true },
     (err, layer) => {
       if (err) {
         res.status(500).send({ message: "Error finding a layer" });
         return;
       }
-      if (layer) {
+      if (layer?.length) {
         Object.assign(layer, req.body.layer);
         layer.save((err, layerInfo) => {
           if (err) {
@@ -92,6 +90,9 @@ const updateLayer = (req, res) => {
             return;
           }
         });
+      } else {
+        res.status(404).send({ message: "Layer not found!" });
+        return;
       }
     }
   );
@@ -99,7 +100,7 @@ const updateLayer = (req, res) => {
 
 const deleteLayer = (req, res) => {
   Layer.findOneAndRemove(
-    { userId: req.userId, _id: req.body.layerId },
+    { userId: req.userId, _id: req.params.layerID },
     (err, data) => {
       if (err) {
         res.status(500).send({
