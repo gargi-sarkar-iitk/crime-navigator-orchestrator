@@ -96,7 +96,8 @@ const updateLayer = (req, res) => {
         return;
       }
       if (layer) {
-        Object.assign(layer, req.body.layer);
+        updateLayerData(layer, req.body.layer);
+
         layer.save((err, layerInfo) => {
           if (err) {
             res.status(500).send({ message: "Error updating a layer" });
@@ -168,6 +169,59 @@ const registerUser = (req, res) => {
       });
     }
   });
+};
+
+const updateLayerData = (existingLayer, newLayer) => {
+  const currentSelectedItems = JSON.parse(
+    JSON.stringify(existingLayer.selectedItems)
+  );
+  if (newLayer.action == 1) {
+    newLayer.selectedItems = appendSelectedItems(
+      currentSelectedItems,
+      newLayer.selectedItems
+    );
+  } else {
+    newLayer.selectedItems = removeSelectedItems(
+      currentSelectedItems,
+      newLayer.selectedItems
+    );
+  }
+
+  return Object.assign(existingLayer, newLayer);
+};
+
+const appendSelectedItems = (a, b) => {
+  const arr = a.concat(b);
+  let uniqueArr = arr.filter((obj, index, self) => {
+    return (
+      index ===
+      self.findIndex(
+        (t) => t.tid === obj.tid && t.tnid === obj.tnid && t.stnid === obj.stnid
+      )
+    );
+  });
+  return uniqueArr;
+};
+
+const removeSelectedItems = (a, b) => {
+  b.forEach((belem) => {
+    const index = a.findIndex((aelem) => {
+      if (belem.stnid) {
+        return (
+          aelem.tid === belem.tid &&
+          aelem.tnid === belem.tnid &&
+          aelem.stnid === belem.stnid
+        );
+      } else {
+        return aelem.tid === belem.tid && aelem.tnid === belem.tnid;
+      }
+    });
+    if (index >= 0) {
+      a.splice(index, 1);
+    }
+  });
+
+  return a;
 };
 
 module.exports = {
