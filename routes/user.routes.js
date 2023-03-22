@@ -19,29 +19,29 @@ router.get(
   getProfile
 );
 router.post(
-  "/layers/create",
+  "/user/layers/create",
   [verifyToken, verifyRoleAndPermission("LAYER", "write")],
   createLayer
 );
 router.get(
-  "/layers/all",
+  "/user/layers/all",
   [verifyToken, verifyRoleAndPermission("LAYER", "read")],
   getAllLayers
 );
 
 router.get(
-  "/layers/:layerID",
+  "/user/layers/:layerID",
   [verifyToken, verifyRoleAndPermission("LAYER", "read")],
   getLayer
 );
 
 router.put(
-  "/layers/:layerID/update",
+  "/user/layers/:layerID/update",
   [verifyToken, verifyRoleAndPermission("LAYER", "update")],
   updateLayer
 );
 router.put(
-  "/layers/:layerID/delete",
+  "/user/layers/:layerID/delete",
   [verifyToken, verifyRoleAndPermission("LAYER", "delete")],
   deleteLayer
 );

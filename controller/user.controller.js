@@ -4,6 +4,7 @@ const Layer = db.layers;
 
 const getProfile = (req, res) => {
   res.status(200).send({
+    success: true,
     userId: req.userId,
   });
 };
@@ -26,13 +27,19 @@ const createLayer = (req, res) => {
             res.status(500).send({ message: "Error saving a layer" });
             return;
           }
+          delete layerInfo._id;
           user.layers.push(layerInfo);
+          const newLayerInfo = JSON.parse(JSON.stringify(layerInfo));
+          delete newLayerInfo._id;
           user.save((err, savedUserInfo) => {
             if (err) {
               res.status(500).send(err);
               return;
             }
-            if (savedUserInfo) res.status(200).send(layerInfo);
+            if (savedUserInfo)
+              res
+                .status(200)
+                .send(Object.assign(newLayerInfo, { success: true }));
             return;
           });
         });
@@ -46,39 +53,49 @@ const getAllLayers = (req, res) => {
       res.status(500).send({ message: "Error finding layers" });
       return;
     }
+    const newLayers = JSON.parse(JSON.stringify(layers));
+    newLayers.map((layer) => delete layer._id);
     res.status(200).send({
-      layers,
+      success: true,
+      newLayers,
     });
     return;
   });
 };
 
 const getLayer = (req, res) => {
-  Layer.find({ userId: req.userId, _id: req.params.layerID }).exec(
+  Layer.find({ userId: req.userId, layerID: req.params.layerID }).exec(
     (err, layer) => {
       if (err) {
         res.status(500).send({ message: "Error finding a layer" });
         return;
       }
-      res.status(200).send({
-        layer,
+      if (layer && layer.length) {
+        const newLayer = JSON.parse(JSON.stringify(layer[0]));
+        delete newLayer._id;
+        res.status(200).send({
+          success: true,
+          layer: newLayer,
+        });
+        return;
+      }
+      res.status(404).send({
+        message: "Layer not found",
       });
-      return;
     }
   );
 };
 
 const updateLayer = (req, res) => {
   Layer.findOneAndUpdate(
-    { userId: req.userId, _id: req.params.layerID },
+    { userId: req.userId, layerID: req.params.layerID },
     {},
-    { upsert: true },
     (err, layer) => {
       if (err) {
         res.status(500).send({ message: "Error finding a layer" });
         return;
       }
-      if (layer?.length) {
+      if (layer) {
         Object.assign(layer, req.body.layer);
         layer.save((err, layerInfo) => {
           if (err) {
@@ -86,7 +103,7 @@ const updateLayer = (req, res) => {
             return;
           }
           if (layerInfo) {
-            res.status(200).send(layerInfo);
+            res.status(200).send(Object.assign(layerInfo, { success: true }));
             return;
           }
         });
@@ -100,7 +117,7 @@ const updateLayer = (req, res) => {
 
 const deleteLayer = (req, res) => {
   Layer.findOneAndRemove(
-    { userId: req.userId, _id: req.params.layerID },
+    { userId: req.userId, layerID: req.params.layerID },
     (err, data) => {
       if (err) {
         res.status(500).send({
@@ -110,6 +127,7 @@ const deleteLayer = (req, res) => {
       }
       if (data) {
         res.status(200).send({
+          success: true,
           message: "Layer deleted..!",
         });
         return;
