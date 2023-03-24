@@ -7,5 +7,7 @@ db.mongoose = mongoose;
 
 db.user = require("./user.model");
 db.layers = require("./layers.model");
+db.validationData = require("./validationData");
+db.crimepaths = require("./crimePaths");
 
 module.exports = db;

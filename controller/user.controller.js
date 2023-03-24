@@ -9,58 +9,84 @@ const getProfile = (req, res) => {
   });
 };
 
-const createLayer = (req, res) => {
-  User.findOne({ userId: req.userId }).exec((err, user) => {
+const registerUser = (req, res) => {
+  User.findOne({
+    userId: req.userId,
+  }).exec((err, user) => {
     if (err) {
-      res.status(404).send({ message: "User not found" });
-      return;
-    } else {
-      if (user.layers) {
-        const newLayer = new Layer({
-          title: req.body.title,
-          description: req.body.description,
-          selectedItems: req.body.selectedItems,
-          userId: user.userId,
-        });
-        newLayer.save((err, layerInfo) => {
-          if (err) {
-            res.status(500).send({ message: "Error saving a layer" });
-            return;
-          }
-          delete layerInfo._id;
-          user.layers.push(layerInfo);
-          const newLayerInfo = JSON.parse(JSON.stringify(layerInfo));
-          delete newLayerInfo._id;
-          user.save((err, savedUserInfo) => {
-            if (err) {
-              res.status(500).send(err);
-              return;
-            }
-            if (savedUserInfo)
-              res
-                .status(200)
-                .send(Object.assign(newLayerInfo, { success: true }));
-            return;
+      res.status(500).send({
+        message: err,
+      });
+    }
+    if (!user) {
+      const newUser = new User({
+        userId: req.userId,
+      });
+      newUser.save((err, user) => {
+        if (err) {
+          res.status(500).send({
+            message: err,
           });
-        });
-      }
+        }
+        if (user) {
+          res.status(200).send({
+            status: true,
+            message: "Registered",
+          });
+        }
+      });
     }
   });
 };
-const getAllLayers = (req, res) => {
-  Layer.find({ userId: req.userId }).exec((err, layers) => {
-    if (err) {
-      res.status(500).send({ message: "Error finding layers" });
+
+const createLayer = async (req, res) => {
+  try {
+    const user = await User.findOne({ userId: req.userId });
+    if (!user) {
+      res.status(404).send({ message: "User not found" });
       return;
     }
-    const newLayers = JSON.parse(JSON.stringify(layers));
-    newLayers.map((layer) => delete layer._id);
-    res.status(200).send({
-      success: true,
-      newLayers,
+    if (user.layers) {
+      const newLayer = new Layer({
+        title: req.body.title,
+        description: req.body.description,
+        selectedItems: req.body.selectedItems,
+        userId: user.userId,
+      });
+      const savedLayer = await newLayer.save();
+      delete savedLayer._id;
+      user.layers.push(savedLayer);
+      const newLayerInfo = JSON.parse(JSON.stringify(savedLayer));
+      delete newLayerInfo._id;
+      const savedUserInfo = await user.save();
+      if (savedUserInfo) {
+        res.status(200).send(Object.assign(newLayerInfo, { success: true }));
+        return;
+      }
+    }
+  } catch (err) {
+    res.status(500).send({ message: err });
+  }
+};
+
+const getAllLayers = (req, res) => {
+  const { page = 1, limit = 10 } = req.query;
+  Layer.find({ userId: req.userId })
+    .limit(limit * 1)
+    .skip((page - 1) * limit)
+    .exec((err, layers) => {
+      if (err) {
+        res.status(500).send({ message: "Error finding layers" });
+        return;
+      }
+      const newLayers = JSON.parse(JSON.stringify(layers));
+      newLayers.map((layer) => delete layer._id);
+      res.status(200).send({
+        success: true,
+        newLayers,
+      });
+      return;
     });
-    return;
-  });
 };
 
 const getLayer = (req, res) => {
@@ -139,36 +165,6 @@ const deleteLayer = (req, res) => {
       }
     }
   );
-};
-
-const registerUser = (req, res) => {
-  User.findOne({
-    userId: req.userId,
-  }).exec((err, user) => {
-    if (err) {
-      res.status(500).send({
-        message: err,
-      });
-    }
-    if (!user) {
-      const newUser = new User({
-        userId: req.userId,
-      });
-      newUser.save((err, user) => {
-        if (err) {
-          res.status(500).send({
-            message: err,
-          });
-        }
-        if (user) {
-          res.status(200).send({
-            status: true,
-            message: "Registered",
-          });
-        }
-      });
-    }
-  });
 };
 
 const updateLayerData = (existingLayer, newLayer) => {
