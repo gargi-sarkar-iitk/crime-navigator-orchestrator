@@ -78,7 +78,9 @@ const getAllLayers = (req, res) => {
     .skip((page - 1) * limit)
     .exec((err, layers) => {
       if (err) {
-        res.status(500).send({ message: "Error finding layers" });
+        res
+          .status(500)
+          .send({ success: false, message: "Error finding layers" });
         return;
       }
       if (!layers.length) {
