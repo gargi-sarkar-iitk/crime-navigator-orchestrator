@@ -120,6 +120,7 @@ const getLayer = (req, res) => {
         return;
       }
       res.status(404).send({
+        success: false,
         message: "Layer not found",
       });
     }
