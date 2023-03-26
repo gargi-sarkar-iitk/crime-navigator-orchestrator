@@ -52,6 +52,8 @@ const createLayer = async (req, res) => {
         description: req.body.description,
         selectedItems: req.body.selectedItems,
         userId: user.userId,
+        createdAt: Date.now(),
+        updatedAt: Date.now(),
       });
       const savedLayer = await newLayer.save();
       delete savedLayer._id;
@@ -83,7 +85,7 @@ const getAllLayers = (req, res) => {
       newLayers.map((layer) => delete layer._id);
       res.status(200).send({
         success: true,
-        newLayers,
+        layersList: newLayers,
       });
       return;
     });
@@ -93,7 +95,9 @@ const getLayer = (req, res) => {
   Layer.find({ userId: req.userId, layerID: req.params.layerID }).exec(
     (err, layer) => {
       if (err) {
-        res.status(500).send({ message: "Error finding a layer" });
+        res
+          .status(200)
+          .send({ success: false, message: "Error finding a layer" });
         return;
       }
       if (layer && layer.length) {
@@ -123,7 +127,7 @@ const updateLayer = (req, res) => {
       }
       if (layer) {
         updateLayerData(layer, req.body.layer);
-
+        layer.updatedAt = Date.now();
         layer.save((err, layerInfo) => {
           if (err) {
             res.status(500).send({ message: "Error updating a layer" });

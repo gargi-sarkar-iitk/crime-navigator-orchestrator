@@ -11,6 +11,8 @@ const Layer = mongoose.model(
         required: true,
         unique: true,
       },
+      createdAt: String,
+      updatedAt: String,
       description: String,
       userId: String,
       selectedItems: Array,
