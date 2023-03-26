@@ -81,6 +81,14 @@ const getAllLayers = (req, res) => {
         res.status(500).send({ message: "Error finding layers" });
         return;
       }
+      if (!layers.length) {
+        res.send(200).message({
+          success: false,
+          layersList: [],
+          message: "No layers found!",
+        });
+        return;
+      }
       const newLayers = JSON.parse(JSON.stringify(layers));
       newLayers.map((layer) => delete layer._id);
       res.status(200).send({
