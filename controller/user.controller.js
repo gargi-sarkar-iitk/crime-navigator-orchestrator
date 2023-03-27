@@ -48,9 +48,9 @@ const createLayer = async (req, res) => {
     }
     if (user.layers) {
       const newLayer = new Layer({
-        title: req.body.title,
-        description: req.body.description,
-        selectedItems: req.body.selectedItems,
+        title: req.body.title || "",
+        description: req.body.description || "",
+        selectedItems: req.body.selectedItems || [],
         userId: user.userId,
         createdAt: Date.now(),
         updatedAt: Date.now(),
@@ -138,6 +138,8 @@ const updateLayer = (req, res) => {
       }
       if (layer) {
         updateLayerData(layer, req.body.layer);
+        layer.title = req.body.layer.title;
+        layer.description = req.body.layer.description;
         layer.updatedAt = Date.now();
         layer.save((err, layerInfo) => {
           if (err) {
