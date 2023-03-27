@@ -185,19 +185,21 @@ const deleteLayer = (req, res) => {
 };
 
 const updateLayerData = (existingLayer, newLayer) => {
-  const currentSelectedItems = JSON.parse(
-    JSON.stringify(existingLayer.selectedItems)
-  );
-  if (newLayer.action == 1) {
-    newLayer.selectedItems = appendSelectedItems(
-      currentSelectedItems,
-      newLayer.selectedItems
+  if (existingLayer?.selectedItems && existingLayer?.selectedItems?.length) {
+    const currentSelectedItems = JSON.parse(
+      JSON.stringify(existingLayer.selectedItems)
     );
-  } else {
-    newLayer.selectedItems = removeSelectedItems(
-      currentSelectedItems,
-      newLayer.selectedItems
-    );
+    if (newLayer.action == 1) {
+      newLayer.selectedItems = appendSelectedItems(
+        currentSelectedItems,
+        newLayer.selectedItems
+      );
+    } else {
+      newLayer.selectedItems = removeSelectedItems(
+        currentSelectedItems,
+        newLayer.selectedItems
+      );
+    }
   }
 
   return Object.assign(existingLayer, newLayer);
