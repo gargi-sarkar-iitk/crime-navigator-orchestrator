@@ -205,6 +205,7 @@ const updateLayerData = (existingLayer, newLayer) => {
     const currentSelectedItems = JSON.parse(
       JSON.stringify(existingLayer.selectedItems)
     );
+    if (!newLayer.selectedItems) return;
     if (newLayer.action == 1) {
       newLayer.selectedItems = appendSelectedItems(
         currentSelectedItems,
