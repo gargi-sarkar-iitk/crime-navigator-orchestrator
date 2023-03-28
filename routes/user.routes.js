@@ -8,6 +8,7 @@ const {
   verifyRoleAndPermission,
 } = require("../middleware/verifyRoleAndPermission");
 const {
+  checkUser,
   getProfile,
   registerUser,
   createLayer,
@@ -18,6 +19,8 @@ const {
 } = require("../controller/user.controller");
 
 const { searchItems } = require("../controller/search.controller");
+
+router.get("/user/checkUser", verifyToken, checkUser);
 
 router.get(
   "/user/profile",

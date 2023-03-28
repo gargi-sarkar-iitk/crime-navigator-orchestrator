@@ -8,6 +8,22 @@ const getProfile = (req, res) => {
     userId: req.userId,
   });
 };
+const checkUser = (req, res) => {
+  User.find({ userId: req.userId }).exec((err, response) => {
+    if (err) {
+      res.status(200).send({
+        success: false,
+        message: "User not found in Database",
+      });
+      return;
+    }
+    res.status(200).send({
+      success: true,
+      message: "User is present in DB",
+    });
+    return;
+  });
+};
 
 const registerUser = (req, res) => {
   User.findOne({
@@ -138,8 +154,8 @@ const updateLayer = (req, res) => {
       }
       if (layer) {
         updateLayerData(layer, req.body.layer);
-        layer.title = req.body.layer.title;
-        layer.description = req.body.layer.description;
+        // layer.title = req.body.layer.title;
+        // layer.description = req.body.layer.description;
         layer.updatedAt = Date.now();
         layer.save((err, layerInfo) => {
           if (err) {
@@ -207,14 +223,16 @@ const updateLayerData = (existingLayer, newLayer) => {
 
 const appendSelectedItems = (a, b) => {
   const arr = a.concat(b);
+
   let uniqueArr = arr.filter((obj, index, self) => {
-    return (
+    const result =
       index ===
       self.findIndex(
         (t) => t.tid === obj.tid && t.tnid === obj.tnid && t.stnid === obj.stnid
-      )
-    );
+      );
+    return result;
   });
+
   return uniqueArr;
 };
 
@@ -241,6 +259,7 @@ const removeSelectedItems = (a, b) => {
 
 module.exports = {
   registerUser,
+  checkUser,
   getProfile,
   createLayer,
   getAllLayers,
