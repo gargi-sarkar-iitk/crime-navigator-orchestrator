@@ -154,8 +154,6 @@ const updateLayer = (req, res) => {
       }
       if (layer) {
         updateLayerData(layer, req.body.layer);
-        // layer.title = req.body.layer.title;
-        // layer.description = req.body.layer.description;
         layer.updatedAt = Date.now();
         layer.save((err, layerInfo) => {
           if (err) {
@@ -223,18 +221,20 @@ const updateLayerData = (existingLayer, newLayer) => {
 };
 
 const appendSelectedItems = (a, b) => {
-  const arr = a.concat(b);
-
-  let uniqueArr = arr.filter((obj, index, self) => {
-    const result =
-      index ===
-      self.findIndex(
-        (t) => t.tid === obj.tid && t.tnid === obj.tnid && t.stnid === obj.stnid
-      );
-    return result;
+  b.forEach((bItem) => {
+    let found = a.find(
+      (aItem) =>
+        aItem.tid === bItem.tid &&
+        aItem.tnid === bItem.tnid &&
+        aItem.stnid === bItem.stnid
+    );
+    if (found) {
+      found = Object.assign(found, bItem);
+    } else {
+      a.push(bItem);
+    }
   });
-
-  return uniqueArr;
+  return a;
 };
 
 const removeSelectedItems = (a, b) => {
