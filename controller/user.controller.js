@@ -100,7 +100,7 @@ const getAllLayers = (req, res) => {
         return;
       }
       if (!layers.length) {
-        res.send(200).message({
+        res.status(200).send({
           success: false,
           layersList: [],
           message: "No layers found!",

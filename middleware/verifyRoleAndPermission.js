@@ -33,7 +33,7 @@ const verifyRoleAndPermission = (permission, type) => {
         return;
       })
       .catch((err) => {
-        res.send({ message: err?.response?.data?.message });
+        res.status(500).send({ message: "ROLES AND PERMISSION is DOWN" });
         return;
       });
   };
