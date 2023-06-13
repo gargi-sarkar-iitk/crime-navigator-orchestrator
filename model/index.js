@@ -9,5 +9,8 @@ db.user = require("./user.model");
 db.layers = require("./layers.model");
 db.validationData = require("./validationData");
 db.crimepaths = require("./crimePaths");
+db.tactics = require("./tacticData");
+db.technique = require("./techniqueData");
+db.subTechnique = require("./subTechniqueData");
 
 module.exports = db;

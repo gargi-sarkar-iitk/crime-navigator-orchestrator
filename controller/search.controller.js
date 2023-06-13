@@ -1,6 +1,9 @@
 const db = require("../model/index");
 const validationData = db.validationData;
 const crimePaths = db.crimepaths;
+const subTechniques = db.subTechnique;
+const techniques = db.technique;
+const navDummy = require("../model/navigator-data");
 
 const searchItems = async (req, res) => {
   await crimePaths
@@ -56,4 +59,67 @@ const getValidationResults = async (hashMap, path) => {
   });
 };
 
-module.exports = { searchItems };
+const searchSubtechniqe = async (req, res) => {
+  // await subTechniques
+  //   .find({
+  //     title: {
+  //       $regex: `${req.params.searchItem}`,
+  //       $options: "i",
+  //     },
+  //   })
+  //   .then((searchResults) => {
+  //     res.send({
+  //       result: searchResults,
+  //     });
+  //   });
+  // const db = client.db("Orch");
+  await subTechniques
+    .aggregate([
+      {
+        $match: {
+          title: {
+            $regex: req.params.searchItem,
+            $options: "i",
+          },
+        },
+      },
+      {
+        $group: {
+          _id: "$parentID",
+          subtechniques: { $push: "$$ROOT" },
+        },
+      },
+    ])
+    .then((searchResults) => {
+      console.log("Result:", searchResults);
+      searchResults.forEach(async (searchResult) => {
+        const techniqueInfo = await getTechnique(searchResult._id);
+        searchResult.title = techniqueInfo.title;
+      });
+      res.send({
+        result: searchResults,
+      });
+    })
+    .catch((err) => {
+      console.log("Error executing MongoDB query:", err);
+    });
+};
+
+const getTechnique = async (techniqueId) => {
+  await techniques
+    .find({
+      _id: techniqueId,
+    })
+    .then((technique) => {
+      return technique;
+    });
+};
+
+const searchSubtechniqeDummy = (req, res) => {
+  res.status(200).send({
+    success: true,
+    ...navDummy,
+  });
+};
+
+module.exports = { searchItems, searchSubtechniqe, searchSubtechniqeDummy };

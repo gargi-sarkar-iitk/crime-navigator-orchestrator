@@ -1,6 +1,9 @@
 const db = require("../model/");
 const validationData = db.validationData;
 const crimePaths = db.crimepaths;
+const tacticData = db.tactics;
+const techniqueData = db.technique;
+const subTechnique = db.subTechnique;
 const router = require("express").Router();
 const { v4: uuidv4 } = require("uuid");
 const { verifyToken } = require("../middleware/verifyToken");
@@ -18,7 +21,11 @@ const {
   deleteLayer,
 } = require("../controller/user.controller");
 
-const { searchItems } = require("../controller/search.controller");
+const {
+  searchItems,
+  searchSubtechniqe,
+  searchSubtechniqeDummy,
+} = require("../controller/search.controller");
 
 router.get("/user/checkUser", verifyToken, checkUser);
 
@@ -56,9 +63,21 @@ router.put(
 );
 
 router.get(
-  "/user/search/:searchItem",
+  "/user/validation/search/:searchItem",
   [verifyToken, verifyRoleAndPermission("SEARCH", "read")],
   searchItems
+);
+
+router.get(
+  "/user/navigation/search/:searchItem",
+  [verifyToken, verifyRoleAndPermission("SEARCH", "read")],
+  searchSubtechniqe
+);
+
+router.get(
+  "/user/navigation/dummy/search/:searchItem",
+  [verifyToken, verifyRoleAndPermission("SEARCH", "read")],
+  searchSubtechniqeDummy
 );
 
 router.post("/user/register", verifyToken, registerUser);
@@ -122,4 +141,62 @@ const createValidations = (nav, pathInfo) => {
     }
   });
 };
+
+router.post("/appendNavigationData", (req, res) => {
+  req.body.navData.forEach((nav) => {
+    createTactics(nav).then((tacticResult) => {
+      console.log("TacticResult:: ", tacticResult);
+      nav.techniques.forEach((technique) => {
+        technique.parentID = tacticResult._id;
+        createTechniques(technique).then((techniqueResult) => {
+          console.log("Techniqueresult:: ", techniqueResult);
+          if (technique?.subtechniques?.length) {
+            technique.subtechniques.forEach((subTechnique) => {
+              subTechnique.parentID = techniqueResult._id;
+              createSubtechnique(subTechnique).then((subTechniqueResult) => {
+                console.log("SubtechniqueResult:: ", subTechniqueResult);
+              });
+            });
+          }
+        });
+      });
+    });
+  });
+});
+
+const createTactics = (navData) => {
+  return new Promise((resolve, reject) => {
+    resolve(
+      new tacticData({
+        title: navData.title,
+        desc: navData.desc,
+      }).save()
+    );
+  });
+};
+
+const createTechniques = (technique) => {
+  return new Promise((resolve, reject) => {
+    resolve(
+      new techniqueData({
+        title: technique.title,
+        id: technique.id,
+        parentID: technique.parentID,
+      }).save()
+    );
+  });
+};
+
+const createSubtechnique = (subtechnique) => {
+  return new Promise((resolve, reject) => {
+    resolve(
+      new subTechnique({
+        title: subtechnique.title,
+        id: subtechnique.id,
+        parentID: subtechnique.parentID,
+      }).save()
+    );
+  });
+};
+
 module.exports = router;
