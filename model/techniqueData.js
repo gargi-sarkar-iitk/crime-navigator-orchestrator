@@ -6,6 +6,7 @@ const techniqueData = mongoose.model(
     title: String,
     id: String,
     parentID: String,
+    subtechniques: Array,
   })
 );
 

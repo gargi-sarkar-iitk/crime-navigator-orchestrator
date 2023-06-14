@@ -1,7 +1,7 @@
 const mongoose = require("mongoose");
 
 const subTechniqueData = mongoose.model(
-  "subTechniques",
+  "SubTechniques",
   new mongoose.Schema({
     title: String,
     id: String,

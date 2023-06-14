@@ -23,7 +23,8 @@ const {
 
 const {
   searchItems,
-  searchSubtechniqe,
+  searchTechnique,
+  searchSubTechnique,
   searchSubtechniqeDummy,
 } = require("../controller/search.controller");
 
@@ -71,7 +72,8 @@ router.get(
 router.get(
   "/user/navigation/search/:searchItem",
   [verifyToken, verifyRoleAndPermission("SEARCH", "read")],
-  searchSubtechniqe
+  searchTechnique,
+  searchSubTechnique
 );
 
 router.get(
@@ -155,6 +157,10 @@ router.post("/appendNavigationData", (req, res) => {
               subTechnique.parentID = techniqueResult._id;
               createSubtechnique(subTechnique).then((subTechniqueResult) => {
                 console.log("SubtechniqueResult:: ", subTechniqueResult);
+                res.send({
+                  success: true,
+                  message: "Data successfully added!",
+                });
               });
             });
           }
@@ -182,6 +188,7 @@ const createTechniques = (technique) => {
         title: technique.title,
         id: technique.id,
         parentID: technique.parentID,
+        subtechniques: technique.subtechniques,
       }).save()
     );
   });

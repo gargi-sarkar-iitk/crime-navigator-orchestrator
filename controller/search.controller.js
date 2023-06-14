@@ -3,6 +3,7 @@ const validationData = db.validationData;
 const crimePaths = db.crimepaths;
 const subTechniques = db.subTechnique;
 const techniques = db.technique;
+const tactics = db.tactics;
 const navDummy = require("../model/navigator-data");
 
 const searchItems = async (req, res) => {
@@ -59,26 +60,78 @@ const getValidationResults = async (hashMap, path) => {
   });
 };
 
-const searchSubtechniqe = async (req, res) => {
-  // await subTechniques
-  //   .find({
-  //     title: {
-  //       $regex: `${req.params.searchItem}`,
-  //       $options: "i",
-  //     },
-  //   })
-  //   .then((searchResults) => {
-  //     res.send({
-  //       result: searchResults,
-  //     });
-  //   });
-  // const db = client.db("Orch");
+// const searchNavigation = async (req, res) => {
+//   const technique = searchTechnique(req.params.searchItem, res);
+//   const subtechnique = searchSubTechnique(req.params.searchItem, res);
+// };
+
+const searchTechnique = (req, res, next) => {
+  techniques
+    // .find({
+    //   title: {
+    //     $regex: searchItem,
+    //     $options: "i",
+    //   },
+    // })
+    .aggregate([
+      {
+        $match: {
+          title: {
+            $regex: `${req.params.searchItem}`,
+            $options: "i",
+          },
+        },
+      },
+      {
+        $group: {
+          _id: "$parentID",
+          techniques: { $push: "$$ROOT" },
+        },
+      },
+    ])
+    .then((results) => {
+      processTechniqueResult(results).then((finalResult) => {
+        if (!finalResult.length) {
+          next();
+          return;
+        }
+        res.status(200).send({
+          success: true,
+          result: finalResult,
+        });
+      });
+    });
+};
+
+const processTechniqueResult = (results) => {
+  const promises = [];
+  results.map(async (result) => {
+    promises.push(
+      new Promise(async (resolve, reject) => {
+        await tactics
+          .findOne({
+            _id: result._id,
+          })
+          .then((tacticResult) => {
+            let newObj = Object.assign(JSON.parse(JSON.stringify(result)), {
+              title: tacticResult.title,
+              desc: tacticResult.desc,
+            });
+            resolve(newObj);
+          });
+      })
+    );
+  });
+  return Promise.all(promises);
+};
+
+const searchSubTechnique = async (req, res, next) => {
   await subTechniques
     .aggregate([
       {
         $match: {
           title: {
-            $regex: req.params.searchItem,
+            $regex: `${req.params.searchItem}`,
             $options: "i",
           },
         },
@@ -91,13 +144,17 @@ const searchSubtechniqe = async (req, res) => {
       },
     ])
     .then((searchResults) => {
-      console.log("Result:", searchResults);
-      searchResults.forEach(async (searchResult) => {
-        const techniqueInfo = await getTechnique(searchResult._id);
-        searchResult.title = techniqueInfo.title;
-      });
-      res.send({
-        result: searchResults,
+      processSubtechniqueResult(searchResults).then((data) => {
+        if (!data.length) {
+          res.status(200).send({
+            message: "No result",
+          });
+          return;
+        }
+        res.status(200).send({
+          success: true,
+          result: data,
+        });
       });
     })
     .catch((err) => {
@@ -105,14 +162,39 @@ const searchSubtechniqe = async (req, res) => {
     });
 };
 
-const getTechnique = async (techniqueId) => {
-  await techniques
-    .find({
-      _id: techniqueId,
-    })
-    .then((technique) => {
-      return technique;
-    });
+const processSubtechniqueResult = (searchResults) => {
+  const promises = [];
+  searchResults.map(async (searchResult) => {
+    promises.push(
+      new Promise(async (resolve, reject) => {
+        await techniques
+          .findOne({
+            _id: searchResult._id,
+          })
+          .then(async (technique) => {
+            await tactics
+              .findOne({
+                _id: technique.parentID,
+              })
+              .then((tacticResult) => {
+                Object.assign(searchResult, {
+                  title: technique.title,
+                  id: technique.id,
+                  parentID: technique.parentID,
+                });
+                searchResult = {
+                  title: tacticResult.title,
+                  desc: tacticResult.desc,
+                  techniques: [searchResult],
+                };
+                resolve(searchResult);
+              });
+          });
+        //
+      })
+    );
+  });
+  return Promise.all(promises);
 };
 
 const searchSubtechniqeDummy = (req, res) => {
@@ -122,4 +204,9 @@ const searchSubtechniqeDummy = (req, res) => {
   });
 };
 
-module.exports = { searchItems, searchSubtechniqe, searchSubtechniqeDummy };
+module.exports = {
+  searchItems,
+  searchTechnique,
+  searchSubTechnique,
+  searchSubtechniqeDummy,
+};
