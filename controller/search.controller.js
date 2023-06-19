@@ -4,6 +4,7 @@ const crimePaths = db.crimepaths;
 const subTechniques = db.subTechnique;
 const techniques = db.technique;
 const tactics = db.tactics;
+const Typo = require("typo-js");
 const navDummy = require("../model/navigator-data");
 
 const searchItems = async (req, res) => {
@@ -60,24 +61,13 @@ const getValidationResults = async (hashMap, path) => {
   });
 };
 
-// const searchNavigation = async (req, res) => {
-//   const technique = searchTechnique(req.params.searchItem, res);
-//   const subtechnique = searchSubTechnique(req.params.searchItem, res);
-// };
-
 const searchTechnique = (req, res, next) => {
   techniques
-    // .find({
-    //   title: {
-    //     $regex: searchItem,
-    //     $options: "i",
-    //   },
-    // })
     .aggregate([
       {
         $match: {
           title: {
-            $regex: `${req.params.searchItem}`,
+            $regex: req.body.searchItems.join("|"),
             $options: "i",
           },
         },
@@ -90,39 +80,35 @@ const searchTechnique = (req, res, next) => {
       },
     ])
     .then((results) => {
-      processTechniqueResult(results).then((finalResult) => {
+      processTechniqueResult(results).then(async (finalResult) => {
         if (!finalResult.length) {
           next();
           return;
         }
-        res.status(200).send({
-          success: true,
-          result: finalResult,
-        });
+        compareAgainstValidationData(finalResult, res);
       });
     });
 };
 
 const processTechniqueResult = (results) => {
   const promises = [];
-  results.map(async (result) => {
-    promises.push(
-      new Promise(async (resolve, reject) => {
-        await tactics
-          .findOne({
-            _id: result._id,
-          })
-          .then((tacticResult) => {
-            let newObj = Object.assign(JSON.parse(JSON.stringify(result)), {
-              title: tacticResult.title,
-              desc: tacticResult.desc,
-            });
-            resolve(newObj);
-          });
-      })
-    );
+  const mappingIDs = [];
+  results.map((result) => {
+    result.techniques.forEach((technique) => {
+      let stnid = [];
+      if (technique.subtechniques) {
+        technique.subtechniques.forEach((subs) => {
+          stnid.push(subs.id);
+        });
+      }
+      mappingIDs.push({
+        tid: technique.id[2] + technique.id[3],
+        tnid: technique.id,
+        stnid,
+      });
+    });
   });
-  return Promise.all(promises);
+  return Promise.all(mappingIDs);
 };
 
 const searchSubTechnique = async (req, res, next) => {
@@ -204,9 +190,95 @@ const searchSubtechniqeDummy = (req, res) => {
   });
 };
 
+const fuzzySearch = (req, res) => {
+  const dictionary = new Typo("en_US");
+  const suggestions = dictionary.suggest(req.params.searchItem);
+
+  res.send({
+    corrected: suggestions,
+  });
+};
+
+const compareAgainstValidationData = (searchedIDs, res) => {
+  crimePaths.find({}).then((paths) => {
+    generateScores(paths, searchedIDs).then((scores) => {
+      scores.sort((a, b) => b.score - a.score);
+      getMatchedValidationData(scores[0]).then((valData) => {
+        res.status(200).send({
+          success: true,
+          result: valData,
+        });
+      });
+    });
+  });
+};
+
+const generateScores = (paths, searchedIDs) => {
+  const promises = [];
+  let scores = [];
+  promises.push(
+    new Promise((resolve, reject) => {
+      paths.forEach((path) => {
+        searchedIDs.forEach((spath) => {
+          calcScore(path, spath).then((score) => {
+            if (score[0] > 0) {
+              scores.push({ score: score[0], id: path._id });
+              resolve(scores);
+            }
+          });
+        });
+      });
+    })
+  );
+  return Promise.all(promises);
+};
+
+const calcScore = (path, spath) => {
+  const promises = [];
+  score = 0;
+  promises.push(
+    new Promise((resolve, reject) => {
+      path.path.forEach((vpath) => {
+        if (spath.tid == vpath.tid) {
+          if (spath.tnid == vpath.tnid) {
+            console.log("spath", spath, vpath);
+            score += 1;
+            if (spath.stnid && vpath.stnid) {
+              spath.stnid.forEach((sStnid) => {
+                vpath.stnid.forEach((vStnid) => {
+                  if (vStnid == sStnid) {
+                    score += 1;
+                  }
+                });
+              });
+            }
+          }
+        }
+      });
+      resolve(score);
+    })
+  );
+  return Promise.all(promises);
+};
+
+const getMatchedValidationData = (scores) => {
+  const promises = scores.map(async (score) => {
+    console.log("SCOREx", score);
+    const validationData = await crimePaths.findOne({ _id: score.id });
+    const newData = {
+      validationData,
+      score: score.score,
+    };
+    return newData;
+  });
+
+  return Promise.all(promises);
+};
+
 module.exports = {
   searchItems,
   searchTechnique,
   searchSubTechnique,
   searchSubtechniqeDummy,
+  fuzzySearch,
 };
