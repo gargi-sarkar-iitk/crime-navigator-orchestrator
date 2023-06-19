@@ -66,10 +66,16 @@ const searchTechnique = (req, res, next) => {
     .aggregate([
       {
         $match: {
-          title: {
-            $regex: req.body.searchItems.join("|"),
-            $options: "i",
-          },
+          // title: {
+          //   $regex: req.body.searchItems.join("|"),
+          //   $options: "i",
+          // },
+          $or: req.body.searchItems.map((keyword) => ({
+            title: {
+              $regex: keyword,
+              $options: "i", // 'i' for case-insensitive search
+            },
+          })),
         },
       },
       {
@@ -116,10 +122,16 @@ const searchSubTechnique = async (req, res, next) => {
     .aggregate([
       {
         $match: {
-          title: {
-            $regex: `${req.params.searchItem}`,
-            $options: "i",
-          },
+          // title: {
+          //   $regex: req.body.searchItems.join("|"),
+          //   $options: "i",
+          // },
+          $and: req.body.searchItems.map((keyword) => ({
+            title: {
+              $regex: keyword,
+              $options: "i", // 'i' for case-insensitive search
+            },
+          })),
         },
       },
       {
@@ -137,10 +149,20 @@ const searchSubTechnique = async (req, res, next) => {
           });
           return;
         }
-        res.status(200).send({
-          success: true,
-          result: data,
+        // console.log("Search Results:: ", data);
+        processTechniqueResult(data).then(async (finalResult) => {
+          if (!finalResult.length) {
+            next();
+            return;
+          }
+          console.log("FINAL RESULT:: ", finalResult);
+          compareAgainstValidationData(finalResult, res);
         });
+        // compareAgainstValidationData(data, res);
+        // res.status(200).send({
+        //   success: true,
+        //   result: data,
+        // });
       });
     })
     .catch((err) => {
@@ -202,7 +224,8 @@ const fuzzySearch = (req, res) => {
 const compareAgainstValidationData = (searchedIDs, res) => {
   crimePaths.find({}).then((paths) => {
     generateScores(paths, searchedIDs).then((scores) => {
-      scores.sort((a, b) => b.score - a.score);
+      scores[0].sort((a, b) => b.score - a.score);
+      console.log("SORTED SCORES", scores);
       getMatchedValidationData(scores[0]).then((valData) => {
         res.status(200).send({
           success: true,
@@ -265,10 +288,10 @@ const getMatchedValidationData = (scores) => {
   const promises = scores.map(async (score) => {
     console.log("SCOREx", score);
     const validationData = await crimePaths.findOne({ _id: score.id });
-    const newData = {
-      validationData,
+    const newData = Object.assign(JSON.parse(JSON.stringify(validationData)), {
       score: score.score,
-    };
+    });
+
     return newData;
   });
 
