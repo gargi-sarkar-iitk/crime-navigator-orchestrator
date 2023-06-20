@@ -225,7 +225,6 @@ const compareAgainstValidationData = (searchedIDs, res) => {
   crimePaths.find({}).then((paths) => {
     generateScores(paths, searchedIDs).then((scores) => {
       scores[0].sort((a, b) => b.score - a.score);
-      console.log("SORTED SCORES", scores);
       getMatchedValidationData(scores[0]).then((valData) => {
         res.status(200).send({
           success: true,
@@ -264,7 +263,6 @@ const calcScore = (path, spath) => {
       path.path.forEach((vpath) => {
         if (spath.tid == vpath.tid) {
           if (spath.tnid == vpath.tnid) {
-            console.log("spath", spath, vpath);
             score += 1;
             if (spath.stnid && vpath.stnid) {
               spath.stnid.forEach((sStnid) => {
@@ -286,12 +284,16 @@ const calcScore = (path, spath) => {
 
 const getMatchedValidationData = (scores) => {
   const promises = scores.map(async (score) => {
-    console.log("SCOREx", score);
-    const validationData = await crimePaths.findOne({ _id: score.id });
-    const newData = Object.assign(JSON.parse(JSON.stringify(validationData)), {
-      score: score.score,
+    const paths = await crimePaths.findOne({ _id: score.id });
+    const result = await validationData.findOne({
+      uniqueID: paths.parentID,
     });
-
+    const newData = {
+      title: result.title,
+      desc: result.desc,
+      path: [paths],
+      score: score.score,
+    };
     return newData;
   });
 
