@@ -126,7 +126,7 @@ const searchSubTechnique = async (req, res, next) => {
           //   $regex: req.body.searchItems.join("|"),
           //   $options: "i",
           // },
-          $and: req.body.searchItems.map((keyword) => ({
+          $or: req.body.searchItems.map((keyword) => ({
             title: {
               $regex: keyword,
               $options: "i", // 'i' for case-insensitive search
@@ -224,6 +224,7 @@ const fuzzySearch = (req, res) => {
 const compareAgainstValidationData = (searchedIDs, res) => {
   crimePaths.find({}).then((paths) => {
     generateScores(paths, searchedIDs).then((scores) => {
+      console.log("Scores: ", scores);
       scores[0].sort((a, b) => b.score - a.score);
       getMatchedValidationData(scores[0]).then((valData) => {
         res.status(200).send({
@@ -237,14 +238,22 @@ const compareAgainstValidationData = (searchedIDs, res) => {
 
 const generateScores = (paths, searchedIDs) => {
   const promises = [];
-  let scores = [];
+  const scores = [];
+  console.log("Search IDs", searchedIDs);
   promises.push(
     new Promise((resolve, reject) => {
       paths.forEach((path) => {
         searchedIDs.forEach((spath) => {
           calcScore(path, spath).then((score) => {
             if (score[0] > 0) {
-              scores.push({ score: score[0], id: path._id });
+              const found = scores.find(
+                (score) => String(score.id) == String(path._id)
+              );
+
+              if (!found) {
+                scores.push({ score: score[0], id: path._id });
+              }
+              // console.log("SCORES: ", score, path._id);
               resolve(scores);
             }
           });
