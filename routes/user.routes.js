@@ -73,6 +73,7 @@ router.get(
 router.post(
   "/user/navigation/search",
   [verifyToken, verifyRoleAndPermission("SEARCH", "read")],
+  searchItems,
   searchTechnique,
   searchSubTechnique
 );

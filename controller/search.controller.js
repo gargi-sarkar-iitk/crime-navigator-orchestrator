@@ -7,18 +7,29 @@ const tactics = db.tactics;
 const Typo = require("typo-js");
 const navDummy = require("../model/navigator-data");
 
-const searchItems = async (req, res) => {
+const searchItems = async (req, res, next) => {
   await crimePaths
     .find({
-      title: {
-        $regex: `${req.params.searchItem}`,
-        $options: "i",
-      },
+      $or: req.body.searchItems.map((keyword) => ({
+        title: {
+          $regex: keyword,
+          $options: "i", // 'i' for case-insensitive search
+        },
+      })),
     })
     .then((searchResults) => {
+      console.log(searchResults, "SEARCH RESULTS");
+      if (!searchResults.length) {
+        next();
+        return;
+      }
       getCrimepathResults(searchResults).then((result) => {
         getValidationResults(result).then((final) => {
-          res.status(200).send(final);
+          res.status(200).send({
+            success: true,
+            result: final,
+          });
+          return;
         });
       });
 
