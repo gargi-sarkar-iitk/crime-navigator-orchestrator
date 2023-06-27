@@ -1,6 +1,10 @@
 const db = require("../model/");
+const axios = require("axios");
+const oui = require("oui");
 const User = db.user;
 const Layer = db.layers;
+const Handles = db.handles;
+const lookupHandles = db.lookupHandles;
 
 const getProfile = (req, res) => {
   res.status(200).send({
@@ -8,6 +12,7 @@ const getProfile = (req, res) => {
     userId: req.userId,
   });
 };
+
 const checkUser = (req, res) => {
   User.find({ userId: req.userId }).exec((err, response) => {
     if (err) {
@@ -261,6 +266,109 @@ const removeSelectedItems = (a, b) => {
   return a;
 };
 
+const getHandles = (req, res) => {
+  Handles.find({})
+    .then((handles) => {
+      res.status(200).send({
+        success: true,
+        handles,
+      });
+    })
+    .catch((e) => {
+      res.status(500).send({
+        success: false,
+        error: e,
+      });
+    });
+};
+
+const searchThirdPartyHandles = (req, res) => {
+  const handleName = req.body.Name;
+  const handleId = req.body.id;
+  const handleValue = req.body.value;
+
+  lookupHandles.findOne({ lookupKey: handleValue }).then((lookup) => {
+    if (lookup) {
+      res.send({
+        success: true,
+        data: lookup,
+      });
+    } else {
+      processThirdPartyAPI(handleName, handleId, handleValue).then(
+        (response) => {
+          if (!response) {
+            res.send({
+              success: false,
+              message: "No records found",
+            });
+            return;
+          }
+          new lookupHandles({
+            lookupType: handleName,
+            lookupId: handleId,
+            lookupValue: response,
+            lookupKey: handleValue,
+          })
+            .save()
+            .then((response) => {
+              res.send({
+                success: true,
+                data: response,
+              });
+            });
+        }
+      );
+    }
+  });
+};
+
+const processThirdPartyAPI = (handleName, handleId, handleValue) => {
+  switch (handleName) {
+    case "IP_ADDRESS": {
+      return new Promise(async (resolve, reject) => {
+        getIpAddressInfo(handleValue).then((response) => {
+          resolve(response);
+        });
+      });
+    }
+    case "MAC_ADDRESS": {
+      return new Promise(async (resolve, reject) => {
+        getMACInfo(handleValue).then((response) => {
+          resolve(response);
+        });
+      });
+    }
+    default:
+      return new Promise((resolve, reject) => {
+        resolve(0);
+      });
+  }
+};
+
+const getIpAddressInfo = (handleValue) => {
+  return new Promise((resolve, reject) => {
+    axios
+      .get(`https://geolocation-db.com/json/${handleValue}`)
+      .then((response) => {
+        resolve(response.data);
+        return;
+      })
+      .catch((error) => {
+        reject(error);
+        return;
+      });
+  });
+};
+
+const getMACInfo = async (macAddress) => {
+  const response = oui(macAddress);
+
+  if (response) {
+    return response.split("\n")[0];
+  }
+  return 0;
+};
+
 module.exports = {
   registerUser,
   checkUser,
@@ -270,4 +378,6 @@ module.exports = {
   getLayer,
   updateLayer,
   deleteLayer,
+  getHandles,
+  searchThirdPartyHandles,
 };

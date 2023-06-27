@@ -19,6 +19,8 @@ const {
   getLayer,
   updateLayer,
   deleteLayer,
+  getHandles,
+  searchThirdPartyHandles,
 } = require("../controller/user.controller");
 
 const {
@@ -56,7 +58,7 @@ router.put(
   [verifyToken, verifyRoleAndPermission("LAYER", "update")],
   updateLayer
 );
-router.put(
+router.delete(
   "/user/layers/:layerID/delete",
   [verifyToken, verifyRoleAndPermission("LAYER", "delete")],
   deleteLayer
@@ -80,6 +82,8 @@ router.get(
   searchSubtechniqeDummy
 );
 
+router.get("/user/handles", [verifyToken], getHandles);
+router.post("/user/handles/search", [verifyToken], searchThirdPartyHandles);
 router.post("/user/register", verifyToken, registerUser);
 
 // Only for Dev purpose //////////////////
