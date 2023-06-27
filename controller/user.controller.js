@@ -283,7 +283,7 @@ const getHandles = (req, res) => {
 };
 
 const searchThirdPartyHandles = (req, res) => {
-  const handleName = req.body.Name;
+  const handleName = req.body.name;
   const handleId = req.body.id;
   const handleValue = req.body.value;
 

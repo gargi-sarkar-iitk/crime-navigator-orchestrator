@@ -8,7 +8,7 @@ const Handle = mongoose.model(
         type: mongoose.Schema.Types.ObjectId,
         default: mongoose.Types.ObjectId,
       },
-      Name: String,
+      name: String,
       desc: String,
       title: String,
     },
