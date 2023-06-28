@@ -292,7 +292,7 @@ const searchThirdPartyHandles = (req, res) => {
     if (lookup) {
       res.send({
         success: true,
-        handles: [lookup],
+        ...lookup.toObject(),
       });
     } else {
       processThirdPartyAPI(handleName, handleId, handleValue).then(
@@ -314,7 +314,7 @@ const searchThirdPartyHandles = (req, res) => {
             .then((response) => {
               res.send({
                 success: true,
-                handles: [response],
+                ...response.toObject(),
               });
             });
         }
@@ -345,6 +345,9 @@ const saveHandlesInfo = (req, res) => {
             },
           },
         }).save((err, savedResponse) => {
+          layer.handles.push(savedResponse._id);
+          console.log("LAYER:: ", layer);
+          console.log();
           if (err) {
             console.log("Error saving");
             return;
