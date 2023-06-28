@@ -17,6 +17,7 @@ const handlesLookupInfo = new mongoose.model(
   "handlesLookupInfo",
   new mongoose.Schema({
     handleType: String,
+    layerID: String,
     handleInfo: handleInfo,
   })
 );

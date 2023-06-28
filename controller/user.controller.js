@@ -393,7 +393,7 @@ const getIpAddressInfo = (handleValue) => {
     axios
       .get(`http://ip-api.com/json/${handleValue}`)
       .then((response) => {
-        resolve(response.data.org);
+        resolve(response.data.isp);
         return;
       })
       .catch((error) => {
