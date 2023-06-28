@@ -291,7 +291,7 @@ const searchThirdPartyHandles = (req, res) => {
     if (lookup) {
       res.send({
         success: true,
-        data: lookup,
+        ...lookup.toObject(),
       });
     } else {
       processThirdPartyAPI(handleName, handleId, handleValue).then(
@@ -304,21 +304,34 @@ const searchThirdPartyHandles = (req, res) => {
             return;
           }
           new lookupHandles({
-            lookupType: handleName,
-            lookupId: handleId,
-            lookupValue: response,
-            lookupKey: handleValue,
+            handleType: handleName,
+            handleId: handleId,
+            handleValue: response,
+            handleKey: handleValue,
           })
             .save()
             .then((response) => {
               res.send({
                 success: true,
-                data: response,
+                ...response.toObject(),
               });
             });
         }
       );
     }
+  });
+};
+
+const saveHandlesInfo = (req, res) => {
+  let { layerID, handlesInfo } = req.body;
+  Layer.findOne({
+    layerID: layerID,
+  }).then((layer) => {
+    res.send({
+      success: true,
+      layer,
+      message: "Testing",
+    });
   });
 };
 
@@ -380,4 +393,5 @@ module.exports = {
   deleteLayer,
   getHandles,
   searchThirdPartyHandles,
+  saveHandlesInfo,
 };

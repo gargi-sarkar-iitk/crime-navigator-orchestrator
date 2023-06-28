@@ -4,10 +4,10 @@ const lookupHandles = mongoose.model(
   "lookupHandles",
   new mongoose.Schema(
     {
-      lookupType: String,
-      lookupId: String,
-      lookupValue: String,
-      lookupKey: String,
+      handleType: String,
+      handleId: String,
+      handleValue: String,
+      handleKey: String,
     },
     { versionKey: false }
   )

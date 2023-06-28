@@ -21,6 +21,7 @@ const {
   deleteLayer,
   getHandles,
   searchThirdPartyHandles,
+  saveHandlesInfo,
 } = require("../controller/user.controller");
 
 const {
@@ -84,6 +85,7 @@ router.get(
 
 router.get("/user/handles-list", [verifyToken], getHandles);
 router.post("/user/handles/search", [verifyToken], searchThirdPartyHandles);
+router.post("/user/handles-info/save", [verifyToken], saveHandlesInfo);
 router.post("/user/register", verifyToken, registerUser);
 
 // Only for Dev purpose //////////////////
