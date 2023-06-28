@@ -287,7 +287,7 @@ const searchThirdPartyHandles = (req, res) => {
   const handleId = req.body.id;
   const handleValue = req.body.value;
 
-  lookupHandles.findOne({ lookupKey: handleValue }).then((lookup) => {
+  lookupHandles.findOne({ handleKey: handleValue }).then((lookup) => {
     if (lookup) {
       res.send({
         success: true,
