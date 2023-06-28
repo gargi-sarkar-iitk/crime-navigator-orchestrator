@@ -24,7 +24,7 @@ const checkUser = (req, res) => {
     }
     res.status(200).send({
       success: true,
-      message: "User is present in DB",
+      message: "EMPTY",
     });
     return;
   });
@@ -108,7 +108,7 @@ const getAllLayers = (req, res) => {
         res.status(200).send({
           success: false,
           layersList: [],
-          message: "No layers found!",
+          message: "EMPTY",
         });
         return;
       }
@@ -142,7 +142,7 @@ const getLayer = (req, res) => {
       }
       res.status(200).send({
         success: false,
-        message: "Layer not found",
+        message: "EMPTY",
       });
     }
   );
@@ -171,7 +171,7 @@ const updateLayer = (req, res) => {
           }
         });
       } else {
-        res.status(404).send({ message: "Layer not found!" });
+        res.status(404).send({ message: "EMPTY" });
         return;
       }
     }
@@ -299,7 +299,7 @@ const searchThirdPartyHandles = (req, res) => {
           if (!response) {
             res.send({
               success: false,
-              message: "No records found",
+              message: "EMPTY",
             });
             return;
           }

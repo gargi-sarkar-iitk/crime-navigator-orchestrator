@@ -19,7 +19,6 @@ const searchItems = async (req, res) => {
           res.status(200).send(final);
         });
       });
-
       return;
     });
 };
@@ -91,7 +90,12 @@ const searchSubtechniqe = async (req, res) => {
       },
     ])
     .then((searchResults) => {
-      console.log("Result:", searchResults);
+      if (!searchResults) {
+        res.send({
+          success: false,
+          message: "EMPTY",
+        });
+      }
       searchResults.forEach(async (searchResult) => {
         const techniqueInfo = await getTechnique(searchResult._id);
         searchResult.title = techniqueInfo.title;
