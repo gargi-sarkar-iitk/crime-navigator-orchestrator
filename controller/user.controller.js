@@ -5,6 +5,7 @@ const User = db.user;
 const Layer = db.layers;
 const Handles = db.handles;
 const lookupHandles = db.lookupHandles;
+const handlesLookupInfo = db.handlesLookupInfo;
 
 const getProfile = (req, res) => {
   res.status(200).send({
@@ -291,7 +292,7 @@ const searchThirdPartyHandles = (req, res) => {
     if (lookup) {
       res.send({
         success: true,
-        ...lookup.toObject(),
+        handles: [lookup],
       });
     } else {
       processThirdPartyAPI(handleName, handleId, handleValue).then(
@@ -313,7 +314,7 @@ const searchThirdPartyHandles = (req, res) => {
             .then((response) => {
               res.send({
                 success: true,
-                ...response.toObject(),
+                handles: [response],
               });
             });
         }
@@ -327,6 +328,32 @@ const saveHandlesInfo = (req, res) => {
   Layer.findOne({
     layerID: layerID,
   }).then((layer) => {
+    Object.keys(handlesInfo).forEach((handle) => {
+      console.log("HANDLE:: ", handle);
+      handlesInfo[handle].forEach((info) => {
+        new handlesLookupInfo({
+          handleType: handle,
+          layerID: layerID,
+          handleInfo: {
+            lookupValue: info.value,
+            serviceProvider: info.serviceProvider,
+            addedOn: info.addedOn,
+            locationDetails: {
+              address: info.locationDetails.address || "",
+              state: info.locationDetails.state || "",
+              pincode: info.locationDetails.pincode || "",
+            },
+          },
+        }).save((err, savedResponse) => {
+          if (err) {
+            console.log("Error saving");
+            return;
+          } else {
+            console.log("SAVED:: ", savedResponse);
+          }
+        });
+      });
+    });
     res.send({
       success: true,
       layer,
