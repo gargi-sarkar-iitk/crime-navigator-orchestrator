@@ -348,9 +348,9 @@ const processThirdPartyAPI = (handleName, handleId, handleValue) => {
 const getIpAddressInfo = (handleValue) => {
   return new Promise((resolve, reject) => {
     axios
-      .get(`https://geolocation-db.com/json/${handleValue}`)
+      .get(`http://ip-api.com/json/${handleValue}`)
       .then((response) => {
-        resolve(response.data);
+        resolve(response.data.org);
         return;
       })
       .catch((error) => {
