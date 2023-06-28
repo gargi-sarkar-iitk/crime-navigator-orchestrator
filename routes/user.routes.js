@@ -82,7 +82,7 @@ router.get(
   searchSubtechniqeDummy
 );
 
-router.get("/user/handles", [verifyToken], getHandles);
+router.get("/user/handles-list", [verifyToken], getHandles);
 router.post("/user/handles/search", [verifyToken], searchThirdPartyHandles);
 router.post("/user/register", verifyToken, registerUser);
 
