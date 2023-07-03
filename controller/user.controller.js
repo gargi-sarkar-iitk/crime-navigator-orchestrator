@@ -101,6 +101,7 @@ const getAllLayers = (req, res) => {
     .populate("handles")
     .limit(limit * 1)
     .skip((page - 1) * limit)
+    .sort({ updatedAt: -1 })
     .exec((err, layers) => {
       if (err) {
         res
@@ -219,6 +220,73 @@ const getLayer = (req, res) => {
       });
     });
 };
+
+// getLayer with pagination that sorts by updatedAt
+// const getLayer = (req, res) => {
+//   const { page = 1, limit = 10 } = req.query;
+//   Layer.find({ userId: req.userId, layerID: req.params.layerID })
+//     .populate("handles")
+//     .limit(limit * 1)
+//     .skip((page - 1) * limit)
+//     .sort({ updatedAt: -1 })
+//     .exec((err, layer) => {
+//       if (err) {
+//         res
+//           .status(200)
+//           .send({ success: false, message: "Error finding a layer" });
+//         return;
+//       }
+//       if (layer && layer.length) {
+//         const newLayer = JSON.parse(JSON.stringify(layer[0]));
+//         delete newLayer._id;
+
+//         // Group handles by handleType
+//         const groupedHandles = {};
+//         newLayer.handles.forEach((handle) => {
+//           if (groupedHandles[handle.handleType]) {
+//             groupedHandles[handle.handleType].push({
+//               layerId: handle.layerID,
+//               value: handle.lookupValue,
+//               handleId: handle._id,
+//               serviceProvider: handle.serviceProvider,
+//               addedOn: handle.addedOn,
+//               locationDetails: {
+//                 address: handle.address,
+//                 state: handle.state,
+//               },
+//             });
+//           } else {
+//             groupedHandles[handle.handleType] = [
+//               {
+//                 layerId: handle.layerID,
+//                 value: handle.lookupValue,
+//                 serviceProvider: handle.serviceProvider,
+//                 handleId: handle._id,
+//                 addedOn: handle.addedOn,
+//                 locationDetails: {
+//                   address: handle.address,
+//                   state: handle.state,
+//                 },
+//               },
+//             ];
+//           }
+//         });
+
+//         res.status(200).send({
+//           success: true,
+//           layer: {
+//             ...newLayer,
+//             handles: groupedHandles,
+//           },
+//         });
+//         return;
+//       }
+//       res.status(200).send({
+//         success: false,
+//         message: "EMPTY",
+//       });
+//     });
+// };
 
 const updateLayer = (req, res) => {
   Layer.findOneAndUpdate(
@@ -405,7 +473,7 @@ const saveHandlesInfo = async (req, res) => {
       layer,
     });
     console.log("Processed Handles", processedHandles);
-
+    layer.updatedAt = Date.now();
     layer.save(); // Save the updated layer
 
     res.send({
