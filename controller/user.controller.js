@@ -560,8 +560,10 @@ const getCrimePaths = (req, res) => {
   crimePaths.findOne({ _id: req.params.searchItem }).then((result) => {
     const newObj = Object.assign(JSON.parse(JSON.stringify(result)), {
       selectedItems: result.path,
+      pathID: result._id,
     });
     delete newObj.path;
+    delete newObj._id;
     console.log("New Obj:: ", newObj);
     if (result) {
       res.send({
