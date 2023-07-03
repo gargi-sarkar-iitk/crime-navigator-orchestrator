@@ -6,7 +6,7 @@ const lookupHandles = mongoose.model(
     {
       handleType: String,
       handleId: String,
-      handleValue: String,
+      handleValue: Object,
       handleKey: String,
     },
     { versionKey: false }

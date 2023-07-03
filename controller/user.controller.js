@@ -6,6 +6,8 @@ const Layer = db.layers;
 const Handles = db.handles;
 const lookupHandles = db.lookupHandles;
 const handlesLookupInfo = db.handlesLookupInfo;
+const validationData = db.validationData;
+const crimePaths = db.crimepaths;
 
 const getProfile = (req, res) => {
   res.status(200).send({
@@ -96,6 +98,7 @@ const createLayer = async (req, res) => {
 const getAllLayers = (req, res) => {
   const { page = 1, limit = 10 } = req.query;
   Layer.find({ userId: req.userId })
+    .populate("handles")
     .limit(limit * 1)
     .skip((page - 1) * limit)
     .exec((err, layers) => {
@@ -114,18 +117,51 @@ const getAllLayers = (req, res) => {
         return;
       }
       const newLayers = JSON.parse(JSON.stringify(layers));
-      newLayers.map((layer) => delete layer._id);
+      newLayers.forEach((layer) => {
+        const groupedHandles = {};
+        layer.handles.forEach((handle) => {
+          if (groupedHandles[handle.handleType]) {
+            groupedHandles[handle.handleType].push({
+              layerId: handle.layerID,
+              value: handle.lookupValue,
+              serviceProvider: handle.serviceProvider,
+              handleId: handle._id,
+              addedOn: handle.addedOn,
+              locationDetails: {
+                address: handle.address,
+                state: handle.state,
+              },
+            });
+          } else {
+            groupedHandles[handle.handleType] = [
+              {
+                layerId: handle.layerID,
+                value: handle.lookupValue,
+                serviceProvider: handle.serviceProvider,
+                handleId: handle._id,
+                addedOn: handle.addedOn,
+                locationDetails: {
+                  address: handle.address,
+                  state: handle.state,
+                },
+              },
+            ];
+          }
+        });
+        layer.handles = groupedHandles;
+        delete layer._id;
+      });
       res.status(200).send({
         success: true,
         layersList: newLayers,
       });
-      return;
     });
 };
 
 const getLayer = (req, res) => {
-  Layer.find({ userId: req.userId, layerID: req.params.layerID }).exec(
-    (err, layer) => {
+  Layer.find({ userId: req.userId, layerID: req.params.layerID })
+    .populate("handles")
+    .exec((err, layer) => {
       if (err) {
         res
           .status(200)
@@ -135,9 +171,45 @@ const getLayer = (req, res) => {
       if (layer && layer.length) {
         const newLayer = JSON.parse(JSON.stringify(layer[0]));
         delete newLayer._id;
+
+        // Group handles by handleType
+        const groupedHandles = {};
+        newLayer.handles.forEach((handle) => {
+          if (groupedHandles[handle.handleType]) {
+            groupedHandles[handle.handleType].push({
+              layerId: handle.layerID,
+              value: handle.lookupValue,
+              handleId: handle._id,
+              serviceProvider: handle.serviceProvider,
+              addedOn: handle.addedOn,
+              locationDetails: {
+                address: handle.address,
+                state: handle.state,
+              },
+            });
+          } else {
+            groupedHandles[handle.handleType] = [
+              {
+                layerId: handle.layerID,
+                value: handle.lookupValue,
+                serviceProvider: handle.serviceProvider,
+                handleId: handle._id,
+                addedOn: handle.addedOn,
+                locationDetails: {
+                  address: handle.address,
+                  state: handle.state,
+                },
+              },
+            ];
+          }
+        });
+
         res.status(200).send({
           success: true,
-          layer: newLayer,
+          layer: {
+            ...newLayer,
+            handles: groupedHandles,
+          },
         });
         return;
       }
@@ -145,8 +217,7 @@ const getLayer = (req, res) => {
         success: false,
         message: "EMPTY",
       });
-    }
-  );
+    });
 };
 
 const updateLayer = (req, res) => {
@@ -323,46 +394,70 @@ const searchThirdPartyHandles = (req, res) => {
   });
 };
 
-const saveHandlesInfo = (req, res) => {
-  let { layerID, handlesInfo } = req.body;
-  Layer.findOne({
-    layerID: layerID,
-  }).then((layer) => {
-    Object.keys(handlesInfo).forEach((handle) => {
-      console.log("HANDLE:: ", handle);
-      handlesInfo[handle].forEach((info) => {
-        new handlesLookupInfo({
-          handleType: handle,
-          layerID: layerID,
-          handleInfo: {
-            lookupValue: info.value,
-            serviceProvider: info.serviceProvider,
-            addedOn: info.addedOn,
-            locationDetails: {
-              address: info.locationDetails.address || "",
-              state: info.locationDetails.state || "",
-              pincode: info.locationDetails.pincode || "",
-            },
-          },
-        }).save((err, savedResponse) => {
-          layer.handles.push(savedResponse._id);
-          console.log("LAYER:: ", layer);
-          console.log();
-          if (err) {
-            console.log("Error saving");
-            return;
-          } else {
-            console.log("SAVED:: ", savedResponse);
-          }
-        });
-      });
+const saveHandlesInfo = async (req, res) => {
+  try {
+    let { layerID, handlesInfo } = req.body;
+    let layer = await Layer.findOne({ layerID: layerID });
+
+    let processedHandles = await processEachHandles({
+      layerID,
+      handlesInfo,
+      layer,
     });
+    console.log("Processed Handles", processedHandles);
+
+    layer.save(); // Save the updated layer
+
     res.send({
       success: true,
-      layer,
+      layer: layer,
       message: "Testing",
     });
+  } catch (error) {
+    console.log(error);
+    res.send({
+      success: false,
+      message: "Error saving handles",
+    });
+  }
+};
+
+const createNewHandles = (params) => {
+  const { handlesInfo, handle, layerID, layer } = params;
+  const promises = handlesInfo[handle].map((info) => {
+    return new Promise((resolve, reject) => {
+      new handlesLookupInfo({
+        handleType: handle,
+        layerID: layerID,
+        lookupValue: info.value,
+        serviceProvider: info.serviceProvider,
+        addedOn: info.addedOn,
+        address: info.locationDetails.address || "",
+        state: info.locationDetails.state || "",
+        pincode: info.locationDetails.pincode || "",
+      }).save((err, savedResponse) => {
+        if (err) {
+          console.log("Error saving");
+          reject(err);
+        } else {
+          layer.handles.push(savedResponse._id);
+          resolve(layer);
+        }
+      });
+    });
   });
+  return Promise.all(promises);
+};
+
+const processEachHandles = async (params) => {
+  const { handlesInfo, layer, layerID } = params;
+  const promises = Object.keys(handlesInfo).map(async (handle) => {
+    let params = { handlesInfo, handle, layerID, layer };
+    let response = await createNewHandles(params);
+    return response;
+  });
+
+  return Promise.all(promises);
 };
 
 const processThirdPartyAPI = (handleName, handleId, handleValue) => {
@@ -393,7 +488,7 @@ const getIpAddressInfo = (handleValue) => {
     axios
       .get(`http://ip-api.com/json/${handleValue}`)
       .then((response) => {
-        resolve(response.data.isp);
+        resolve(response.data);
         return;
       })
       .catch((error) => {
@@ -412,6 +507,55 @@ const getMACInfo = async (macAddress) => {
   return 0;
 };
 
+const removeHandle = async (req, res) => {
+  try {
+    const { layerId, handleId } = req.body;
+    const layer = await Layer.findOne({ layerID: layerId });
+
+    // Remove handleID from the handles array in the layer
+    layer.handles = layer.handles.filter(
+      (handle) => String(handle) !== String(handleId)
+    );
+    console.log("Layer after deletion:: ", layer.handles);
+
+    // Remove handle from the handlesLookupInfo collection
+    await handlesLookupInfo.deleteOne({ _id: handleId });
+
+    await layer.save(); // Save the updated layer
+
+    res.send({
+      success: true,
+      message: "Handle removed successfully",
+    });
+  } catch (error) {
+    console.log(error);
+    res.send({
+      success: false,
+      message: "Error removing handle",
+    });
+  }
+};
+
+const getValidationData = async (req, res) => {
+  validationData
+    .findOne({
+      uniqueID: req.params.searchItem,
+    })
+    .then((response) => {
+      crimePaths
+        .find({ parentID: req.params.searchItem })
+        .then((crimePathResponse) => {
+          const copyObj = JSON.parse(JSON.stringify(response));
+          const newObj = Object.assign(copyObj, { path: crimePathResponse });
+          console.log("CRIME:: ", newObj);
+          res.send({
+            success: true,
+            response: newObj,
+          });
+        });
+    });
+};
+
 module.exports = {
   registerUser,
   checkUser,
@@ -424,4 +568,6 @@ module.exports = {
   getHandles,
   searchThirdPartyHandles,
   saveHandlesInfo,
+  removeHandle,
+  getValidationData,
 };
