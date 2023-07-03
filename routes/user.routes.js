@@ -28,8 +28,10 @@ const {
 
 const {
   searchItems,
-  searchSubtechniqe,
+  searchTechnique,
+  searchSubTechnique,
   searchSubtechniqeDummy,
+  fuzzySearch,
 } = require("../controller/search.controller");
 
 router.get("/user/checkUser", verifyToken, checkUser);
@@ -73,16 +75,23 @@ router.get(
   searchItems
 );
 
-router.get(
-  "/user/navigation/search/:searchItem",
+router.post(
+  "/user/navigation/search",
   [verifyToken, verifyRoleAndPermission("SEARCH", "read")],
-  searchSubtechniqe
+  searchItems,
+  searchTechnique,
+  searchSubTechnique
 );
 
 router.get(
   "/user/navigation/dummy/search/:searchItem",
   [verifyToken, verifyRoleAndPermission("SEARCH", "read")],
   searchSubtechniqeDummy
+);
+router.get(
+  "/user/fuzzy/:searchItem",
+  [verifyToken, verifyRoleAndPermission("SEARCH", "read")],
+  fuzzySearch
 );
 
 router.get("/user/validations/:searchItem", [verifyToken], getValidationData);
@@ -165,6 +174,10 @@ router.post("/appendNavigationData", (req, res) => {
               subTechnique.parentID = techniqueResult._id;
               createSubtechnique(subTechnique).then((subTechniqueResult) => {
                 console.log("SubtechniqueResult:: ", subTechniqueResult);
+                // res.send({
+                //   success: true,
+                //   message: "Data successfully added!",
+                // });
               });
             });
           }
@@ -192,6 +205,7 @@ const createTechniques = (technique) => {
         title: technique.title,
         id: technique.id,
         parentID: technique.parentID,
+        subtechniques: technique.subtechniques,
       }).save()
     );
   });
