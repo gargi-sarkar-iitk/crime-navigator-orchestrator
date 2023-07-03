@@ -556,6 +556,22 @@ const getValidationData = async (req, res) => {
     });
 };
 
+const getCrimePaths = (req, res) => {
+  crimePaths.findOne({ _id: req.params.searchItem }).then((result) => {
+    const newObj = Object.assign(JSON.parse(JSON.stringify(result)), {
+      selectedItems: result.path,
+    });
+    delete newObj.path;
+    console.log("New Obj:: ", newObj);
+    if (result) {
+      res.send({
+        success: true,
+        ...newObj,
+      });
+    }
+  });
+};
+
 module.exports = {
   registerUser,
   checkUser,
@@ -570,4 +586,5 @@ module.exports = {
   saveHandlesInfo,
   removeHandle,
   getValidationData,
+  getCrimePaths,
 };
