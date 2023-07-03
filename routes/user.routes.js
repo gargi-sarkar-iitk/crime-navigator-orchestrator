@@ -19,6 +19,11 @@ const {
   getLayer,
   updateLayer,
   deleteLayer,
+  getHandles,
+  searchThirdPartyHandles,
+  saveHandlesInfo,
+  removeHandle,
+  getValidationData,
 } = require("../controller/user.controller");
 
 const {
@@ -58,7 +63,7 @@ router.put(
   [verifyToken, verifyRoleAndPermission("LAYER", "update")],
   updateLayer
 );
-router.put(
+router.delete(
   "/user/layers/:layerID/delete",
   [verifyToken, verifyRoleAndPermission("LAYER", "delete")],
   deleteLayer
@@ -89,6 +94,11 @@ router.get(
   fuzzySearch
 );
 
+router.get("/user/validations/:searchItem", [verifyToken], getValidationData);
+router.get("/user/handles-list", [verifyToken], getHandles);
+router.post("/user/handles/search", [verifyToken], searchThirdPartyHandles);
+router.post("/user/handles-info/save", [verifyToken], saveHandlesInfo);
+router.post("/user/handles-info/remove", [verifyToken], removeHandle);
 router.post("/user/register", verifyToken, registerUser);
 
 // Only for Dev purpose //////////////////

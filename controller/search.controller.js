@@ -32,7 +32,6 @@ const searchItems = async (req, res, next) => {
           return;
         });
       });
-
       return;
     });
 };
@@ -174,7 +173,7 @@ const searchSubTechnique = async (req, res, next) => {
         //   success: true,
         //   result: data,
         // });
-      });
+       });
     })
     .catch((err) => {
       console.log("Error executing MongoDB query:", err);

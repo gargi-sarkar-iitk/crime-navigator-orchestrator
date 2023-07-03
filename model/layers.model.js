@@ -16,6 +16,13 @@ const Layer = mongoose.model(
       description: String,
       userId: String,
       selectedItems: Array,
+      handles: [
+        {
+          type: mongoose.Types.ObjectId,
+          ref: "handlesLookupInfo",
+          unique: true,
+        },
+      ],
     },
     { versionKey: false }
   )

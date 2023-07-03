@@ -5,6 +5,8 @@ const userRoutes = require("./routes/user.routes");
 const app = express();
 require("dotenv").config();
 const db = require("./model/index");
+const handlesList = require("./model/handles.list");
+const handles = db.handles;
 
 db.mongoose
   .connect(
@@ -16,28 +18,32 @@ db.mongoose
   )
   .then(() => {
     console.log("Successfully connect to MongoDB.");
-    // initial();
+    initial();
   })
   .catch((err) => {
     console.error("Connection error", err);
     process.exit();
   });
 
-// function initial() {
-//   Layer.estimatedDocumentCount((err, count) => {
-//     if (!err && count === 0) {
-//       new Layer({
-//         name: "user",
-//       }).save((err) => {
-//         if (err) {
-//           console.log("error", err);
-//         }
+function initial() {
+  handles.estimatedDocumentCount((err, count) => {
+    if (!err && count === 0) {
+      handlesList.forEach((handle) => {
+        new handles({
+          name: handle.name,
+          desc: handle.desc,
+          title: handle.title,
+        }).save((err) => {
+          if (err) {
+            console.log("error", err);
+          }
 
-//         console.log("added 'Layer' to Layers collection");
-//       });
-//     }
-//   });
-// }
+          console.log("Added Handles in a Collection!");
+        });
+      });
+    }
+  });
+}
 
 var corsOptions = {
   origin: "*",
