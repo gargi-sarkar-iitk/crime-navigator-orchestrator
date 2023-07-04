@@ -30,9 +30,9 @@ function initial() {
     if (!err && count === 0) {
       handlesList.forEach((handle) => {
         new handles({
-          name: handle.name,
-          desc: handle.desc,
-          title: handle.title,
+          handleName: handle.name,
+          handleDesc: handle.desc,
+          handleTitle: handle.title,
         }).save((err) => {
           if (err) {
             console.log("error", err);

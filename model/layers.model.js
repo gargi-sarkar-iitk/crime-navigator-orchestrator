@@ -19,7 +19,7 @@ const Layer = mongoose.model(
       handles: [
         {
           type: mongoose.Types.ObjectId,
-          ref: "handlesLookupInfo",
+          ref: "handles-lookup-info",
           unique: true,
         },
       ],

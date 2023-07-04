@@ -121,30 +121,16 @@ const getAllLayers = (req, res) => {
       newLayers.forEach((layer) => {
         const groupedHandles = {};
         layer.handles.forEach((handle) => {
-          if (groupedHandles[handle.handleType]) {
-            groupedHandles[handle.handleType].push({
+          if (groupedHandles[handle]) {
+            groupedHandles[handle].push({
               layerId: handle.layerID,
-              value: handle.lookupValue,
-              serviceProvider: handle.serviceProvider,
-              handleId: handle._id,
-              addedOn: handle.addedOn,
-              locationDetails: {
-                address: handle.address,
-                state: handle.state,
-              },
+              lookupHandleId: handle.lookupHandleId,
             });
           } else {
             groupedHandles[handle.handleType] = [
               {
                 layerId: handle.layerID,
-                value: handle.lookupValue,
-                serviceProvider: handle.serviceProvider,
-                handleId: handle._id,
-                addedOn: handle.addedOn,
-                locationDetails: {
-                  address: handle.address,
-                  state: handle.state,
-                },
+                lookupHandleId: handle.lookupHandleId,
               },
             ];
           }
@@ -179,27 +165,13 @@ const getLayer = (req, res) => {
           if (groupedHandles[handle.handleType]) {
             groupedHandles[handle.handleType].push({
               layerId: handle.layerID,
-              value: handle.lookupValue,
-              handleId: handle._id,
-              serviceProvider: handle.serviceProvider,
-              addedOn: handle.addedOn,
-              locationDetails: {
-                address: handle.address,
-                state: handle.state,
-              },
+              lookupHandleId: handle.lookupHandleId,
             });
           } else {
             groupedHandles[handle.handleType] = [
               {
                 layerId: handle.layerID,
-                value: handle.lookupValue,
-                serviceProvider: handle.serviceProvider,
-                handleId: handle._id,
-                addedOn: handle.addedOn,
-                locationDetails: {
-                  address: handle.address,
-                  state: handle.state,
-                },
+                lookupHandleId: handle.lookupHandleId,
               },
             ];
           }
@@ -424,7 +396,6 @@ const getHandles = (req, res) => {
 
 const searchThirdPartyHandles = (req, res) => {
   const handleName = req.body.name;
-  const handleId = req.body.id;
   const handleValue = req.body.value;
 
   lookupHandles.findOne({ handleKey: handleValue }).then((lookup) => {
@@ -434,20 +405,31 @@ const searchThirdPartyHandles = (req, res) => {
         ...lookup.toObject(),
       });
     } else {
-      processThirdPartyAPI(handleName, handleId, handleValue).then(
-        (response) => {
-          if (!response) {
-            res.send({
-              success: false,
-              message: "EMPTY",
-            });
-            return;
-          }
+      processThirdPartyAPI(handleName, handleValue).then((response) => {
+        if (!response || response.status == "fail") {
           new lookupHandles({
             handleType: handleName,
-            handleId: handleId,
+            handleValue: null,
+            handleKey: handleValue,
+            resolved: false,
+          })
+            .save()
+            .then((response) => {
+              res.send({
+                success: false,
+                error: {
+                  code: "NOT_FOUND",
+                },
+                ...response.toObject(),
+              });
+            });
+          return;
+        } else {
+          new lookupHandles({
+            handleType: handleName,
             handleValue: response,
             handleKey: handleValue,
+            resolved: true,
           })
             .save()
             .then((response) => {
@@ -457,7 +439,7 @@ const searchThirdPartyHandles = (req, res) => {
               });
             });
         }
-      );
+      });
     }
   });
 };
@@ -472,7 +454,6 @@ const saveHandlesInfo = async (req, res) => {
       handlesInfo,
       layer,
     });
-    console.log("Processed Handles", processedHandles);
     layer.updatedAt = Date.now();
     layer.save(); // Save the updated layer
 
@@ -494,24 +475,25 @@ const createNewHandles = (params) => {
   const { handlesInfo, handle, layerID, layer } = params;
   const promises = handlesInfo[handle].map((info) => {
     return new Promise((resolve, reject) => {
-      new handlesLookupInfo({
-        handleType: handle,
-        layerID: layerID,
-        lookupValue: info.value,
-        serviceProvider: info.serviceProvider,
-        addedOn: info.addedOn,
-        address: info.locationDetails.address || "",
-        state: info.locationDetails.state || "",
-        pincode: info.locationDetails.pincode || "",
-      }).save((err, savedResponse) => {
-        if (err) {
-          console.log("Error saving");
-          reject(err);
-        } else {
-          layer.handles.push(savedResponse._id);
-          resolve(layer);
-        }
-      });
+      lookupHandles
+        .findOne({ lookupHandleId: info.lookupHandleId })
+        .then((res) => {
+          new handlesLookupInfo({
+            handleType: res.handleType,
+            layerID: layerID,
+            handleValue: res.handleValue,
+            handleKey: res.handleKey,
+            lookupHandleId: info.lookupHandleId,
+          }).save((err, savedResponse) => {
+            if (err) {
+              console.log("Error saving");
+              reject(err);
+            } else {
+              layer.handles.push(savedResponse._id);
+              resolve(layer);
+            }
+          });
+        });
     });
   });
   return Promise.all(promises);
@@ -528,7 +510,7 @@ const processEachHandles = async (params) => {
   return Promise.all(promises);
 };
 
-const processThirdPartyAPI = (handleName, handleId, handleValue) => {
+const processThirdPartyAPI = (handleName, handleValue) => {
   switch (handleName) {
     case "IP_ADDRESS": {
       return new Promise(async (resolve, reject) => {
@@ -584,7 +566,6 @@ const removeHandle = async (req, res) => {
     layer.handles = layer.handles.filter(
       (handle) => String(handle) !== String(handleId)
     );
-    console.log("Layer after deletion:: ", layer.handles);
 
     // Remove handle from the handlesLookupInfo collection
     await handlesLookupInfo.deleteOne({ _id: handleId });
