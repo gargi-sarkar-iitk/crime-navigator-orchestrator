@@ -2,7 +2,7 @@ const mongoose = require("mongoose");
 
 const handleSchema = new mongoose.Schema(
   {
-    handleName: String,
+    handleType: String,
     handleDesc: String,
     handleTitle: String,
     handleId: {
