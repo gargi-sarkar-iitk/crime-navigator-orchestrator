@@ -441,22 +441,34 @@ const saveHandlesInfo = async (req, res) => {
 const createNewHandles = (params) => {
   const { handlesInfo, handle, layerID, layer } = params;
 
-  const promises = handlesInfo[handle].map((info) => {
+  const uniqueObjects = {};
+
+  handlesInfo[handle].forEach((obj) => {
+    uniqueObjects[obj.lookupHandleId] = obj;
+  });
+
+  const uniqueArray = Object.values(uniqueObjects);
+
+  const promises = uniqueArray.map((info) => {
     return new Promise((resolve, reject) => {
       handlesLookupInfo
         .findOne({ lookupHandleId: info.lookupHandleId })
         .then((handlesLookup) => {
-          if (layer.handles.includes(info.lookupHandleId)) {
-            reject("Handle already exists");
-          } else {
+          if (!layer.handles.includes(info.lookupHandleId)) {
             if (handlesLookup) {
               handlesLookup.layerID = layerID;
-              handlesLookup.save().then((response) => {
-                layer.handles.push(info.lookupHandleId);
-                console.log(layer.handles, "HANDLES LAYER");
-                resolve(layer);
-              });
+              handlesLookup
+                .save()
+                .then((response) => {
+                  layer.handles.push(info.lookupHandleId);
+                  resolve(layer);
+                })
+                .catch((e) => {
+                  reject(e);
+                });
             }
+          } else {
+            reject("Handle already exists");
           }
         })
         .catch((e) => {
@@ -564,7 +576,6 @@ const getValidationData = async (req, res) => {
         .then((crimePathResponse) => {
           const copyObj = JSON.parse(JSON.stringify(response));
           const newObj = Object.assign(copyObj, { path: crimePathResponse });
-          console.log("CRIME:: ", newObj);
           res.send({
             success: true,
             response: newObj,
@@ -581,7 +592,6 @@ const getCrimePaths = (req, res) => {
     });
     delete newObj.path;
     delete newObj._id;
-    console.log("New Obj:: ", newObj);
     if (result) {
       res.send({
         success: true,
@@ -602,7 +612,6 @@ const fetchHandles = (req, res) => {
     }
 
     const groupedHandles = {};
-    console.log("RESPONSE:: ", response);
 
     response.forEach((handle) => {
       if (groupedHandles[handle.handleType]) {
@@ -611,6 +620,7 @@ const fetchHandles = (req, res) => {
           lookupHandleId: handle.lookupHandleId,
           handleValue: handle.handleValue,
           handleKey: handle.handleKey,
+          handleType: handle.handleType,
         });
       } else {
         groupedHandles[handle.handleType] = [
@@ -619,6 +629,7 @@ const fetchHandles = (req, res) => {
             lookupHandleId: handle.lookupHandleId,
             handleValue: handle.handleValue,
             handleKey: handle.handleKey,
+            handleType: handle.handleType,
           },
         ];
       }
