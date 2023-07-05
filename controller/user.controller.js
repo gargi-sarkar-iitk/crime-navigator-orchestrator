@@ -384,12 +384,14 @@ const getHandles = (req, res) => {
         success: true,
         handles,
       });
+      return;
     })
     .catch((e) => {
       res.status(500).send({
         success: false,
         error: e,
       });
+      return;
     });
 };
 
@@ -632,6 +634,7 @@ const fetchHandles = (req, res) => {
         success: false,
         handles: null,
       });
+      return;
     }
 
     const groupedHandles = {};
@@ -660,6 +663,7 @@ const fetchHandles = (req, res) => {
       success: true,
       handles: groupedHandles,
     });
+    return;
   });
 };
 
