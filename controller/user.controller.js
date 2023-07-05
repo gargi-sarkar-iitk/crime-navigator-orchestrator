@@ -627,6 +627,13 @@ const getCrimePaths = (req, res) => {
 
 const fetchHandles = (req, res) => {
   handlesLookupInfo.find({ layerID: req.params.layerID }).then((response) => {
+    if (response.length === 0) {
+      res.send({
+        success: false,
+        handles: null,
+      });
+    }
+
     const groupedHandles = {};
     console.log("RESPONSE:: ", response);
 
