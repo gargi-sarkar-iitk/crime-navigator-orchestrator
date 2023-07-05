@@ -13,7 +13,6 @@ db.tactics = require("./tacticData");
 db.technique = require("./techniqueData");
 db.subTechnique = require("./subTechniqueData");
 db.handles = require("./handles");
-db.lookupHandles = require("./lookupHandles");
 db.handlesLookupInfo = require("./handlesLookupInfo");
 
 module.exports = db;

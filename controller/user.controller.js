@@ -4,7 +4,6 @@ const oui = require("oui");
 const User = db.user;
 const Layer = db.layers;
 const Handles = db.handles;
-const lookupHandles = db.lookupHandles;
 const handlesLookupInfo = db.handlesLookupInfo;
 const validationData = db.validationData;
 const crimePaths = db.crimepaths;
@@ -397,8 +396,9 @@ const getHandles = (req, res) => {
 const searchThirdPartyHandles = (req, res) => {
   const handleName = req.body.name;
   const handleValue = req.body.value;
+  const layerID = req.body.layerID;
 
-  lookupHandles.findOne({ handleKey: handleValue }).then((lookup) => {
+  handlesLookupInfo.findOne({ handleKey: handleValue }).then((lookup) => {
     if (lookup) {
       res.send({
         success: true,
@@ -407,11 +407,12 @@ const searchThirdPartyHandles = (req, res) => {
     } else {
       processThirdPartyAPI(handleName, handleValue).then((response) => {
         if (!response || response.status == "fail") {
-          new lookupHandles({
+          new handlesLookupInfo({
             handleType: handleName,
             handleValue: null,
             handleKey: handleValue,
             resolved: false,
+            layerID: layerID,
           })
             .save()
             .then((response) => {
@@ -425,11 +426,12 @@ const searchThirdPartyHandles = (req, res) => {
             });
           return;
         } else {
-          new lookupHandles({
+          new handlesLookupInfo({
             handleType: handleName,
             handleValue: response,
             handleKey: handleValue,
             resolved: true,
+            layerID: layerID,
           })
             .save()
             .then((response) => {
@@ -475,7 +477,7 @@ const createNewHandles = (params) => {
   const { handlesInfo, handle, layerID, layer } = params;
   const promises = handlesInfo[handle].map((info) => {
     return new Promise((resolve, reject) => {
-      lookupHandles
+      handlesLookupInfo
         .findOne({ lookupHandleId: info.lookupHandleId })
         .then((res) => {
           new handlesLookupInfo({
@@ -559,16 +561,16 @@ const getMACInfo = async (macAddress) => {
 
 const removeHandle = async (req, res) => {
   try {
-    const { layerId, handleId } = req.body;
+    const { layerId, lookupHandleId } = req.body;
     const layer = await Layer.findOne({ layerID: layerId });
 
     // Remove handleID from the handles array in the layer
     layer.handles = layer.handles.filter(
-      (handle) => String(handle) !== String(handleId)
+      (handle) => String(handle) !== String(lookupHandleId)
     );
 
     // Remove handle from the handlesLookupInfo collection
-    await handlesLookupInfo.deleteOne({ _id: handleId });
+    await handlesLookupInfo.deleteOne({ lookupHandleId: lookupHandleId });
 
     await layer.save(); // Save the updated layer
 
@@ -623,6 +625,37 @@ const getCrimePaths = (req, res) => {
   });
 };
 
+const fetchHandles = (req, res) => {
+  handlesLookupInfo.find({ layerID: req.params.layerID }).then((response) => {
+    const groupedHandles = {};
+    console.log("RESPONSE:: ", response);
+
+    response.forEach((handle) => {
+      if (groupedHandles[handle.handleType]) {
+        groupedHandles[handle.handleType].push({
+          layerId: handle.layerID,
+          lookupHandleId: handle.lookupHandleId,
+          handleValue: handle.handleValue,
+          handleKey: handle.handleKey,
+        });
+      } else {
+        groupedHandles[handle.handleType] = [
+          {
+            layerId: handle.layerID,
+            lookupHandleId: handle.lookupHandleId,
+            handleValue: handle.handleValue,
+            handleKey: handle.handleKey,
+          },
+        ];
+      }
+    });
+    res.send({
+      success: true,
+      handles: groupedHandles,
+    });
+  });
+};
+
 module.exports = {
   registerUser,
   checkUser,
@@ -638,4 +671,5 @@ module.exports = {
   removeHandle,
   getValidationData,
   getCrimePaths,
+  fetchHandles,
 };

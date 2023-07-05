@@ -25,6 +25,7 @@ const {
   removeHandle,
   getValidationData,
   getCrimePaths,
+  fetchHandles,
 } = require("../controller/user.controller");
 
 const {
@@ -101,6 +102,7 @@ router.get("/user/handles-list", [verifyToken], getHandles);
 router.post("/user/handles/search", [verifyToken], searchThirdPartyHandles);
 router.post("/user/handles-info/save", [verifyToken], saveHandlesInfo);
 router.post("/user/handles-info/remove", [verifyToken], removeHandle);
+router.get("/user/handles-info/:layerID", [verifyToken], fetchHandles);
 router.post("/user/register", verifyToken, registerUser);
 
 // Only for Dev purpose //////////////////
