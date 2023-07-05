@@ -118,23 +118,6 @@ const getAllLayers = (req, res) => {
       }
       const newLayers = JSON.parse(JSON.stringify(layers));
       newLayers.forEach((layer) => {
-        const groupedHandles = {};
-        layer.handles.forEach((handle) => {
-          if (groupedHandles[handle]) {
-            groupedHandles[handle].push({
-              layerId: handle.layerID,
-              lookupHandleId: handle.lookupHandleId,
-            });
-          } else {
-            groupedHandles[handle.handleType] = [
-              {
-                layerId: handle.layerID,
-                lookupHandleId: handle.lookupHandleId,
-              },
-            ];
-          }
-        });
-        layer.handles = groupedHandles;
         delete layer._id;
       });
       res.status(200).send({
@@ -158,29 +141,10 @@ const getLayer = (req, res) => {
         const newLayer = JSON.parse(JSON.stringify(layer[0]));
         delete newLayer._id;
 
-        // Group handles by handleType
-        const groupedHandles = {};
-        newLayer.handles.forEach((handle) => {
-          if (groupedHandles[handle.handleType]) {
-            groupedHandles[handle.handleType].push({
-              layerId: handle.layerID,
-              lookupHandleId: handle.lookupHandleId,
-            });
-          } else {
-            groupedHandles[handle.handleType] = [
-              {
-                layerId: handle.layerID,
-                lookupHandleId: handle.lookupHandleId,
-              },
-            ];
-          }
-        });
-
         res.status(200).send({
           success: true,
           layer: {
             ...newLayer,
-            handles: groupedHandles,
           },
         });
         return;
@@ -464,39 +428,39 @@ const saveHandlesInfo = async (req, res) => {
     res.send({
       success: true,
       layer: layer,
-      message: "Testing",
     });
   } catch (error) {
     console.log(error);
     res.send({
       success: false,
-      message: "Error saving handles",
+      message: error,
     });
   }
 };
 
 const createNewHandles = (params) => {
   const { handlesInfo, handle, layerID, layer } = params;
+
   const promises = handlesInfo[handle].map((info) => {
     return new Promise((resolve, reject) => {
       handlesLookupInfo
         .findOne({ lookupHandleId: info.lookupHandleId })
-        .then((res) => {
-          new handlesLookupInfo({
-            handleType: res.handleType,
-            layerID: layerID,
-            handleValue: res.handleValue,
-            handleKey: res.handleKey,
-            lookupHandleId: info.lookupHandleId,
-          }).save((err, savedResponse) => {
-            if (err) {
-              console.log("Error saving");
-              reject(err);
-            } else {
-              layer.handles.push(savedResponse._id);
-              resolve(layer);
+        .then((handlesLookup) => {
+          if (layer.handles.includes(info.lookupHandleId)) {
+            reject("Handle already exists");
+          } else {
+            if (handlesLookup) {
+              handlesLookup.layerID = layerID;
+              handlesLookup.save().then((response) => {
+                layer.handles.push(info.lookupHandleId);
+                console.log(layer.handles, "HANDLES LAYER");
+                resolve(layer);
+              });
             }
-          });
+          }
+        })
+        .catch((e) => {
+          reject(e);
         });
     });
   });
