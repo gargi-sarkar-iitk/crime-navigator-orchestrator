@@ -1,16 +1,13 @@
 const mongoose = require("mongoose");
 
 const handlesLookupInfo = new mongoose.model(
-  "handlesLookupInfo",
+  "handles-lookup-info",
   new mongoose.Schema({
     handleType: String,
     layerID: String,
-    lookupValue: String,
-    serviceProvider: String,
-    addedOn: Number,
-    address: String,
-    state: String,
-    pincode: String,
+    handleValue: Object,
+    handleKey: String,
+    lookupHandleId: String,
   })
 );
 

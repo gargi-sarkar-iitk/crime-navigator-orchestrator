@@ -24,6 +24,7 @@ const {
   saveHandlesInfo,
   removeHandle,
   getValidationData,
+  getCrimePaths,
 } = require("../controller/user.controller");
 
 const {
@@ -94,6 +95,7 @@ router.get(
   fuzzySearch
 );
 
+router.get("/user/path/:searchItem", [verifyToken], getCrimePaths);
 router.get("/user/validations/:searchItem", [verifyToken], getValidationData);
 router.get("/user/handles-list", [verifyToken], getHandles);
 router.post("/user/handles/search", [verifyToken], searchThirdPartyHandles);
