@@ -619,7 +619,7 @@ const fetchHandles = (req, res) => {
 
       res.send({
         success: true,
-        response: formattedResponse,
+        handlesInfo: formattedResponse.handlesInfo,
       });
     });
 };
