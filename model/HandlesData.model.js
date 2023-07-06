@@ -1,9 +1,8 @@
 const mongoose = require("mongoose");
 
-const handlesLookupInfoSchema = new mongoose.Schema(
+const HandlesDataSchema = new mongoose.Schema(
   {
     handleType: String,
-    layerID: String,
     handleValue: Object,
     handleKey: String,
     lookupHandleId: {
@@ -12,18 +11,16 @@ const handlesLookupInfoSchema = new mongoose.Schema(
       required: true,
       auto: true,
     },
+    resolved: Boolean,
   },
   { versionKey: false }
 );
-handlesLookupInfoSchema.pre("save", function (next) {
+HandlesDataSchema.pre("save", function (next) {
   // Copy _id to handleId
   this.lookupHandleId = this._id;
   next();
 });
 
-const handlesLookupInfo = new mongoose.model(
-  "handles-lookup-info",
-  handlesLookupInfoSchema
-);
+const HandlesData = new mongoose.model("HandlesData", HandlesDataSchema);
 
-module.exports = handlesLookupInfo;
+module.exports = HandlesData;

@@ -5,8 +5,8 @@ const userRoutes = require("./routes/user.routes");
 const app = express();
 require("dotenv").config();
 const db = require("./model/index");
-const handlesList = require("./model/handles.list");
-const handles = db.handles;
+const handlesListData = require("./model/handles.list");
+const HandlesList = db.HandlesList;
 
 db.mongoose
   .connect(
@@ -26,10 +26,10 @@ db.mongoose
   });
 
 function initial() {
-  handles.estimatedDocumentCount((err, count) => {
+  HandlesList.estimatedDocumentCount((err, count) => {
     if (!err && count === 0) {
-      handlesList.forEach((handle) => {
-        new handles({
+      handlesListData.forEach((handle) => {
+        new HandlesList({
           handleType: handle.name,
           handleDesc: handle.desc,
           handleTitle: handle.title,
