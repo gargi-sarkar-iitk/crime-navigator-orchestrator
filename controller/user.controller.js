@@ -449,24 +449,40 @@ const saveHandlesInfo = async (req, res) => {
   const { layerID, handlesInfo } = req.body;
   const { userId } = req;
   const errorArray = [];
-  console.log("handlesInfo::", handlesInfo);
 
   processHandlesInfo(handlesInfo)
     .then((handleData) => {
+      const uniqueHandles = new Set();
+      const promises = [];
+
       handleData.forEach((handle) => {
-        createHandlesMetaData(userId, layerID, handle)
-          .then((savedHandlesMetaData) => {
-            console.log("SAVED", savedHandlesMetaData);
-          })
-          .catch((error) => {
-            errorArray.push(error);
+        if (!uniqueHandles.has(handle.lookupHandleId)) {
+          uniqueHandles.add(handle.lookupHandleId);
+          promises.push(
+            createHandlesMetaData(userId, layerID, handle)
+              .then((savedHandlesMetaData) => {
+                console.log("SAVED", savedHandlesMetaData);
+              })
+              .catch((error) => {
+                errorArray.push(error);
+              })
+          );
+        }
+      });
+
+      Promise.all(promises)
+        .then(() => {
+          res.send({
+            success: true,
+            message: "Successfully saved!",
           });
-      });
-      res.send({
-        success: true,
-        message: "Successfully saved!",
-      });
-      return;
+        })
+        .catch((error) => {
+          res.send({
+            success: false,
+            message: error,
+          });
+        });
     })
     .catch((error) => {
       res.send({
@@ -491,14 +507,12 @@ const processHandlesInfo = async (handlesInfo) => {
 };
 
 const createHandlesMetaData = (userId, layerID, handle) => {
-  console.log("LOOKUP HANDLE ID:: ", handle.lookupHandleId);
   return new Promise((resolve, reject) => {
     HandlesMetaData.findOne({
       layerId: layerID,
       lookupHandleId: handle.lookupHandleId,
     }).then((response) => {
       if (response) {
-        console.log("Already Found", response);
         reject(handle.lookupHandleId, "Already Found");
         return;
       } else {
@@ -509,7 +523,6 @@ const createHandlesMetaData = (userId, layerID, handle) => {
         })
           .save()
           .then((response) => {
-            console.log("RESPONSE", response);
             resolve(response);
           })
           .catch((error) => {
@@ -521,31 +534,30 @@ const createHandlesMetaData = (userId, layerID, handle) => {
 };
 
 const removeHandle = async (req, res) => {
-  try {
-    const { layerId, lookupHandleId } = req.body;
-    const layer = await Layer.findOne({ layerID: layerId });
-
-    // Remove handleID from the handles array in the layer
-    layer.handles = layer.handles.filter(
-      (handle) => String(handle) !== String(lookupHandleId)
-    );
-
-    // Remove handle from the handlesLookupInfo collection
-    await handlesLookupInfo.deleteOne({ lookupHandleId: lookupHandleId });
-
-    await layer.save(); // Save the updated layer
-
-    res.send({
-      success: true,
-      message: "Handle removed successfully",
+  const { layerId, lookupHandleId } = req.body;
+  HandlesMetaData.deleteOne({
+    layerId: layerId,
+    lookupHandleId: lookupHandleId,
+  })
+    .then((response) => {
+      if (response.deletedCount > 0) {
+        res.send({
+          success: true,
+          message: "Successfully removed!",
+        });
+      } else {
+        res.send({
+          success: false,
+          message: "No record found!",
+        });
+      }
+    })
+    .catch((error) => {
+      res.send({
+        success: false,
+        message: error,
+      });
     });
-  } catch (error) {
-    console.log(error);
-    res.send({
-      success: false,
-      message: "Error removing handle",
-    });
-  }
 };
 
 const getValidationData = async (req, res) => {
