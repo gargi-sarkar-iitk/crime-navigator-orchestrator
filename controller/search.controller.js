@@ -18,6 +18,7 @@ const searchItems = async (req, res, next) => {
       })),
     })
     .then((searchResults) => {
+      req.searchResults = [];
       console.log(searchResults, "SEARCH RESULTS");
       if (!searchResults.length) {
         next();
@@ -25,10 +26,12 @@ const searchItems = async (req, res, next) => {
       }
       getCrimepathResults(searchResults).then((result) => {
         getValidationResults(result).then((final) => {
-          res.status(200).send({
-            success: true,
-            result: final,
-          });
+          req.searchResults.push(final);
+          next();
+          // res.status(200).send({
+          //   success: true,
+          //   result: final,
+          // });
           return;
         });
       });
@@ -101,7 +104,7 @@ const searchTechnique = (req, res, next) => {
           next();
           return;
         }
-        compareAgainstValidationData(finalResult, res);
+        compareAgainstValidationData(finalResult, res, next, req);
       });
     });
 };
@@ -166,14 +169,14 @@ const searchSubTechnique = async (req, res, next) => {
             return;
           }
           console.log("FINAL RESULT:: ", finalResult);
-          compareAgainstValidationData(finalResult, res);
+          compareAgainstValidationData(finalResult, res, next, req);
         });
         // compareAgainstValidationData(data, res);
         // res.status(200).send({
         //   success: true,
         //   result: data,
         // });
-       });
+      });
     })
     .catch((err) => {
       console.log("Error executing MongoDB query:", err);
@@ -231,12 +234,14 @@ const fuzzySearch = (req, res) => {
   });
 };
 
-const compareAgainstValidationData = (searchedIDs, res) => {
+const compareAgainstValidationData = (searchedIDs, res, next, req) => {
   crimePaths.find({}).then((paths) => {
     generateScores(paths, searchedIDs).then((scores) => {
-      console.log("Scores: ", scores);
       scores[0].sort((a, b) => b.score - a.score);
+      console.log("Scores: ", scores);
       getMatchedValidationData(scores[0]).then((valData) => {
+        req.searchResults.push(valData);
+        // next();
         res.status(200).send({
           success: true,
           result: valData,
