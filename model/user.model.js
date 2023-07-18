@@ -1,20 +1,18 @@
 const mongoose = require("mongoose");
 
-const User = mongoose.model(
-  "User",
-  new mongoose.Schema(
-    {
-      userId: String,
-      layers: [
-        {
-          type: mongoose.Types.ObjectId,
-          ref: "Layer",
-          unique: true,
-        },
-      ],
-    },
-    { versionKey: false }
-  )
+const UserSchema = new mongoose.Schema(
+  {
+    userId: String,
+    // layers: [
+    //   {
+    //     type: mongoose.Schema.Types.ObjectId,
+    //     ref: "Layer",
+    //   },
+    // ],
+  },
+  { versionKey: false }
 );
+
+const User = mongoose.model("User", UserSchema);
 
 module.exports = User;

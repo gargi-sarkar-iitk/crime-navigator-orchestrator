@@ -34,32 +34,29 @@ const checkUser = (req, res) => {
 };
 
 const registerUser = (req, res) => {
-  User.findOne({
-    userId: req.userId,
-  }).exec((err, user) => {
+  User.findOne({ userId: req.userId }).exec((err, user) => {
     if (err) {
-      res.status(500).send({
-        message: err,
-      });
+      res.status(500).send({ message: err });
+      return;
     }
-    if (!user) {
-      const newUser = new User({
-        userId: req.userId,
-      });
-      newUser.save((err, user) => {
-        if (err) {
-          res.status(500).send({
-            message: err,
-          });
-        }
-        if (user) {
-          res.status(200).send({
-            status: true,
-            message: "Registered",
-          });
-        }
-      });
+    if (user) {
+      res.status(200).send({ message: "User already exists" });
+      return;
     }
+    const newUser = new User({
+      userId: req.userId,
+    });
+    newUser.save((err, user) => {
+      if (err) {
+        console.log(err);
+        res.status(500).send({ message: err });
+        return;
+      }
+      res
+        .status(200)
+        .send({ message: "User registered successfully", status: true });
+      return;
+    });
   });
 };
 
@@ -70,7 +67,7 @@ const createLayer = async (req, res) => {
       res.status(404).send({ message: "User not found" });
       return;
     }
-    if (user.layers) {
+    if (user) {
       const newLayer = new Layer({
         title: req.body.title || "",
         description: req.body.description || "",
@@ -81,7 +78,6 @@ const createLayer = async (req, res) => {
       });
       const savedLayer = await newLayer.save();
       delete savedLayer._id;
-      user.layers.push(savedLayer);
       const newLayerInfo = JSON.parse(JSON.stringify(savedLayer));
       delete newLayerInfo._id;
       const savedUserInfo = await user.save();
