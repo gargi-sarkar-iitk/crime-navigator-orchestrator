@@ -33,16 +33,9 @@ const checkUser = (req, res) => {
   });
 };
 
-const registerUser = (req, res) => {
-  User.findOne({ userId: req.userId }).exec((err, user) => {
-    if (err) {
-      res.status(500).send({ message: err });
-      return;
-    }
-    if (user) {
-      res.status(200).send({ message: "User already exists" });
-      return;
-    }
+const registerUser = async (req, res) => {
+  const user = await User.findOne({ userId: req.userId });
+  if (!user) {
     const newUser = new User({
       userId: req.userId,
     });
@@ -57,7 +50,10 @@ const registerUser = (req, res) => {
         .send({ message: "User registered successfully", status: true });
       return;
     });
-  });
+  } else {
+    res.status(200).send({ message: "User already registered", status: true });
+    return;
+  }
 };
 
 const createLayer = async (req, res) => {
