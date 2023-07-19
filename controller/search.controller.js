@@ -18,7 +18,6 @@ const searchItems = async (req, res, next) => {
       })),
     })
     .then((searchResults) => {
-      req.searchResults = [];
       console.log(searchResults, "SEARCH RESULTS");
       if (!searchResults.length) {
         next();
@@ -26,7 +25,7 @@ const searchItems = async (req, res, next) => {
       }
       getCrimepathResults(searchResults).then((result) => {
         getValidationResults(result).then((final) => {
-          req.searchResults.push(final);
+          req.validationResult = final;
           next();
           // res.status(200).send({
           //   success: true,
@@ -100,11 +99,15 @@ const searchTechnique = (req, res, next) => {
     ])
     .then((results) => {
       processTechniqueResult(results).then(async (finalResult) => {
-        if (!finalResult.length) {
-          next();
-          return;
+        // if (!finalResult.length) {
+        //   return;
+        // }
+        if (!req.searchResults) {
+          req.searchResults = [];
         }
-        compareAgainstValidationData(finalResult, res, next, req);
+        req.searchResults.push(...finalResult);
+        next();
+        // compareAgainstValidationData(finalResult, res, next, req);
       });
     });
 };
@@ -135,10 +138,6 @@ const searchSubTechnique = async (req, res, next) => {
     .aggregate([
       {
         $match: {
-          // title: {
-          //   $regex: req.body.searchItems.join("|"),
-          //   $options: "i",
-          // },
           $or: req.body.searchItems.map((keyword) => ({
             title: {
               $regex: keyword,
@@ -168,14 +167,12 @@ const searchSubTechnique = async (req, res, next) => {
             next();
             return;
           }
-          console.log("FINAL RESULT:: ", finalResult);
-          compareAgainstValidationData(finalResult, res, next, req);
+          if (!req.searchResults) {
+            req.searchResults = [];
+          }
+          req.searchResults.push(...finalResult);
+          compareAgainstValidationData(req.searchResults, res, next, req);
         });
-        // compareAgainstValidationData(data, res);
-        // res.status(200).send({
-        //   success: true,
-        //   result: data,
-        // });
       });
     })
     .catch((err) => {
@@ -244,7 +241,7 @@ const compareAgainstValidationData = (searchedIDs, res, next, req) => {
         // next();
         res.status(200).send({
           success: true,
-          result: valData,
+          result: [...req.validationResult, ...valData],
         });
       });
     });
