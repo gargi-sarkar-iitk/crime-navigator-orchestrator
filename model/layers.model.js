@@ -16,6 +16,23 @@ const Layer = mongoose.model(
       description: String,
       userId: String,
       selectedItems: Array,
+      ownedBy: [
+        {
+          userId: String,
+          email: String,
+          permission: Number,
+        },
+      ],
+      accessedBy: [
+        {
+          userId: String,
+          email: String,
+          permission: {
+            type: Number,
+            default: 1,
+          },
+        },
+      ],
     },
     { versionKey: false }
   )

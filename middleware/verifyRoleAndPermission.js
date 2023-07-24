@@ -1,4 +1,8 @@
 const axios = require("axios").create();
+const db = require("../model/");
+const Layer = db.layers;
+const PERMISSION = require("../config/privilege.config");
+
 const verifyRoleAndPermission = (permission, type) => {
   return async (req, res, next) => {
     let token = req.headers["x-access-token"];
@@ -33,10 +37,32 @@ const verifyRoleAndPermission = (permission, type) => {
         return;
       })
       .catch((err) => {
-        res.status(500).send({ message: "ROLES AND PERMISSION is DOWN" });
+        res.status(500).send({ message: err });
         return;
       });
   };
 };
 
-module.exports = { verifyRoleAndPermission };
+const verifyPermissionBit = (type) => {
+  return async (req, res) => {
+    Layer.findOne({ "accessedBy.userId": req.userId }).then((layerInfo) => {
+      if (layerInfo) {
+        const userInfo = layerInfo.accessedBy.find((item) => {
+          return item.userId == req.userId;
+        });
+
+        const permissionGranted = userInfo.permission & PERMISSION[type];
+        if (permissionGranted) {
+          next();
+        } else {
+          res.send({
+            success: false,
+            message: `No Permission, you need ${type} permission`,
+          });
+        }
+      }
+    });
+  };
+};
+
+module.exports = { verifyRoleAndPermission, verifyPermissionBit };

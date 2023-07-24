@@ -8,6 +8,7 @@ const HandlesData = db.HandlesData;
 const HandlesMetaData = db.HandlesMetaData;
 const validationData = db.validationData;
 const crimePaths = db.crimepaths;
+const layerPermission = require("../config/layerPermission.config");
 
 const getProfile = (req, res) => {
   res.status(200).send({
@@ -38,6 +39,7 @@ const registerUser = async (req, res) => {
   if (!user) {
     const newUser = new User({
       userId: req.userId,
+      email: req.body.email,
     });
     newUser.save((err, user) => {
       if (err) {
@@ -64,6 +66,11 @@ const createLayer = async (req, res) => {
       return;
     }
     if (user) {
+      const owner = {
+        userId: user.userId,
+        email: user.email,
+        permission: layerPermission[req.body.permission],
+      };
       const newLayer = new Layer({
         title: req.body.title || "",
         description: req.body.description || "",
@@ -71,6 +78,7 @@ const createLayer = async (req, res) => {
         userId: user.userId,
         createdAt: Date.now(),
         updatedAt: Date.now(),
+        ownedBy: [owner],
       });
       const savedLayer = await newLayer.save();
       delete savedLayer._id;
@@ -85,6 +93,217 @@ const createLayer = async (req, res) => {
   } catch (err) {
     res.status(500).send({ message: err });
   }
+};
+
+const shareLayer = (req, res) => {
+  Layer.findOne({ userId: req.userId, layerID: req.params.layerID })
+    .then((layer) => {
+      if (!layer) {
+        res.status(200).send({ success: false, message: "Layer not found" });
+        return;
+      } else {
+        User.findOne({ userId: req.body.userId }).then((user) => {
+          if (!user) {
+            res.send({
+              success: false,
+              message: "User not found",
+            });
+            return;
+          } else {
+            const newSharedUser = {
+              userId: user.userId,
+              email: user.email,
+            };
+            // Make sure the accessedBy array doesn't have duplicate users
+            const accessedBy = layer.accessedBy;
+            const found = accessedBy.some(
+              (accessed) => accessed.userId === newSharedUser.userId
+            );
+            if (found) {
+              res.status(200).send({
+                success: false,
+                message: "User already has access to this layer",
+              });
+              return;
+            }
+            layer.accessedBy.push(newSharedUser);
+            layer.save((err, layer) => {
+              if (err) {
+                res.status(500).send({
+                  success: false,
+                  message: "Error sharing layer",
+                });
+                return;
+              }
+              res.status(200).send({
+                success: true,
+                message: "Layer shared successfully",
+              });
+              return;
+            });
+          }
+        });
+      }
+    })
+    .catch((err) => {
+      res.status(500).send({
+        success: false,
+        message: err,
+      });
+      return;
+    });
+};
+
+const removeSharedLayer = (req, res) => {
+  Layer.findOne({ userId: req.userId, layerID: req.params.layerID })
+    .then((layer) => {
+      if (!layer) {
+        res.status(200).send({ success: false, message: "Layer not found" });
+        return;
+      } else {
+        const newSharedUser = {
+          userId: req.body.userId,
+          email: req.body.email,
+        };
+        // Make sure the accessedBy array doesn't have duplicate users
+        const accessedBy = layer.accessedBy;
+        const found = accessedBy.some(
+          (accessed) => accessed.userId === newSharedUser.userId
+        );
+        if (!found) {
+          res.status(200).send({
+            success: false,
+            message: "User does not have access to this layer",
+          });
+          return;
+        }
+        layer.accessedBy = layer.accessedBy.filter(
+          (accessed) => accessed.userId !== newSharedUser.userId
+        );
+        layer.save((err, layer) => {
+          if (err) {
+            res.status(500).send({
+              success: false,
+              message: "Error removing user access",
+            });
+            return;
+          }
+          res.status(200).send({
+            success: true,
+            message: "User access removed successfully",
+          });
+          return;
+        });
+      }
+    })
+    .catch((err) => {
+      res.status(500).send({
+        success: false,
+        message: err,
+      });
+      return;
+    });
+};
+
+const getSharedLayers = (req, res) => {
+  Layer.find({ "accessedBy.userId": req.userId }).then((layers) => {
+    if (!layers) {
+      res.status(200).send({ success: false, message: "Layers not found" });
+      return;
+    } else {
+      const sanitizedLayers = layers.map((layer) => {
+        const { accessedBy, ...sanitizedLayer } = layer.toObject();
+        return sanitizedLayer;
+      });
+      res.status(200).send({ success: true, layers: sanitizedLayers });
+      return;
+    }
+  });
+};
+
+const changeLayerPermission = (req, res) => {
+  Layer.findOne({ userId: req.userId, layerID: req.params.layerID })
+    .then((layer) => {
+      if (!layer) {
+        res.status(200).send({ success: false, message: "Layer not found" });
+        return;
+      } else {
+        const newSharedUser = {
+          userId: req.body.userId,
+          email: req.body.email,
+          permission: layerPermission[req.body.permission],
+        };
+        // Make sure the accessedBy array doesn't have duplicate users
+        const accessedBy = layer.accessedBy;
+        const found = accessedBy.some(
+          (user) => user.userId === newSharedUser.userId
+        );
+        if (!found) {
+          res.status(200).send({
+            success: false,
+            message: "User does not have access to this layer",
+          });
+          return;
+        }
+        layer.accessedBy.forEach((user) => {
+          if (user.userId === newSharedUser.userId) {
+            user.permission = newSharedUser.permission;
+          }
+        });
+        layer.save((err, layer) => {
+          if (err) {
+            res.status(500).send({
+              success: false,
+              message: "Error changing layer permission",
+            });
+            return;
+          }
+          res.status(200).send({
+            success: true,
+            message: "Layer permission changed successfully",
+          });
+          return;
+        });
+      }
+    })
+    .catch((err) => {
+      res.status(500).send({
+        success: false,
+        message: err,
+      });
+      return;
+    });
+};
+
+const fetchUsers = (req, res) => {
+  User.find({}).then((response) => {
+    if (response.length) {
+      res.send({
+        success: true,
+        response: response,
+      });
+    } else {
+      res.send({
+        success: false,
+        message: "No users found!",
+      });
+    }
+  });
+};
+
+const fetchSharedList = (req, res) => {
+  Layer.findOne({ userId: req.userId, layerID: req.params.layerID }).then(
+    (layerInfo) => {
+      if (!layerInfo) {
+        res.status(200).send({ success: false, message: "Layer not found" });
+        return;
+      } else {
+        const sharedList = layerInfo.accessedBy;
+        res.status(200).send({ success: true, sharedList: sharedList });
+        return;
+      }
+    }
+  );
 };
 
 const getAllLayers = (req, res) => {
@@ -637,6 +856,12 @@ module.exports = {
   getLayer,
   updateLayer,
   deleteLayer,
+  shareLayer,
+  removeSharedLayer,
+  getSharedLayers,
+  changeLayerPermission,
+  fetchUsers,
+  fetchSharedList,
   getHandles,
   searchThirdPartyHandles,
   saveHandlesInfo,

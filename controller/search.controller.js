@@ -17,20 +17,20 @@ const searchItems = async (req, res, next) => {
         },
       })),
     })
+
     .then((searchResults) => {
-      console.log(searchResults, "SEARCH RESULTS");
       if (!searchResults.length) {
         next();
         return;
       }
+      searchResults = searchResults.reverse();
+
       getCrimepathResults(searchResults).then((result) => {
         getValidationResults(result).then((final) => {
-          req.validationResult = final;
+          if (final) {
+            req.validationResult = final;
+          }
           next();
-          // res.status(200).send({
-          //   success: true,
-          //   result: final,
-          // });
           return;
         });
       });
@@ -42,11 +42,11 @@ const getCrimepathResults = (searchResults) => {
   return new Promise((resolve, reject) => {
     const hashMap = {};
     searchResults.forEach(async (result) => {
-      if (hashMap[result.parentID]) {
-        hashMap[result.parentID].push(result);
+      if (hashMap[result.uniqueId]) {
+        hashMap[result.uniqueId].push(result);
       } else {
-        hashMap[result.parentID] = [];
-        hashMap[result.parentID].push(result);
+        hashMap[result.uniqueId] = [];
+        hashMap[result.uniqueId].push(result);
       }
     });
     resolve(hashMap);
@@ -57,7 +57,7 @@ const getValidationResults = async (hashMap, path) => {
   return new Promise(async (resolve, reject) => {
     const finalresult = [];
     for (let [key, value] of Object.entries(hashMap)) {
-      await validationData.find({ uniqueID: key }).then((data) => {
+      await validationData.find({ uniqueId: key }).then((data) => {
         if (!data[0]) {
           reject(false);
         }
@@ -161,7 +161,7 @@ const searchSubTechnique = async (req, res, next) => {
           });
           return;
         }
-        // console.log("Search Results:: ", data);
+        console.log("Search Results:: ", data);
         processTechniqueResult(data).then(async (finalResult) => {
           if (!finalResult.length) {
             next();
@@ -239,9 +239,13 @@ const compareAgainstValidationData = (searchedIDs, res, next, req) => {
       getMatchedValidationData(scores[0]).then((valData) => {
         req.searchResults.push(valData);
         // next();
+        console.log("Final Result: ", req.validationResult);
+        const validationData = req.validationResult
+          ? [...req.validationResult]
+          : [];
         res.status(200).send({
           success: true,
-          result: [...req.validationResult, ...valData],
+          result: [...validationData, ...valData],
         });
       });
     });
@@ -307,7 +311,7 @@ const getMatchedValidationData = (scores) => {
   const promises = scores.map(async (score) => {
     const paths = await crimePaths.findOne({ _id: score.id });
     const result = await validationData.findOne({
-      uniqueID: paths.parentID,
+      uniqueId: paths.uniqueId,
     });
     const newData = {
       title: result.title,
