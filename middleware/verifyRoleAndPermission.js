@@ -44,7 +44,7 @@ const verifyRoleAndPermission = (permission, type) => {
 };
 
 const verifyPermissionBit = (type) => {
-  return async (req, res) => {
+  return async (req, res, next) => {
     Layer.findOne({ "accessedBy.userId": req.userId }).then((layerInfo) => {
       if (layerInfo) {
         const userInfo = layerInfo.accessedBy.find((item) => {
