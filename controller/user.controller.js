@@ -228,7 +228,7 @@ const changeLayerPermission = (req, res) => {
         res.status(200).send({ success: false, message: "Layer not found" });
         return;
       } else {
-        let checkForLayerPermission = layerPermission[req.body.permission]
+        let checkForLayerPermission = layerPermission[req.body.type]
           ? layerPermission
           : 0;
         if (!checkForLayerPermission) {
@@ -241,7 +241,7 @@ const changeLayerPermission = (req, res) => {
         const newSharedUser = {
           email: req.body.email,
           type: layerPermission,
-          permission: layerPermission[req.body.permission],
+          permission: layerPermission[req.body.type],
         };
         // Make sure the accessedBy array doesn't have duplicate users
         const accessedBy = layer.accessedBy;
@@ -259,7 +259,7 @@ const changeLayerPermission = (req, res) => {
         layer.accessedBy.forEach((user) => {
           if (user.email === newSharedUser.email) {
             user.permission = newSharedUser.permission;
-            user.type = req.body.permission;
+            user.type = req.body.type;
           }
         });
         layer.save((err, layer) => {
