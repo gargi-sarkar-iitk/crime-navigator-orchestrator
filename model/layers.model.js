@@ -27,6 +27,10 @@ const Layer = mongoose.model(
         {
           userId: String,
           email: String,
+          type: {
+            type: String,
+            default: "VIEWER",
+          },
           permission: {
             type: Number,
             default: 1,

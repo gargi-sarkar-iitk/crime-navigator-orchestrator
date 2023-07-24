@@ -102,7 +102,7 @@ const shareLayer = (req, res) => {
         res.status(200).send({ success: false, message: "Layer not found" });
         return;
       } else {
-        User.findOne({ userId: req.body.userId }).then((user) => {
+        User.findOne({ email: req.body.email }).then((user) => {
           if (!user) {
             res.send({
               success: false,
@@ -117,7 +117,7 @@ const shareLayer = (req, res) => {
             // Make sure the accessedBy array doesn't have duplicate users
             const accessedBy = layer.accessedBy;
             const found = accessedBy.some(
-              (accessed) => accessed.userId === newSharedUser.userId
+              (accessed) => accessed.email === newSharedUser.email
             );
             if (found) {
               res.status(200).send({
@@ -228,16 +228,27 @@ const changeLayerPermission = (req, res) => {
         res.status(200).send({ success: false, message: "Layer not found" });
         return;
       } else {
+        let checkForLayerPermission = layerPermission[req.body.permission]
+          ? layerPermission
+          : 0;
+        if (!checkForLayerPermission) {
+          res
+            .status(200)
+            .send({ success: false, message: "Invalid permission" });
+          return;
+        }
+
         const newSharedUser = {
-          userId: req.body.userId,
           email: req.body.email,
+          type: layerPermission,
           permission: layerPermission[req.body.permission],
         };
         // Make sure the accessedBy array doesn't have duplicate users
         const accessedBy = layer.accessedBy;
         const found = accessedBy.some(
-          (user) => user.userId === newSharedUser.userId
+          (user) => user.email === newSharedUser.email
         );
+        console.log(found, "FOUND");
         if (!found) {
           res.status(200).send({
             success: false,
@@ -246,8 +257,9 @@ const changeLayerPermission = (req, res) => {
           return;
         }
         layer.accessedBy.forEach((user) => {
-          if (user.userId === newSharedUser.userId) {
+          if (user.email === newSharedUser.email) {
             user.permission = newSharedUser.permission;
+            user.type = req.body.permission;
           }
         });
         layer.save((err, layer) => {
@@ -273,6 +285,15 @@ const changeLayerPermission = (req, res) => {
       });
       return;
     });
+};
+
+const getPermissionType = () => {
+  switch (type) {
+    case "VIEWER":
+      return 1;
+    case "EDITOR":
+      return 2;
+  }
 };
 
 const fetchUsers = (req, res) => {
