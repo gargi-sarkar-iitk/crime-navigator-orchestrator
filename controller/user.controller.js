@@ -216,7 +216,7 @@ const getSharedLayers = (req, res) => {
         const { accessedBy, ...sanitizedLayer } = layer.toObject();
         return sanitizedLayer;
       });
-      res.status(200).send({ success: true, layers: sanitizedLayers });
+      res.status(200).send({ success: true, layersList: sanitizedLayers });
       return;
     }
   });
