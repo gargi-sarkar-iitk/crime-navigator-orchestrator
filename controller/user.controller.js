@@ -113,6 +113,7 @@ const shareLayer = (req, res) => {
             const newSharedUser = {
               userId: user.userId,
               email: user.email,
+              type: req.body.type,
             };
             // Make sure the accessedBy array doesn't have duplicate users
             const accessedBy = layer.accessedBy;
