@@ -7,7 +7,7 @@ const crimePaths = mongoose.model(
     desc: String,
     reference_links: Array,
     path: Array,
-    parentID: String,
+    uniqueId: mongoose.Types.ObjectId,
   })
 );
 

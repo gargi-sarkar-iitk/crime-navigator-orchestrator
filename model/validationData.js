@@ -5,7 +5,7 @@ const validationData = mongoose.model(
   new mongoose.Schema({
     title: String,
     desc: String,
-    uniqueID: String,
+    uniqueId: mongoose.Types.ObjectId,
   })
 );
 

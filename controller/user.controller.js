@@ -3,11 +3,12 @@ const axios = require("axios");
 const oui = require("oui");
 const User = db.user;
 const Layer = db.layers;
-const Handles = db.handles;
-const lookupHandles = db.lookupHandles;
-const handlesLookupInfo = db.handlesLookupInfo;
+const Handles = db.HandlesList;
+const HandlesData = db.HandlesData;
+const HandlesMetaData = db.HandlesMetaData;
 const validationData = db.validationData;
 const crimePaths = db.crimepaths;
+const layerPermission = require("../config/layerPermission.config");
 
 const getProfile = (req, res) => {
   res.status(200).send({
@@ -33,34 +34,28 @@ const checkUser = (req, res) => {
   });
 };
 
-const registerUser = (req, res) => {
-  User.findOne({
-    userId: req.userId,
-  }).exec((err, user) => {
-    if (err) {
-      res.status(500).send({
-        message: err,
-      });
-    }
-    if (!user) {
-      const newUser = new User({
-        userId: req.userId,
-      });
-      newUser.save((err, user) => {
-        if (err) {
-          res.status(500).send({
-            message: err,
-          });
-        }
-        if (user) {
-          res.status(200).send({
-            status: true,
-            message: "Registered",
-          });
-        }
-      });
-    }
-  });
+const registerUser = async (req, res) => {
+  const user = await User.findOne({ userId: req.userId });
+  if (!user) {
+    const newUser = new User({
+      userId: req.userId,
+      email: req.body.email,
+    });
+    newUser.save((err, user) => {
+      if (err) {
+        console.log(err);
+        res.status(500).send({ message: err });
+        return;
+      }
+      res
+        .status(200)
+        .send({ message: "User registered successfully", status: true });
+      return;
+    });
+  } else {
+    res.status(200).send({ message: "User already registered", status: true });
+    return;
+  }
 };
 
 const createLayer = async (req, res) => {
@@ -70,7 +65,12 @@ const createLayer = async (req, res) => {
       res.status(404).send({ message: "User not found" });
       return;
     }
-    if (user.layers) {
+    if (user) {
+      const owner = {
+        userId: user.userId,
+        email: user.email,
+        permission: layerPermission[req.body.permission],
+      };
       const newLayer = new Layer({
         title: req.body.title || "",
         description: req.body.description || "",
@@ -78,10 +78,10 @@ const createLayer = async (req, res) => {
         userId: user.userId,
         createdAt: Date.now(),
         updatedAt: Date.now(),
+        ownedBy: [owner],
       });
       const savedLayer = await newLayer.save();
       delete savedLayer._id;
-      user.layers.push(savedLayer);
       const newLayerInfo = JSON.parse(JSON.stringify(savedLayer));
       delete newLayerInfo._id;
       const savedUserInfo = await user.save();
@@ -95,10 +95,244 @@ const createLayer = async (req, res) => {
   }
 };
 
+const shareLayer = (req, res) => {
+  Layer.findOne({ userId: req.userId, layerID: req.params.layerID })
+    .then((layer) => {
+      if (!layer) {
+        res.status(200).send({ success: false, message: "Layer not found" });
+        return;
+      } else {
+        User.findOne({ email: req.body.email }).then((user) => {
+          if (!user) {
+            res.send({
+              success: false,
+              message: "User not found",
+            });
+            return;
+          } else {
+            const newSharedUser = {
+              userId: user.userId,
+              email: user.email,
+              type: req.body.type,
+              permission: layerPermission[req.body.type],
+            };
+            // Make sure the accessedBy array doesn't have duplicate users
+            const accessedBy = layer.accessedBy;
+            const found = accessedBy.some(
+              (accessed) => accessed.email === newSharedUser.email
+            );
+            if (found) {
+              res.status(200).send({
+                success: false,
+                message: "User already has access to this layer",
+              });
+              return;
+            }
+            layer.accessedBy.push(newSharedUser);
+            layer.save((err, layer) => {
+              if (err) {
+                res.status(500).send({
+                  success: false,
+                  message: "Error sharing layer",
+                });
+                return;
+              }
+              res.status(200).send({
+                success: true,
+                message: "Layer shared successfully",
+              });
+              return;
+            });
+          }
+        });
+      }
+    })
+    .catch((err) => {
+      res.status(500).send({
+        success: false,
+        message: err,
+      });
+      return;
+    });
+};
+
+const removeSharedLayer = (req, res) => {
+  Layer.findOne({ userId: req.userId, layerID: req.params.layerID })
+    .then((layer) => {
+      if (!layer) {
+        res.status(200).send({ success: false, message: "Layer not found" });
+        return;
+      } else {
+        const newSharedUser = {
+          userId: req.body.userId,
+          email: req.body.email,
+        };
+        // Make sure the accessedBy array doesn't have duplicate users
+        const accessedBy = layer.accessedBy;
+        const found = accessedBy.some(
+          (accessed) => accessed.userId === newSharedUser.userId
+        );
+        if (!found) {
+          res.status(200).send({
+            success: false,
+            message: "User does not have access to this layer",
+          });
+          return;
+        }
+        layer.accessedBy = layer.accessedBy.filter(
+          (accessed) => accessed.userId !== newSharedUser.userId
+        );
+        layer.save((err, layer) => {
+          if (err) {
+            res.status(500).send({
+              success: false,
+              message: "Error removing user access",
+            });
+            return;
+          }
+          res.status(200).send({
+            success: true,
+            message: "User access removed successfully",
+          });
+          return;
+        });
+      }
+    })
+    .catch((err) => {
+      res.status(500).send({
+        success: false,
+        message: err,
+      });
+      return;
+    });
+};
+
+const getSharedLayers = (req, res) => {
+  console.log(req.userId, "USERID");
+  Layer.find({ "accessedBy.userId": req.userId }).then((layers) => {
+    if (!layers) {
+      res.status(200).send({ success: false, message: "Layers not found" });
+      return;
+    } else {
+      const sanitizedLayers = layers.map((layer) => {
+        const { accessedBy, ...sanitizedLayer } = layer.toObject();
+        return sanitizedLayer;
+      });
+      res.status(200).send({ success: true, layersList: sanitizedLayers });
+      return;
+    }
+  });
+};
+
+const changeLayerPermission = (req, res) => {
+  Layer.findOne({ userId: req.userId, layerID: req.params.layerID })
+    .then((layer) => {
+      if (!layer) {
+        res.status(200).send({ success: false, message: "Layer not found" });
+        return;
+      } else {
+        let checkForLayerPermission = layerPermission[req.body.type]
+          ? layerPermission
+          : 0;
+        if (!checkForLayerPermission) {
+          res
+            .status(200)
+            .send({ success: false, message: "Invalid permission" });
+          return;
+        }
+
+        const newSharedUser = {
+          email: req.body.email,
+          type: layerPermission,
+          permission: layerPermission[req.body.type],
+        };
+        // Make sure the accessedBy array doesn't have duplicate users
+        const accessedBy = layer.accessedBy;
+        const found = accessedBy.some(
+          (user) => user.email === newSharedUser.email
+        );
+        console.log(found, "FOUND");
+        if (!found) {
+          res.status(200).send({
+            success: false,
+            message: "User does not have access to this layer",
+          });
+          return;
+        }
+        layer.accessedBy.forEach((user) => {
+          if (user.email === newSharedUser.email) {
+            user.permission = newSharedUser.permission;
+            user.type = req.body.type;
+          }
+        });
+        layer.save((err, layer) => {
+          if (err) {
+            res.status(500).send({
+              success: false,
+              message: "Error changing layer permission",
+            });
+            return;
+          }
+          res.status(200).send({
+            success: true,
+            message: "Layer permission changed successfully",
+          });
+          return;
+        });
+      }
+    })
+    .catch((err) => {
+      res.status(500).send({
+        success: false,
+        message: err,
+      });
+      return;
+    });
+};
+
+const getPermissionType = () => {
+  switch (type) {
+    case "VIEWER":
+      return 1;
+    case "EDITOR":
+      return 2;
+  }
+};
+
+const fetchUsers = (req, res) => {
+  User.find({}).then((response) => {
+    if (response.length) {
+      res.send({
+        success: true,
+        response: response,
+      });
+    } else {
+      res.send({
+        success: false,
+        message: "No users found!",
+      });
+    }
+  });
+};
+
+const fetchSharedList = (req, res) => {
+  Layer.findOne({ userId: req.userId, layerID: req.params.layerID }).then(
+    (layerInfo) => {
+      if (!layerInfo) {
+        res.status(200).send({ success: false, message: "Layer not found" });
+        return;
+      } else {
+        const sharedList = layerInfo.accessedBy;
+        res.status(200).send({ success: true, sharedList: sharedList });
+        return;
+      }
+    }
+  );
+};
+
 const getAllLayers = (req, res) => {
   const { page = 1, limit = 10 } = req.query;
   Layer.find({ userId: req.userId })
-    .populate("handles")
     .limit(limit * 1)
     .skip((page - 1) * limit)
     .sort({ updatedAt: -1 })
@@ -119,23 +353,6 @@ const getAllLayers = (req, res) => {
       }
       const newLayers = JSON.parse(JSON.stringify(layers));
       newLayers.forEach((layer) => {
-        const groupedHandles = {};
-        layer.handles.forEach((handle) => {
-          if (groupedHandles[handle]) {
-            groupedHandles[handle].push({
-              layerId: handle.layerID,
-              lookupHandleId: handle.lookupHandleId,
-            });
-          } else {
-            groupedHandles[handle.handleType] = [
-              {
-                layerId: handle.layerID,
-                lookupHandleId: handle.lookupHandleId,
-              },
-            ];
-          }
-        });
-        layer.handles = groupedHandles;
         delete layer._id;
       });
       res.status(200).send({
@@ -146,129 +363,37 @@ const getAllLayers = (req, res) => {
 };
 
 const getLayer = (req, res) => {
-  Layer.find({ userId: req.userId, layerID: req.params.layerID })
-    .populate("handles")
-    .exec((err, layer) => {
-      if (err) {
-        res
-          .status(200)
-          .send({ success: false, message: "Error finding a layer" });
-        return;
-      }
-      if (layer && layer.length) {
-        const newLayer = JSON.parse(JSON.stringify(layer[0]));
-        delete newLayer._id;
+  Layer.find({ layerID: req.params.layerID }).exec((err, layer) => {
+    if (err) {
+      res
+        .status(200)
+        .send({ success: false, message: "Error finding a layer" });
+      return;
+    }
+    if (layer && layer.length) {
+      const newLayer = JSON.parse(JSON.stringify(layer[0]));
+      delete newLayer._id;
 
-        // Group handles by handleType
-        const groupedHandles = {};
-        newLayer.handles.forEach((handle) => {
-          if (groupedHandles[handle.handleType]) {
-            groupedHandles[handle.handleType].push({
-              layerId: handle.layerID,
-              lookupHandleId: handle.lookupHandleId,
-            });
-          } else {
-            groupedHandles[handle.handleType] = [
-              {
-                layerId: handle.layerID,
-                lookupHandleId: handle.lookupHandleId,
-              },
-            ];
-          }
-        });
-
-        res.status(200).send({
-          success: true,
-          layer: {
-            ...newLayer,
-            handles: groupedHandles,
-          },
-        });
-        return;
-      }
       res.status(200).send({
-        success: false,
-        message: "EMPTY",
+        success: true,
+        layer: {
+          ...newLayer,
+        },
       });
+      return;
+    }
+    res.status(200).send({
+      success: false,
+      message: "EMPTY",
     });
+  });
 };
 
-// getLayer with pagination that sorts by updatedAt
-// const getLayer = (req, res) => {
-//   const { page = 1, limit = 10 } = req.query;
-//   Layer.find({ userId: req.userId, layerID: req.params.layerID })
-//     .populate("handles")
-//     .limit(limit * 1)
-//     .skip((page - 1) * limit)
-//     .sort({ updatedAt: -1 })
-//     .exec((err, layer) => {
-//       if (err) {
-//         res
-//           .status(200)
-//           .send({ success: false, message: "Error finding a layer" });
-//         return;
-//       }
-//       if (layer && layer.length) {
-//         const newLayer = JSON.parse(JSON.stringify(layer[0]));
-//         delete newLayer._id;
-
-//         // Group handles by handleType
-//         const groupedHandles = {};
-//         newLayer.handles.forEach((handle) => {
-//           if (groupedHandles[handle.handleType]) {
-//             groupedHandles[handle.handleType].push({
-//               layerId: handle.layerID,
-//               value: handle.lookupValue,
-//               handleId: handle._id,
-//               serviceProvider: handle.serviceProvider,
-//               addedOn: handle.addedOn,
-//               locationDetails: {
-//                 address: handle.address,
-//                 state: handle.state,
-//               },
-//             });
-//           } else {
-//             groupedHandles[handle.handleType] = [
-//               {
-//                 layerId: handle.layerID,
-//                 value: handle.lookupValue,
-//                 serviceProvider: handle.serviceProvider,
-//                 handleId: handle._id,
-//                 addedOn: handle.addedOn,
-//                 locationDetails: {
-//                   address: handle.address,
-//                   state: handle.state,
-//                 },
-//               },
-//             ];
-//           }
-//         });
-
-//         res.status(200).send({
-//           success: true,
-//           layer: {
-//             ...newLayer,
-//             handles: groupedHandles,
-//           },
-//         });
-//         return;
-//       }
-//       res.status(200).send({
-//         success: false,
-//         message: "EMPTY",
-//       });
-//     });
-// };
-
 const updateLayer = (req, res) => {
-  Layer.findOneAndUpdate(
-    { userId: req.userId, layerID: req.params.layerID },
-    {},
-    (err, layer) => {
-      if (err) {
-        res.status(500).send({ message: "Error finding a layer" });
-        return;
-      }
+  Layer.findOne({
+    layerID: req.params.layerID,
+  })
+    .then((layer) => {
       if (layer) {
         updateLayerData(layer, req.body.layer);
         layer.updatedAt = Date.now();
@@ -283,11 +408,16 @@ const updateLayer = (req, res) => {
           }
         });
       } else {
-        res.status(404).send({ message: "EMPTY" });
+        res.status(404).send({ message: "Layer not found", success: false });
         return;
       }
-    }
-  );
+    })
+    .catch((error) => {
+      res
+        .status(500)
+        .send({ message: "Error updating a layer", success: false, error });
+      return;
+    });
 };
 
 const deleteLayer = (req, res) => {
@@ -385,12 +515,14 @@ const getHandles = (req, res) => {
         success: true,
         handles,
       });
+      return;
     })
     .catch((e) => {
       res.status(500).send({
         success: false,
         error: e,
       });
+      return;
     });
 };
 
@@ -398,132 +530,84 @@ const searchThirdPartyHandles = (req, res) => {
   const handleName = req.body.name;
   const handleValue = req.body.value;
 
-  lookupHandles.findOne({ handleKey: handleValue }).then((lookup) => {
+  HandlesData.findOne({ handleKey: handleValue }).then((lookup) => {
     if (lookup) {
       res.send({
         success: true,
         ...lookup.toObject(),
       });
     } else {
-      processThirdPartyAPI(handleName, handleValue).then((response) => {
-        if (!response || response.status == "fail") {
-          new lookupHandles({
-            handleType: handleName,
-            handleValue: null,
-            handleKey: handleValue,
-            resolved: false,
-          })
-            .save()
-            .then((response) => {
-              res.send({
-                success: false,
-                error: {
-                  code: "NOT_FOUND",
-                },
-                ...response.toObject(),
+      processThirdPartyAPI(handleName, handleValue)
+        .then((response) => {
+          if (!response || response.status == "fail") {
+            new HandlesData({
+              handleType: handleName,
+              handleValue: null,
+              handleKey: handleValue,
+              resolved: false,
+            })
+              .save()
+              .then((response) => {
+                res.send({
+                  success: false,
+                  error: {
+                    code: "NOT_FOUND",
+                  },
+                  ...response.toObject(),
+                });
               });
-            });
-          return;
-        } else {
-          new lookupHandles({
-            handleType: handleName,
-            handleValue: response,
-            handleKey: handleValue,
-            resolved: true,
-          })
-            .save()
-            .then((response) => {
-              res.send({
-                success: true,
-                ...response.toObject(),
+            return;
+          } else {
+            new HandlesData({
+              handleType: handleName,
+              handleValue: response,
+              handleKey: handleValue,
+              resolved: true,
+            })
+              .save()
+              .then((response) => {
+                res.send({
+                  success: true,
+                  ...response.toObject(),
+                });
               });
-            });
-        }
-      });
-    }
-  });
-};
-
-const saveHandlesInfo = async (req, res) => {
-  try {
-    let { layerID, handlesInfo } = req.body;
-    let layer = await Layer.findOne({ layerID: layerID });
-
-    let processedHandles = await processEachHandles({
-      layerID,
-      handlesInfo,
-      layer,
-    });
-    layer.updatedAt = Date.now();
-    layer.save(); // Save the updated layer
-
-    res.send({
-      success: true,
-      layer: layer,
-      message: "Testing",
-    });
-  } catch (error) {
-    console.log(error);
-    res.send({
-      success: false,
-      message: "Error saving handles",
-    });
-  }
-};
-
-const createNewHandles = (params) => {
-  const { handlesInfo, handle, layerID, layer } = params;
-  const promises = handlesInfo[handle].map((info) => {
-    return new Promise((resolve, reject) => {
-      lookupHandles
-        .findOne({ lookupHandleId: info.lookupHandleId })
-        .then((res) => {
-          new handlesLookupInfo({
-            handleType: res.handleType,
-            layerID: layerID,
-            handleValue: res.handleValue,
-            handleKey: res.handleKey,
-            lookupHandleId: info.lookupHandleId,
-          }).save((err, savedResponse) => {
-            if (err) {
-              console.log("Error saving");
-              reject(err);
-            } else {
-              layer.handles.push(savedResponse._id);
-              resolve(layer);
-            }
+          }
+        })
+        .catch((error) => {
+          res.send({
+            success: false,
+            error: {
+              code: "NOT_FOUND",
+              message: error,
+            },
           });
         });
-    });
+    }
   });
-  return Promise.all(promises);
-};
-
-const processEachHandles = async (params) => {
-  const { handlesInfo, layer, layerID } = params;
-  const promises = Object.keys(handlesInfo).map(async (handle) => {
-    let params = { handlesInfo, handle, layerID, layer };
-    let response = await createNewHandles(params);
-    return response;
-  });
-
-  return Promise.all(promises);
 };
 
 const processThirdPartyAPI = (handleName, handleValue) => {
   switch (handleName) {
     case "IP_ADDRESS": {
       return new Promise(async (resolve, reject) => {
-        getIpAddressInfo(handleValue).then((response) => {
-          resolve(response);
-        });
+        getIpAddressInfo(handleValue)
+          .then((response) => {
+            resolve(response);
+          })
+          .catch((error) => {
+            reject(error);
+          });
       });
     }
     case "MAC_ADDRESS": {
       return new Promise(async (resolve, reject) => {
-        getMACInfo(handleValue).then((response) => {
-          resolve(response);
-        });
+        getMACInfo(handleValue)
+          .then((response) => {
+            resolve(response);
+          })
+          .catch((error) => {
+            reject(error);
+          });
       });
     }
     default:
@@ -535,54 +619,179 @@ const processThirdPartyAPI = (handleName, handleValue) => {
 
 const getIpAddressInfo = (handleValue) => {
   return new Promise((resolve, reject) => {
-    axios
-      .get(`http://ip-api.com/json/${handleValue}`)
-      .then((response) => {
-        resolve(response.data);
-        return;
-      })
-      .catch((error) => {
-        reject(error);
-        return;
-      });
+    console.log("IP", checkIfIPV4(handleValue));
+    if (checkIfIPV4(handleValue)) {
+      axios
+        .get(`http://ip-api.com/json/${handleValue}`)
+        .then((response) => {
+          resolve(response.data);
+          return;
+        })
+        .catch((error) => {
+          reject(error);
+          return;
+        });
+    } else {
+      reject("Invalid IP Address");
+      return;
+    }
   });
 };
 
 const getMACInfo = async (macAddress) => {
-  const response = oui(macAddress);
+  return new Promise((resolve, reject) => {
+    if (checkIfMAC(macAddress)) {
+      const response = oui(macAddress);
 
-  if (response) {
-    return response.split("\n")[0];
+      if (response) {
+        resolve(response.split("\n")[0]);
+        return;
+      } else {
+        reject("Invalid MAC Address");
+        return;
+      }
+    } else {
+      reject("Invalid MAC Address");
+      return;
+    }
+  });
+};
+
+const checkIfIPV4 = (ipAddress) => {
+  const ipv4Regex =
+    /^(?:(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.){3}(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)$/;
+
+  // Example usage:
+  if (ipv4Regex.test(ipAddress)) {
+    return true;
+  } else {
+    return false;
   }
-  return 0;
+};
+const checkIfMAC = (MACAddress) => {
+  const MACRegex = /^([0-9A-Fa-f]{2}[:-]){5}([0-9A-Fa-f]{2})$/;
+
+  // Example usage:
+  if (MACRegex.test(MACAddress)) {
+    return true;
+  } else {
+    return false;
+  }
+};
+
+const saveHandlesInfo = async (req, res) => {
+  const { layerID, handlesInfo } = req.body;
+  const { userId } = req;
+  const errorArray = [];
+
+  processHandlesInfo(handlesInfo)
+    .then((handleData) => {
+      const uniqueHandles = new Set();
+      const promises = [];
+
+      handleData.forEach((handle) => {
+        if (!uniqueHandles.has(handle.lookupHandleId)) {
+          uniqueHandles.add(handle.lookupHandleId);
+          promises.push(
+            createHandlesMetaData(userId, layerID, handle)
+              .then((savedHandlesMetaData) => {
+                console.log("SAVED", savedHandlesMetaData);
+              })
+              .catch((error) => {
+                errorArray.push(error);
+              })
+          );
+        }
+      });
+
+      Promise.all(promises)
+        .then(() => {
+          res.send({
+            success: true,
+            message: "Successfully saved!",
+          });
+        })
+        .catch((error) => {
+          res.send({
+            success: false,
+            message: error,
+          });
+        });
+    })
+    .catch((error) => {
+      res.send({
+        success: false,
+        message: error,
+      });
+    });
+};
+
+const processHandlesInfo = async (handlesInfo) => {
+  const promises = [];
+  const array = [];
+  Object.keys(handlesInfo).forEach(async (handleType) => {
+    promises.push(
+      new Promise((resolve, reject) => {
+        array.push(...handlesInfo[handleType]);
+        resolve(handlesInfo[handleType]);
+      })
+    );
+  });
+  return Promise.all(array);
+};
+
+const createHandlesMetaData = (userId, layerID, handle) => {
+  return new Promise((resolve, reject) => {
+    HandlesMetaData.findOne({
+      layerId: layerID,
+      lookupHandleId: handle.lookupHandleId,
+    }).then((response) => {
+      if (response) {
+        reject(handle.lookupHandleId, "Already Found");
+        return;
+      } else {
+        new HandlesMetaData({
+          layerId: layerID,
+          lookupHandleId: handle.lookupHandleId,
+          userId: userId,
+        })
+          .save()
+          .then((response) => {
+            resolve(response);
+          })
+          .catch((error) => {
+            reject(error);
+          });
+      }
+    });
+  });
 };
 
 const removeHandle = async (req, res) => {
-  try {
-    const { layerId, handleId } = req.body;
-    const layer = await Layer.findOne({ layerID: layerId });
-
-    // Remove handleID from the handles array in the layer
-    layer.handles = layer.handles.filter(
-      (handle) => String(handle) !== String(handleId)
-    );
-
-    // Remove handle from the handlesLookupInfo collection
-    await handlesLookupInfo.deleteOne({ _id: handleId });
-
-    await layer.save(); // Save the updated layer
-
-    res.send({
-      success: true,
-      message: "Handle removed successfully",
+  const { layerId, lookupHandleId } = req.body;
+  HandlesMetaData.deleteOne({
+    layerId: layerId,
+    lookupHandleId: lookupHandleId,
+  })
+    .then((response) => {
+      if (response.deletedCount > 0) {
+        res.send({
+          success: true,
+          message: "Successfully removed!",
+        });
+      } else {
+        res.send({
+          success: false,
+          message: "No record found!",
+        });
+      }
+    })
+    .catch((error) => {
+      res.send({
+        success: false,
+        message: error,
+      });
     });
-  } catch (error) {
-    console.log(error);
-    res.send({
-      success: false,
-      message: "Error removing handle",
-    });
-  }
 };
 
 const getValidationData = async (req, res) => {
@@ -596,7 +805,6 @@ const getValidationData = async (req, res) => {
         .then((crimePathResponse) => {
           const copyObj = JSON.parse(JSON.stringify(response));
           const newObj = Object.assign(copyObj, { path: crimePathResponse });
-          console.log("CRIME:: ", newObj);
           res.send({
             success: true,
             response: newObj,
@@ -613,7 +821,6 @@ const getCrimePaths = (req, res) => {
     });
     delete newObj.path;
     delete newObj._id;
-    console.log("New Obj:: ", newObj);
     if (result) {
       res.send({
         success: true,
@@ -621,6 +828,46 @@ const getCrimePaths = (req, res) => {
       });
     }
   });
+};
+
+const fetchHandles = (req, res) => {
+  const { layerID } = req.params;
+  HandlesMetaData.find({ layerId: layerID, userId: req.userId })
+    .populate({
+      path: "lookupHandleId",
+      model: "HandlesData", // Replace "HandlesData" with the actual model name
+    })
+    .then((response) => {
+      const handlesInfo = {};
+
+      response.forEach((document) => {
+        const handleType = document.lookupHandleId.handleType;
+
+        if (!handlesInfo[handleType]) {
+          handlesInfo[handleType] = [];
+        }
+
+        const handleInfo = {
+          handleType: document.lookupHandleId.handleType,
+          handleValue: document.lookupHandleId.handleValue,
+          handleKey: document.lookupHandleId.handleKey,
+          lookupHandleId: document.lookupHandleId.lookupHandleId._id,
+          resolved: true,
+        };
+
+        handlesInfo[handleType].push(handleInfo);
+      });
+
+      const formattedResponse = {
+        layerID: layerID,
+        handlesInfo: handlesInfo,
+      };
+
+      res.send({
+        success: true,
+        handlesInfo: formattedResponse.handlesInfo,
+      });
+    });
 };
 
 module.exports = {
@@ -632,10 +879,17 @@ module.exports = {
   getLayer,
   updateLayer,
   deleteLayer,
+  shareLayer,
+  removeSharedLayer,
+  getSharedLayers,
+  changeLayerPermission,
+  fetchUsers,
+  fetchSharedList,
   getHandles,
   searchThirdPartyHandles,
   saveHandlesInfo,
   removeHandle,
   getValidationData,
   getCrimePaths,
+  fetchHandles,
 };

@@ -1,29 +1,26 @@
 const mongoose = require("mongoose");
 
-const lookupHandlesSchema = new mongoose.Schema(
+const HandlesDataSchema = new mongoose.Schema(
   {
     handleType: String,
     handleValue: Object,
     handleKey: String,
-    resolved: {
-      type: Boolean,
-      default: false,
-    },
     lookupHandleId: {
       // Define handleId as a field in the schema
       type: mongoose.Schema.Types.ObjectId,
       required: true,
       auto: true,
     },
+    resolved: Boolean,
   },
   { versionKey: false }
 );
-lookupHandlesSchema.pre("save", function (next) {
+HandlesDataSchema.pre("save", function (next) {
   // Copy _id to handleId
   this.lookupHandleId = this._id;
   next();
 });
 
-const lookupHandles = mongoose.model("lookup-handles", lookupHandlesSchema);
+const HandlesData = new mongoose.model("HandlesData", HandlesDataSchema);
 
-module.exports = lookupHandles;
+module.exports = HandlesData;

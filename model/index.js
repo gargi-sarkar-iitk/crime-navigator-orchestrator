@@ -12,8 +12,8 @@ db.crimepaths = require("./crimePaths");
 db.tactics = require("./tacticData");
 db.technique = require("./techniqueData");
 db.subTechnique = require("./subTechniqueData");
-db.handles = require("./handles");
-db.lookupHandles = require("./lookupHandles");
-db.handlesLookupInfo = require("./handlesLookupInfo");
+db.HandlesList = require("./HandlesList.model");
+db.HandlesData = require("./HandlesData.model");
+db.HandlesMetaData = require("./HandlesMetaData.model");
 
 module.exports = db;

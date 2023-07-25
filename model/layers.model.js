@@ -16,11 +16,28 @@ const Layer = mongoose.model(
       description: String,
       userId: String,
       selectedItems: Array,
-      handles: [
+      ownedBy: [
         {
-          type: mongoose.Types.ObjectId,
-          ref: "handles-lookup-info",
-          unique: true,
+          userId: String,
+          email: String,
+          permission: {
+            type: Number,
+            default: 31,
+          },
+        },
+      ],
+      accessedBy: [
+        {
+          userId: String,
+          email: String,
+          type: {
+            type: String,
+            default: "NONE",
+          },
+          permission: {
+            type: Number,
+            default: 1,
+          },
         },
       ],
     },

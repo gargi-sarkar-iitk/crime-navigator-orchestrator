@@ -17,18 +17,20 @@ const searchItems = async (req, res, next) => {
         },
       })),
     })
+
     .then((searchResults) => {
-      console.log(searchResults, "SEARCH RESULTS");
       if (!searchResults.length) {
         next();
         return;
       }
+      searchResults = searchResults.reverse();
+
       getCrimepathResults(searchResults).then((result) => {
         getValidationResults(result).then((final) => {
-          res.status(200).send({
-            success: true,
-            result: final,
-          });
+          if (final) {
+            req.validationResult = final;
+          }
+          next();
           return;
         });
       });
@@ -40,11 +42,11 @@ const getCrimepathResults = (searchResults) => {
   return new Promise((resolve, reject) => {
     const hashMap = {};
     searchResults.forEach(async (result) => {
-      if (hashMap[result.parentID]) {
-        hashMap[result.parentID].push(result);
+      if (hashMap[result.uniqueId]) {
+        hashMap[result.uniqueId].push(result);
       } else {
-        hashMap[result.parentID] = [];
-        hashMap[result.parentID].push(result);
+        hashMap[result.uniqueId] = [];
+        hashMap[result.uniqueId].push(result);
       }
     });
     resolve(hashMap);
@@ -55,7 +57,7 @@ const getValidationResults = async (hashMap, path) => {
   return new Promise(async (resolve, reject) => {
     const finalresult = [];
     for (let [key, value] of Object.entries(hashMap)) {
-      await validationData.find({ uniqueID: key }).then((data) => {
+      await validationData.find({ uniqueId: key }).then((data) => {
         if (!data[0]) {
           reject(false);
         }
@@ -97,11 +99,15 @@ const searchTechnique = (req, res, next) => {
     ])
     .then((results) => {
       processTechniqueResult(results).then(async (finalResult) => {
-        if (!finalResult.length) {
-          next();
-          return;
+        // if (!finalResult.length) {
+        //   return;
+        // }
+        if (!req.searchResults) {
+          req.searchResults = [];
         }
-        compareAgainstValidationData(finalResult, res);
+        req.searchResults.push(...finalResult);
+        next();
+        // compareAgainstValidationData(finalResult, res, next, req);
       });
     });
 };
@@ -132,10 +138,6 @@ const searchSubTechnique = async (req, res, next) => {
     .aggregate([
       {
         $match: {
-          // title: {
-          //   $regex: req.body.searchItems.join("|"),
-          //   $options: "i",
-          // },
           $or: req.body.searchItems.map((keyword) => ({
             title: {
               $regex: keyword,
@@ -159,21 +161,19 @@ const searchSubTechnique = async (req, res, next) => {
           });
           return;
         }
-        // console.log("Search Results:: ", data);
+        console.log("Search Results:: ", data);
         processTechniqueResult(data).then(async (finalResult) => {
           if (!finalResult.length) {
             next();
             return;
           }
-          console.log("FINAL RESULT:: ", finalResult);
-          compareAgainstValidationData(finalResult, res);
+          if (!req.searchResults) {
+            req.searchResults = [];
+          }
+          req.searchResults.push(...finalResult);
+          compareAgainstValidationData(req.searchResults, res, next, req);
         });
-        // compareAgainstValidationData(data, res);
-        // res.status(200).send({
-        //   success: true,
-        //   result: data,
-        // });
-       });
+      });
     })
     .catch((err) => {
       console.log("Error executing MongoDB query:", err);
@@ -231,15 +231,21 @@ const fuzzySearch = (req, res) => {
   });
 };
 
-const compareAgainstValidationData = (searchedIDs, res) => {
+const compareAgainstValidationData = (searchedIDs, res, next, req) => {
   crimePaths.find({}).then((paths) => {
     generateScores(paths, searchedIDs).then((scores) => {
-      console.log("Scores: ", scores);
       scores[0].sort((a, b) => b.score - a.score);
+      console.log("Scores: ", scores);
       getMatchedValidationData(scores[0]).then((valData) => {
+        req.searchResults.push(valData);
+        // next();
+        console.log("Final Result: ", req.validationResult);
+        const validationData = req.validationResult
+          ? [...req.validationResult]
+          : [];
         res.status(200).send({
           success: true,
-          result: valData,
+          result: [...validationData, ...valData],
         });
       });
     });
@@ -305,7 +311,7 @@ const getMatchedValidationData = (scores) => {
   const promises = scores.map(async (score) => {
     const paths = await crimePaths.findOne({ _id: score.id });
     const result = await validationData.findOne({
-      uniqueID: paths.parentID,
+      uniqueId: paths.uniqueId,
     });
     const newData = {
       title: result.title,

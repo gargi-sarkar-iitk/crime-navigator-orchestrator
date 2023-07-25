@@ -9,6 +9,7 @@ const { v4: uuidv4 } = require("uuid");
 const { verifyToken } = require("../middleware/verifyToken");
 const {
   verifyRoleAndPermission,
+  verifyPermissionBit,
 } = require("../middleware/verifyRoleAndPermission");
 const {
   checkUser,
@@ -19,12 +20,19 @@ const {
   getLayer,
   updateLayer,
   deleteLayer,
+  shareLayer,
+  removeSharedLayer,
+  changeLayerPermission,
+  fetchSharedList,
   getHandles,
   searchThirdPartyHandles,
   saveHandlesInfo,
   removeHandle,
   getValidationData,
   getCrimePaths,
+  fetchHandles,
+  fetchUsers,
+  getSharedLayers,
 } = require("../controller/user.controller");
 
 const {
@@ -34,6 +42,7 @@ const {
   searchSubtechniqeDummy,
   fuzzySearch,
 } = require("../controller/search.controller");
+const { verify } = require("jsonwebtoken");
 
 router.get("/user/checkUser", verifyToken, checkUser);
 
@@ -55,19 +64,50 @@ router.get(
 
 router.get(
   "/user/layers/:layerID",
-  [verifyToken, verifyRoleAndPermission("LAYER", "read")],
+  [
+    verifyToken,
+    verifyRoleAndPermission("LAYER", "read"),
+    verifyPermissionBit("read"),
+  ],
   getLayer
 );
 
 router.put(
   "/user/layers/:layerID/update",
-  [verifyToken, verifyRoleAndPermission("LAYER", "update")],
+  [
+    verifyToken,
+    verifyRoleAndPermission("LAYER", "update"),
+    verifyPermissionBit("write"),
+  ],
   updateLayer
 );
 router.delete(
   "/user/layers/:layerID/delete",
-  [verifyToken, verifyRoleAndPermission("LAYER", "delete")],
+  [
+    verifyToken,
+    verifyRoleAndPermission("LAYER", "delete"),
+    verifyPermissionBit("write"),
+  ],
   deleteLayer
+);
+
+router.get(
+  "/user/layers/shared/fetch",
+  [verifyToken, verifyPermissionBit("read")],
+  getSharedLayers
+);
+
+router.post("/user/layers/:layerID/share", [verifyToken], shareLayer);
+router.get("/user/layers/:layerID/shareList", [verifyToken], fetchSharedList);
+router.post(
+  "/user/layers/:layerID/share/remove",
+  [verifyToken],
+  removeSharedLayer
+);
+router.post(
+  "/user/layers/:layerID/share/permission",
+  [verifyToken],
+  changeLayerPermission
 );
 
 router.get(
@@ -79,7 +119,7 @@ router.get(
 router.post(
   "/user/navigation/search",
   [verifyToken, verifyRoleAndPermission("SEARCH", "read")],
-  searchItems,
+  // searchItems,
   searchTechnique,
   searchSubTechnique
 );
@@ -101,7 +141,9 @@ router.get("/user/handles-list", [verifyToken], getHandles);
 router.post("/user/handles/search", [verifyToken], searchThirdPartyHandles);
 router.post("/user/handles-info/save", [verifyToken], saveHandlesInfo);
 router.post("/user/handles-info/remove", [verifyToken], removeHandle);
+router.get("/user/handles-info/:layerID", [verifyToken], fetchHandles);
 router.post("/user/register", verifyToken, registerUser);
+router.get("/user/list", [verifyToken], fetchUsers);
 
 // Only for Dev purpose //////////////////
 router.post("/appendValidationData", (req, res) => {
@@ -123,7 +165,7 @@ router.post("/appendValidationData", (req, res) => {
 
 const createPaths = async (paths) => {
   const promises = [];
-  const mappingID = uuidv4();
+  const mappingID = db.mongoose.Types.ObjectId();
   await paths.forEach((eachPath) => {
     new Promise(async (resolve, reject) => {
       resolve(
@@ -132,7 +174,7 @@ const createPaths = async (paths) => {
           desc: eachPath.desc,
           reference_links: eachPath.reference_links,
           path: eachPath.path,
-          parentID: mappingID,
+          uniqueId: mappingID,
         }).save()
       );
     }).then((newCrimePaths) => {
@@ -147,12 +189,13 @@ const createPaths = async (paths) => {
 };
 
 const createValidations = (nav, pathInfo) => {
+  console.log("PathInfo:: ", pathInfo);
   return new Promise((resolve, reject) => {
     console.log(pathInfo.mappingID);
     const newValidationData = new validationData({
       title: nav.title,
       desc: nav.desc,
-      uniqueID: `${pathInfo.mappingID}`,
+      uniqueId: `${pathInfo.mappingID}`,
     });
     if (newValidationData) {
       console.log(newValidationData);
