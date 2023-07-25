@@ -20,7 +20,10 @@ const Layer = mongoose.model(
         {
           userId: String,
           email: String,
-          permission: Number,
+          permission: {
+            type: Number,
+            default: 31,
+          },
         },
       ],
       accessedBy: [
