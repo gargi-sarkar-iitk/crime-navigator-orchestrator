@@ -207,6 +207,7 @@ const removeSharedLayer = (req, res) => {
 };
 
 const getSharedLayers = (req, res) => {
+  console.log(req.userId, "USERID");
   Layer.find({ "accessedBy.userId": req.userId }).then((layers) => {
     if (!layers) {
       res.status(200).send({ success: false, message: "Layers not found" });
@@ -361,32 +362,30 @@ const getAllLayers = (req, res) => {
 };
 
 const getLayer = (req, res) => {
-  Layer.find({ userId: req.userId, layerID: req.params.layerID }).exec(
-    (err, layer) => {
-      if (err) {
-        res
-          .status(200)
-          .send({ success: false, message: "Error finding a layer" });
-        return;
-      }
-      if (layer && layer.length) {
-        const newLayer = JSON.parse(JSON.stringify(layer[0]));
-        delete newLayer._id;
-
-        res.status(200).send({
-          success: true,
-          layer: {
-            ...newLayer,
-          },
-        });
-        return;
-      }
-      res.status(200).send({
-        success: false,
-        message: "EMPTY",
-      });
+  Layer.find({ layerID: req.params.layerID }).exec((err, layer) => {
+    if (err) {
+      res
+        .status(200)
+        .send({ success: false, message: "Error finding a layer" });
+      return;
     }
-  );
+    if (layer && layer.length) {
+      const newLayer = JSON.parse(JSON.stringify(layer[0]));
+      delete newLayer._id;
+
+      res.status(200).send({
+        success: true,
+        layer: {
+          ...newLayer,
+        },
+      });
+      return;
+    }
+    res.status(200).send({
+      success: false,
+      message: "EMPTY",
+    });
+  });
 };
 
 const updateLayer = (req, res) => {

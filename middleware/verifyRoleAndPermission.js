@@ -45,21 +45,42 @@ const verifyRoleAndPermission = (permission, type) => {
 
 const verifyPermissionBit = (type) => {
   return async (req, res, next) => {
-    Layer.findOne({ "accessedBy.userId": req.userId }).then((layerInfo) => {
+    console.log("verifyPermissionBit");
+    Layer.findOne({ "ownedBy.userId": req.userId }).then((layerInfo) => {
       if (layerInfo) {
-        const userInfo = layerInfo.accessedBy.find((item) => {
+        const userInfo = layerInfo.ownedBy.find((item) => {
           return item.userId == req.userId;
         });
 
         const permissionGranted = userInfo.permission & PERMISSION[type];
         if (permissionGranted) {
           next();
-        } else {
-          res.send({
-            success: false,
-            message: `No Permission, you need ${type} permission`,
-          });
         }
+      } else {
+        Layer.findOne({ "accessedBy.userId": req.userId }).then(
+          (accessedlayerInfo) => {
+            if (accessedlayerInfo) {
+              const userInfo = accessedlayerInfo.accessedBy.find((item) => {
+                return item.userId == req.userId;
+              });
+              console.log(userInfo, "userInfo");
+              const permissionGranted = userInfo.permission & PERMISSION[type];
+              if (permissionGranted) {
+                next();
+              } else {
+                res.send({
+                  success: false,
+                  message: `No Permission, you need ${type} permission`,
+                });
+              }
+            } else {
+              res.send({
+                success: false,
+                message: `You don't have access to this layer`,
+              });
+            }
+          }
+        );
       }
     });
   };

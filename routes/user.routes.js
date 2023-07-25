@@ -64,7 +64,11 @@ router.get(
 
 router.get(
   "/user/layers/:layerID",
-  [verifyToken, verifyRoleAndPermission("LAYER", "read")],
+  [
+    verifyToken,
+    verifyRoleAndPermission("LAYER", "read"),
+    verifyPermissionBit("read"),
+  ],
   getLayer
 );
 
