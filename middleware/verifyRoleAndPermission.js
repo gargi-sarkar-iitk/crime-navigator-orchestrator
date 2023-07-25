@@ -45,7 +45,6 @@ const verifyRoleAndPermission = (permission, type) => {
 
 const verifyPermissionBit = (type) => {
   return async (req, res, next) => {
-    console.log("verifyPermissionBit");
     Layer.findOne({ "ownedBy.userId": req.userId }).then((layerInfo) => {
       if (layerInfo) {
         const userInfo = layerInfo.ownedBy.find((item) => {
@@ -63,7 +62,6 @@ const verifyPermissionBit = (type) => {
               const userInfo = accessedlayerInfo.accessedBy.find((item) => {
                 return item.userId == req.userId;
               });
-              console.log(userInfo, "userInfo");
               const permissionGranted = userInfo.permission & PERMISSION[type];
               if (permissionGranted) {
                 next();
