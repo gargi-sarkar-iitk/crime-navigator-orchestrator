@@ -389,14 +389,10 @@ const getLayer = (req, res) => {
 };
 
 const updateLayer = (req, res) => {
-  Layer.findOneAndUpdate(
-    { userId: req.userId, layerID: req.params.layerID },
-    {},
-    (err, layer) => {
-      if (err) {
-        res.status(500).send({ message: "Error finding a layer" });
-        return;
-      }
+  Layer.findOne({
+    layerID: req.params.layerID,
+  })
+    .then((layer) => {
       if (layer) {
         updateLayerData(layer, req.body.layer);
         layer.updatedAt = Date.now();
@@ -411,11 +407,16 @@ const updateLayer = (req, res) => {
           }
         });
       } else {
-        res.status(404).send({ message: "EMPTY" });
+        res.status(404).send({ message: "Layer not found", success: false });
         return;
       }
-    }
-  );
+    })
+    .catch((error) => {
+      res
+        .status(500)
+        .send({ message: "Error updating a layer", success: false, error });
+      return;
+    });
 };
 
 const deleteLayer = (req, res) => {
