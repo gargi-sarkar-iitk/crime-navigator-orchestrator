@@ -78,10 +78,6 @@ const searchTechnique = (req, res, next) => {
     .aggregate([
       {
         $match: {
-          // title: {
-          //   $regex: req.body.searchItems.join("|"),
-          //   $options: "i",
-          // },
           $or: req.body.searchItems.map((keyword) => ({
             title: {
               $regex: keyword,
@@ -99,15 +95,17 @@ const searchTechnique = (req, res, next) => {
     ])
     .then((results) => {
       processTechniqueResult(results).then(async (finalResult) => {
-        // if (!finalResult.length) {
-        //   return;
-        // }
         if (!req.searchResults) {
           req.searchResults = [];
         }
-        req.searchResults.push(...finalResult);
-        next();
-        // compareAgainstValidationData(finalResult, res, next, req);
+        if (!finalResult.length) {
+          next();
+          return;
+        } else {
+          req.searchResults.push(...finalResult);
+          next();
+          return;
+        }
       });
     });
 };
@@ -161,7 +159,6 @@ const searchSubTechnique = async (req, res, next) => {
           });
           return;
         }
-        console.log("Search Results:: ", data);
         processTechniqueResult(data).then(async (finalResult) => {
           if (!finalResult.length) {
             next();
@@ -232,20 +229,22 @@ const fuzzySearch = (req, res) => {
 };
 
 const compareAgainstValidationData = (searchedIDs, res, next, req) => {
+  console.log("Search IDs:: ", searchedIDs);
   crimePaths.find({}).then((paths) => {
     generateScores(paths, searchedIDs).then((scores) => {
       scores[0].sort((a, b) => b.score - a.score);
       console.log("Scores: ", scores);
       getMatchedValidationData(scores[0]).then((valData) => {
-        req.searchResults.push(valData);
-        // next();
-        console.log("Final Result: ", req.validationResult);
-        const validationData = req.validationResult
-          ? [...req.validationResult]
-          : [];
+        console.log(req.validationResult, "VALIDATION RESULT");
+        let finalresult = [];
+        if (!req.validationResult.length) {
+          finalresult = [...valData];
+        } else {
+          finalresult = [...req.validationResult, ...valData];
+        }
         res.status(200).send({
           success: true,
-          result: [...validationData, ...valData],
+          result: finalresult,
         });
       });
     });
@@ -255,7 +254,7 @@ const compareAgainstValidationData = (searchedIDs, res, next, req) => {
 const generateScores = (paths, searchedIDs) => {
   const promises = [];
   const scores = [];
-  console.log("Search IDs", searchedIDs);
+
   promises.push(
     new Promise((resolve, reject) => {
       paths.forEach((path) => {
@@ -269,7 +268,6 @@ const generateScores = (paths, searchedIDs) => {
               if (!found) {
                 scores.push({ score: score[0], id: path._id });
               }
-              // console.log("SCORES: ", score, path._id);
               resolve(scores);
             }
           });
