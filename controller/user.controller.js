@@ -9,6 +9,7 @@ const HandlesMetaData = db.HandlesMetaData;
 const validationData = db.validationData;
 const crimePaths = db.crimepaths;
 const techniqueData = db.technique;
+const subTechnique = db.subTechnique;
 const layerPermission = require("../config/layerPermission.config");
 
 const getProfile = (req, res) => {
@@ -909,7 +910,12 @@ const upsertTechnique = (req, res) => {
             title: title,
             id: newID,
             parentID: parentID,
-            subtechniques: subtechniques,
+            subtechniques: subtechniques.map((sub, index) => {
+              return {
+                title: sub.title,
+                id: String(index + 1).padStart(3, "0"),
+              };
+            }),
             userDefined: true,
           });
 
@@ -948,8 +954,6 @@ const upsertTechnique = (req, res) => {
   // });
 };
 
-const checkIfTechniqueIsEditable = (id) => {};
-
 const generateNewTechniqueID = (techniques) => {
   const currentLength = techniques.length;
   const tacticID = techniques[0].id.slice(0, 4);
@@ -963,6 +967,18 @@ const generateNewTechniqueID = (techniques) => {
     );
 
   return newTechniqueID;
+};
+
+const createSubtechnique = (subtechnique) => {
+  return new Promise((resolve, reject) => {
+    resolve(
+      new subTechnique({
+        title: subtechnique.title,
+        id: subtechnique.id,
+        parentID: subtechnique.parentID,
+      }).save()
+    );
+  });
 };
 
 module.exports = {
