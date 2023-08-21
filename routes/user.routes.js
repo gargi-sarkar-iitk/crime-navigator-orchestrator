@@ -97,6 +97,17 @@ router.get(
   getSharedLayers
 );
 
+router.get("/user/navigatorData", (req, res) => {
+  tacticData.find({}).then((tactics) => {
+    getNavData(tactics).then((navData) => {
+      res.send({
+        success: true,
+        navData,
+      });
+    });
+  });
+});
+
 router.post("/user/layers/:layerID/share", [verifyToken], shareLayer);
 router.get("/user/layers/:layerID/shareList", [verifyToken], fetchSharedList);
 router.post(
@@ -266,6 +277,36 @@ const createSubtechnique = (subtechnique) => {
       }).save()
     );
   });
+};
+
+const promiseForEach = (array, callback) => {
+  return array.reduce((promise, item) => {
+    return promise.then(() => callback(item));
+  }, Promise.resolve());
+};
+
+const getNavData = async (tactics) => {
+  const updatedTactics = [];
+
+  await promiseForEach(tactics, async (tactic) => {
+    if (tactic) {
+      const techniques = await techniqueData.find({ parentID: tactic._id });
+      tactic.techniques = techniques;
+
+      await promiseForEach(techniques, async (technique) => {
+        if (technique) {
+          const subtechniques = await subTechnique.find({
+            parentID: technique._id,
+          });
+          technique.subtechniques = subtechniques;
+        }
+      });
+
+      updatedTactics.push(tactic);
+    }
+  });
+
+  return updatedTactics;
 };
 
 module.exports = router;

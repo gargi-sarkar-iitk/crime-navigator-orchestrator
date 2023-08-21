@@ -6,6 +6,12 @@ const tacticData = mongoose.model(
     {
       title: String,
       desc: String,
+      techniques: [
+        {
+          type: mongoose.Schema.Types.ObjectId,
+          ref: "Techniques",
+        },
+      ],
     },
     {
       versionKey: false, // Disable the version key
