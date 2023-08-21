@@ -8,6 +8,10 @@ const techniqueData = mongoose.model(
       id: String,
       parentID: String,
       subtechniques: Array,
+      userDefined: {
+        type: Boolean,
+        default: false,
+      },
     },
     {
       versionKey: false, // Disable the version key
