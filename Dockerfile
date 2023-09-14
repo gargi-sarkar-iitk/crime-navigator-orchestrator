@@ -1,13 +1,9 @@
-FROM ubuntu:22.04
+FROM nodejs:18
 
-# Replace shell with bash so we can source files
-RUN rm /bin/sh && ln -s /bin/bash /bin/sh
-
-RUN apt update && \
-  apt install -y curl && \ 
-  curl -sL https://deb.nodesource.com/setup_16.x | bash - && \
-  apt-get -y install nodejs
+COPY . /usr/share/crime-navigator-orchestrator/
 
 WORKDIR /usr/share/crime-navigator-orchestrator/
+
+RUN npm install
 
 CMD ["npm", "start"]
