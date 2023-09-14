@@ -1,8 +1,10 @@
 FROM nodejs:18
 
-COPY . /usr/share/crime-navigator-orchestrator/
+ARG BASE_DIR="/usr/share/jwt-authentication/"
 
-WORKDIR /usr/share/crime-navigator-orchestrator/
+COPY . /usr/share/${BASE_DIR}
+
+WORKDIR /usr/share/${BASE_DIR}
 
 RUN npm install
 
