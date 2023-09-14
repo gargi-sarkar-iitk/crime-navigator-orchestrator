@@ -1,0 +1,12 @@
+# Directories
+node_modules
+.git
+
+# Files
+Dockerfile
+package-lock.json
+README.md
+
+.dockerignore
+.gitingore
+.env*

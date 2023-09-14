@@ -5,6 +5,8 @@ const userRoutes = require("./routes/user.routes");
 const app = express();
 require("dotenv").config();
 const db = require("./model/index");
+const handlesListData = require("./model/handles.list");
+const HandlesList = db.HandlesList;
 
 db.mongoose
   .connect(
@@ -16,11 +18,32 @@ db.mongoose
   )
   .then(() => {
     console.log("Successfully connect to MongoDB.");
+    initial();
   })
   .catch((err) => {
     console.error("Connection error", err);
     process.exit();
   });
+
+function initial() {
+  HandlesList.estimatedDocumentCount((err, count) => {
+    if (!err && count === 0) {
+      handlesListData.forEach((handle) => {
+        new HandlesList({
+          handleType: handle.name,
+          handleDesc: handle.desc,
+          handleTitle: handle.title,
+        }).save((err) => {
+          if (err) {
+            console.log("error", err);
+          }
+
+          console.log("Added Handles in a Collection!");
+        });
+      });
+    }
+  });
+}
 
 var corsOptions = {
   origin: "*",

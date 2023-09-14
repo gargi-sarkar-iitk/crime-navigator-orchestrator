@@ -1,13 +1,11 @@
-FROM ubuntu:22.04
+FROM nodejs:18
 
-# Replace shell with bash so we can source files
-RUN rm /bin/sh && ln -s /bin/bash /bin/sh
+ARG BASE_DIR="/usr/share/jwt-authentication/"
 
-RUN apt update && \
-apt install -y curl && \ 
-curl -sL https://deb.nodesource.com/setup_16.x | bash - && \
-apt-get -y install nodejs
+COPY . /usr/share/${BASE_DIR}
 
-WORKDIR /usr/share/crime-navigator-orchestrator/
+WORKDIR /usr/share/${BASE_DIR}
 
-CMD ["node", "index.js"]
+RUN npm install
+
+CMD ["npm", "start"]
