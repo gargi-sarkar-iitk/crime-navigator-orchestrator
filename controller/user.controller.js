@@ -8,6 +8,8 @@ const HandlesData = db.HandlesData;
 const HandlesMetaData = db.HandlesMetaData;
 const validationData = db.validationData;
 const crimePaths = db.crimepaths;
+const techniqueData = db.technique;
+const subTechnique = db.subTechnique;
 const layerPermission = require("../config/layerPermission.config");
 
 const getProfile = (req, res) => {
@@ -870,6 +872,115 @@ const fetchHandles = (req, res) => {
     });
 };
 
+const upsertTechnique = (req, res) => {
+  const { parentID, id, title, subtechniques } = req.body[0];
+  if (!parentID) {
+    res.send({
+      success: false,
+      message: "Parent ID is required",
+    });
+    return;
+  } else {
+    techniqueData.findOne({ id: id }).then((response) => {
+      console.log(response, "response");
+      if (response) {
+        if (!response.userDefined) {
+          res.send({
+            success: false,
+            message: "NOT_EDITABLE",
+          });
+          return;
+        }
+        response.title = title;
+        response.subtechniques = subtechniques;
+        response.save().then((response) => {
+          if (response) {
+            res.send({
+              success: true,
+              message: "Technique updated successfully",
+            });
+          }
+          return;
+        });
+      } else {
+        techniqueData.find({ parentID: parentID }).then((response) => {
+          const newID = generateNewTechniqueID(response);
+
+          const newTechnique = new techniqueData({
+            title: title,
+            id: newID,
+            parentID: parentID,
+            subtechniques: subtechniques.map((sub, index) => {
+              return {
+                title: sub.title,
+                id: String(index + 1).padStart(3, "0"),
+              };
+            }),
+            userDefined: true,
+          });
+
+          newTechnique.save().then((newTechnique) => {
+            if (newTechnique) {
+              res.send({
+                success: true,
+                message: "Technique added successfully",
+              });
+            }
+          });
+        });
+      }
+    });
+  }
+
+  // techniqueData.find({ parentID: parentID }).then((response) => {
+  //   const newID = generateNewTechniqueID(response);
+
+  //   const newTechnique = new techniqueData({
+  //     title: title,
+  //     id: newID,
+  //     parentID: parentID,
+  //     subtechniques: subtechniques,
+  //     userDefined: true,
+  //   });
+
+  //   newTechnique.save().then((newTechnique) => {
+  //     if (newTechnique) {
+  //       res.send({
+  //         success: true,
+  //         message: "Technique added successfully",
+  //       });
+  //     }
+  //   });
+  // });
+};
+
+const generateNewTechniqueID = (techniques) => {
+  const currentLength = techniques.length;
+  const tacticID = techniques[0].id.slice(0, 4);
+
+  const newTechniqueID =
+    tacticID +
+    String(
+      String(currentLength).length === 1
+        ? "0" + (currentLength + 1)
+        : currentLength + 1
+    );
+
+  return newTechniqueID;
+};
+
+const createSubtechnique = (subtechnique) => {
+  return new Promise((resolve, reject) => {
+    resolve(
+      new subTechnique({
+        title: subtechnique.title,
+        id: subtechnique.id,
+        parentID: subtechnique.parentID,
+      }).save()
+    );
+  });
+};
+
 module.exports = {
   registerUser,
   checkUser,
@@ -892,4 +1003,5 @@ module.exports = {
   getValidationData,
   getCrimePaths,
   fetchHandles,
+  upsertTechnique,
 };
