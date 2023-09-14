@@ -1,10 +1,10 @@
 FROM nodejs:18
 
-ARG BASE_DIR="/usr/share/jwt-authentication/"
+ARG BASE_DIR="/var/crime-navigator-orchestrator/"
 
-COPY . /usr/share/${BASE_DIR}
+COPY . ${BASE_DIR}
 
-WORKDIR /usr/share/${BASE_DIR}
+WORKDIR ${BASE_DIR}
 
 RUN npm install
 
