@@ -8,10 +8,10 @@ ARG BASE_DIR="/var/crime-navigator-orchestrator/"
 WORKDIR ${BASE_DIR}
 
 # Copy the package.json and package-lock.json files
-COPY package*.json ./
+COPY package.json ./
 
 # Install production dependencies
-RUN npm install --only=production
+RUN npm install --production
 
 # Copy the application code
 COPY . .
