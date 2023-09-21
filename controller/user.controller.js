@@ -8,6 +8,8 @@ const HandlesData = db.HandlesData;
 const HandlesMetaData = db.HandlesMetaData;
 const validationData = db.validationData;
 const crimePaths = db.crimepaths;
+const techniqueData = db.technique;
+const subTechnique = db.subTechnique;
 const layerPermission = require("../config/layerPermission.config");
 
 const getProfile = (req, res) => {
@@ -896,6 +898,7 @@ const upsertTechnique = (req, res) => {
             res.send({
               success: true,
               message: "Technique updated successfully",
+              techniqueDetails: response,
             });
           }
           return;
@@ -930,6 +933,7 @@ const upsertTechnique = (req, res) => {
               res.send({
                 success: true,
                 message: "Technique added successfully",
+                techniqueDetails: newTechnique,
               });
             }
           });

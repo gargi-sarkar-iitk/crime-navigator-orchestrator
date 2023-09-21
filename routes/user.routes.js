@@ -33,6 +33,7 @@ const {
   fetchHandles,
   fetchUsers,
   getSharedLayers,
+  upsertTechnique,
 } = require("../controller/user.controller");
 
 const {
@@ -107,6 +108,8 @@ router.get("/user/navigatorData", (req, res) => {
     });
   });
 });
+
+router.post("/user/technique/upsert", upsertTechnique);
 
 router.post("/user/layers/:layerID/share", [verifyToken], shareLayer);
 router.get("/user/layers/:layerID/shareList", [verifyToken], fetchSharedList);
