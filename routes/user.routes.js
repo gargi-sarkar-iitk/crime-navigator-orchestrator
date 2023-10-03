@@ -220,30 +220,64 @@ const createValidations = (nav, pathInfo) => {
   });
 };
 
-router.post("/appendNavigationData", (req, res) => {
-  req.body.navData.forEach((nav) => {
-    createTactics(nav).then((tacticResult) => {
+// router.post("/appendNavigationData", (req, res) => {
+//   req.body.navData.forEach((nav) => {
+//     createTactics(nav).then((tacticResult) => {
+//       console.log("TacticResult:: ", tacticResult);
+//       nav.techniques.forEach((technique) => {
+//         technique.parentID = tacticResult._id;
+//         createTechniques(technique).then((techniqueResult) => {
+//           console.log("Techniqueresult:: ", techniqueResult);
+//           if (technique?.subtechniques?.length) {
+//             technique.subtechniques.forEach((subTechnique) => {
+//               subTechnique.parentID = techniqueResult._id;
+//               createSubtechnique(subTechnique).then((subTechniqueResult) => {
+//                 console.log("SubtechniqueResult:: ", subTechniqueResult);
+//                 // res.send({
+//                 //   success: true,
+//                 //   message: "Data successfully added!",
+//                 // });
+//               });
+//             });
+//           }
+//         });
+//       });
+//     });
+//   });
+// });
+
+router.post("/appendNavigationData", async (req, res) => {
+  try {
+    for (const nav of req.body.navData) {
+      const tacticResult = await createTactics(nav);
       console.log("TacticResult:: ", tacticResult);
-      nav.techniques.forEach((technique) => {
+
+      for (const technique of nav.techniques) {
         technique.parentID = tacticResult._id;
-        createTechniques(technique).then((techniqueResult) => {
-          console.log("Techniqueresult:: ", techniqueResult);
-          if (technique?.subtechniques?.length) {
-            technique.subtechniques.forEach((subTechnique) => {
-              subTechnique.parentID = techniqueResult._id;
-              createSubtechnique(subTechnique).then((subTechniqueResult) => {
-                console.log("SubtechniqueResult:: ", subTechniqueResult);
-                // res.send({
-                //   success: true,
-                //   message: "Data successfully added!",
-                // });
-              });
-            });
+        const techniqueResult = await createTechniques(technique);
+        console.log("Techniqueresult:: ", techniqueResult);
+
+        if (technique?.subtechniques?.length) {
+          for (const subTechnique of technique.subtechniques) {
+            subTechnique.parentID = techniqueResult._id;
+            const subTechniqueResult = await createSubtechnique(subTechnique);
+            console.log("SubtechniqueResult:: ", subTechniqueResult);
           }
-        });
-      });
+        }
+      }
+    }
+
+    res.send({
+      success: true,
+      message: "Data successfully added!",
     });
-  });
+  } catch (error) {
+    console.error("Error:", error);
+    res.status(500).send({
+      success: false,
+      message: "An error occurred while adding data.",
+    });
+  }
 });
 
 const createTactics = (navData) => {
