@@ -898,6 +898,7 @@ const upsertTechnique = (req, res) => {
             res.send({
               success: true,
               message: "Technique updated successfully",
+              techniqueDetails: response,
             });
           }
           return;
@@ -914,6 +915,7 @@ const upsertTechnique = (req, res) => {
               return {
                 title: sub.title,
                 id: String(index + 1).padStart(3, "0"),
+                parentID: parentID,
               };
             }),
             userDefined: true,
@@ -921,9 +923,17 @@ const upsertTechnique = (req, res) => {
 
           newTechnique.save().then((newTechnique) => {
             if (newTechnique) {
+              newTechnique.subtechniques.forEach((sub) => {
+                createSubtechnique({
+                  title: sub.title,
+                  id: sub.id,
+                  parentID: sub.parentID,
+                });
+              });
               res.send({
                 success: true,
                 message: "Technique added successfully",
+                techniqueDetails: newTechnique,
               });
             }
           });
@@ -976,7 +986,13 @@ const createSubtechnique = (subtechnique) => {
         title: subtechnique.title,
         id: subtechnique.id,
         parentID: subtechnique.parentID,
-      }).save()
+      })
+        .save()
+        .then((response) => {
+          if (response) {
+            console.log(response, "SAVED SUBTECHNIQUE");
+          }
+        })
     );
   });
 };
