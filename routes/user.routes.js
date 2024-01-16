@@ -343,6 +343,8 @@ const getNavData = async (tactics) => {
     }
   });
 
+  console.log("updatedTactics:: ", updatedTactics);
+
   return updatedTactics;
 };
 
