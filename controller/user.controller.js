@@ -20,7 +20,7 @@ const getProfile = (req, res) => {
 };
 
 const checkUser = (req, res) => {
-  User.find({ userId: req.userId }).exec((err, response) => {
+  User.find({ _id: req._id }).exec((err, response) => {
     if (err) {
       res.status(200).send({
         success: false,
@@ -28,16 +28,19 @@ const checkUser = (req, res) => {
       });
       return;
     }
-    res.status(200).send({
-      success: true,
-      message: "EMPTY",
-    });
-    return;
+    if (response) {
+      res.status(200).send({
+        success: true,
+        message: "User found in Database",
+        response: response,
+      });
+      return;
+    }
   });
 };
 
 const registerUser = async (req, res) => {
-  const user = await User.findOne({ userId: req.userId });
+  const user = await User.findOne({ _id: req.userId });
   if (!user) {
     const newUser = new User({
       userId: req.userId,
@@ -62,14 +65,14 @@ const registerUser = async (req, res) => {
 
 const createLayer = async (req, res) => {
   try {
-    const user = await User.findOne({ userId: req.userId });
+    const user = await User.findOne({ _id: req.userId });
     if (!user) {
       res.status(404).send({ message: "User not found" });
       return;
     }
     if (user) {
       const owner = {
-        userId: user.userId,
+        userId: user._id,
         email: user.email,
         permission: layerPermission[req.body.permission],
       };
@@ -77,7 +80,7 @@ const createLayer = async (req, res) => {
         title: req.body.title || "",
         description: req.body.description || "",
         selectedItems: req.body.selectedItems || [],
-        userId: user.userId,
+        userId: user._id,
         createdAt: Date.now(),
         updatedAt: Date.now(),
         ownedBy: [owner],
@@ -113,7 +116,7 @@ const shareLayer = (req, res) => {
             return;
           } else {
             const newSharedUser = {
-              userId: user.userId,
+              userId: user._id,
               email: user.email,
               type: req.body.type,
               permission: layerPermission[req.body.type],
@@ -965,8 +968,8 @@ const upsertTechnique = (req, res) => {
 };
 
 const generateNewTechniqueID = (techniques) => {
-  const currentLength = techniques.length;
-  const tacticID = techniques[0].id.slice(0, 4);
+  const currentLength = techniques?.length;
+  const tacticID = techniques[0]?.id?.slice(0, 4);
 
   const newTechniqueID =
     tacticID +

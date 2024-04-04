@@ -43,7 +43,6 @@ const {
   searchSubtechniqeDummy,
   fuzzySearch,
 } = require("../controller/search.controller");
-const { verify } = require("jsonwebtoken");
 
 router.get("/user/checkUser", verifyToken, checkUser);
 
