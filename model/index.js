@@ -16,5 +16,6 @@ db.subTechnique = require("./subTechniqueData");
 db.HandlesList = require("./HandlesList.model");
 db.HandlesData = require("./HandlesData.model");
 db.HandlesMetaData = require("./HandlesMetaData.model");
+db.digitalArtifacts = require("./digitalArtifacts");
 
 module.exports = db;

@@ -34,6 +34,11 @@ const {
   fetchUsers,
   getSharedLayers,
   upsertTechnique,
+  listDigitalArtifacts,
+  createDigitalArtifact,
+  getDigitalArtifact,
+  updateDigitalArtifact,
+  deleteDigitalArtifact,
 } = require("../controller/user.controller");
 
 const {
@@ -157,6 +162,31 @@ router.post("/user/handles-info/remove", [verifyToken], removeHandle);
 router.get("/user/handles-info/:layerID", [verifyToken], fetchHandles);
 router.post("/user/register", verifyToken, registerUser);
 router.get("/user/list", [verifyToken], fetchUsers);
+
+// Routes related to digital Artifacts
+
+router.post(
+  "/user/digital-artifacts/create",
+  [verifyToken, verifyRoleAndPermission("DIGITAL_ARTIFACTS", "write")],
+
+  createDigitalArtifact
+);
+router.get("/user/digital-artifacts/list", [verifyToken], listDigitalArtifacts);
+router.get(
+  "/user/digital-artifacts/:artifactID",
+  [verifyToken],
+  getDigitalArtifact
+);
+router.put(
+  "/user/digital-artifacts/:artifactID/update",
+  [verifyToken, verifyRoleAndPermission("DIGITAL_ARTIFACTS", "write")],
+  updateDigitalArtifact
+);
+router.delete(
+  "/user/digital-artifacts/:artifactID/delete",
+  [verifyToken, verifyRoleAndPermission("DIGITAL_ARTIFACTS", "write")],
+  deleteDigitalArtifact
+);
 
 // Only for Dev purpose //////////////////
 router.post("/appendValidationData", (req, res) => {

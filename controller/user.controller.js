@@ -10,6 +10,7 @@ const validationData = db.validationData;
 const crimePaths = db.crimepaths;
 const techniqueData = db.technique;
 const subTechnique = db.subTechnique;
+const digitalArtifacts = db.digitalArtifacts;
 const layerPermission = require("../config/layerPermission.config");
 
 const getProfile = (req, res) => {
@@ -1000,6 +1001,124 @@ const createSubtechnique = (subtechnique) => {
   });
 };
 
+const listDigitalArtifacts = (req, res) => {
+  digitalArtifacts.find({}).then((response) => {
+    res.send({
+      success: true,
+      response: response,
+    });
+  });
+};
+
+const createDigitalArtifact = (req, res) => {
+  const { title, dataContent } = req.body;
+
+  console.log(req.userId, title, "USERID");
+  const newDigitalArtifact = new digitalArtifacts({
+    title: title,
+    dataContent: dataContent,
+    createdAt: Date.now(),
+    updatedAt: Date.now(),
+    createdBy: String(req.userId),
+  });
+
+  newDigitalArtifact.save().then((response) => {
+    if (response) {
+      res.send({
+        success: true,
+        response: response,
+      });
+    }
+  });
+};
+
+const getDigitalArtifact = (req, res) => {
+  const { artifactID } = req.params;
+  digitalArtifacts
+    .findOne({ _id: artifactID })
+    .then((response) => {
+      if (response) {
+        res.send({
+          success: true,
+          response: response,
+        });
+        return;
+      } else {
+        res.send({
+          success: false,
+          message: "No record found",
+        });
+        return;
+      }
+    })
+    .catch((error) => {
+      res.send({
+        success: false,
+        message: error,
+      });
+    });
+};
+
+const updateDigitalArtifact = (req, res) => {
+  const { title, dataContent } = req.body;
+  const { artifactID } = req.params;
+  digitalArtifacts
+    .findOne({ _id: artifactID })
+    .then((response) => {
+      if (response) {
+        response.title = title;
+        response.dataContent = dataContent;
+        response.updatedAt = Date.now();
+        response.save().then((response) => {
+          if (response) {
+            res.send({
+              success: true,
+              response: response,
+            });
+          }
+        });
+      } else {
+        res.send({
+          success: false,
+          message: "No record found",
+        });
+      }
+    })
+    .catch((error) => {
+      res.send({
+        success: false,
+        message: error,
+      });
+    });
+};
+
+const deleteDigitalArtifact = (req, res) => {
+  const { artifactID } = req.params;
+  digitalArtifacts
+    .findOneAndDelete({ _id: artifactID })
+    .then((response) => {
+      if (response) {
+        res.send({
+          success: true,
+          message: "Record deleted successfully",
+        });
+      } else {
+        res.send({
+          success: false,
+          message: "No record found",
+        });
+      }
+    })
+    .catch((error) => {
+      res.send({
+        success: false,
+        message: error,
+      });
+    });
+};
+
+// digitalArtifacts.findOne({ _id: artifactID }).then((response) => {
+
 module.exports = {
   registerUser,
   checkUser,
@@ -1023,4 +1142,9 @@ module.exports = {
   getCrimePaths,
   fetchHandles,
   upsertTechnique,
+  listDigitalArtifacts,
+  createDigitalArtifact,
+  getDigitalArtifact,
+  updateDigitalArtifact,
+  deleteDigitalArtifact,
 };
