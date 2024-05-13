@@ -8,6 +8,21 @@ const UserSchema = new mongoose.Schema(
     email: {
       type: String,
     },
+    password: {
+      type: String,
+    },
+    permissionSet: {
+      type: Object,
+    },
+    inSync: {
+      type: Boolean,
+    },
+    roles: [
+      {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: "Role",
+      },
+    ],
   },
   { versionKey: false }
 );

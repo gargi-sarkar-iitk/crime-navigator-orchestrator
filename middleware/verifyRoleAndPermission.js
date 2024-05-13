@@ -1,6 +1,6 @@
-const axios = require("axios").create();
 const db = require("../model/");
 const Layer = db.layers;
+const User = db.user;
 const PERMISSION = require("../config/privilege.config");
 
 const verifyRoleAndPermission = (permission, type) => {
@@ -11,35 +11,42 @@ const verifyRoleAndPermission = (permission, type) => {
       return res.status(403).send({ message: "No token provided!" });
     }
 
-    axios
-      .post(
-        `${process.env.ROLES_BASE_URL}/checkPermission`,
-        {
-          permission: permission,
-          type: type,
-        },
-        {
-          headers: {
-            "x-access-token": `${token}`,
-            Accept: "application/json",
-            "Content-Type": "application/json",
-          },
-        }
-      )
-      .then((response) => {
-        if (response.data.status) {
-          next();
-          return;
-        }
+    User.findOne({
+      _id: req.userId,
+    }).exec((err, user) => {
+      if (err) {
         res.status(500).send({
-          message: "No Privilege",
+          message: err,
         });
         return;
-      })
-      .catch((err) => {
-        res.status(500).send({ message: err });
+      }
+      if (!user) {
+        res.status(500).send({
+          message: "User not found!",
+        });
         return;
+      }
+      if (user.permissionSet && user.permissionSet.hasOwnProperty(permission)) {
+        if (
+          user.permissionSet &&
+          (PERMISSION[type] & user.permissionSet[permission]) ===
+            PERMISSION[type]
+        ) {
+          next();
+          return;
+        } else {
+          res.status(200).send({
+            message: "No permission!",
+          });
+          return;
+        }
+      }
+      res.send({
+        success: false,
+        message: "Permission not found",
       });
+      return;
+    });
   };
 };
 
