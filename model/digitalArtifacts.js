@@ -21,6 +21,10 @@ const digitalArtifactsSchema = new mongoose.Schema({
     type: String,
     default: "",
   },
+  flowChart: {
+    type: Object,
+    default: {},
+  },
 });
 
 const digitalArtifacts = mongoose.model(

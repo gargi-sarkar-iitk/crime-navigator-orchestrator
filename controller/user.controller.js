@@ -1060,7 +1060,7 @@ const getDigitalArtifact = (req, res) => {
 };
 
 const updateDigitalArtifact = (req, res) => {
-  const { title, dataContent } = req.body;
+  const { title, dataContent, flowChart } = req.body;
   const { artifactID } = req.params;
   digitalArtifacts
     .findOne({ _id: artifactID })
@@ -1069,6 +1069,7 @@ const updateDigitalArtifact = (req, res) => {
         response.title = title;
         response.dataContent = dataContent;
         response.updatedAt = Date.now();
+        response.flowChart = flowChart;
         response.save().then((response) => {
           if (response) {
             res.send({
