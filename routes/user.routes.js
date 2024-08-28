@@ -102,16 +102,103 @@ router.get(
   getSharedLayers
 );
 
-router.get("/user/navigatorData", (req, res) => {
-  tacticData.find({}).then((tactics) => {
-    getNavData(tactics).then((navData) => {
-      res.send({
-        success: true,
-        navData,
-      });
+router.get('/user/navigatorData', async (req, res) => {
+  try {
+    const tactics = await tacticData.aggregate([
+      {
+        $lookup: {
+          from: 'techniques', // Ensure this matches the name of your techniques collection
+          localField: '_id', // Field in Tactic schema
+          foreignField: 'parentID', // Field in Technique schema
+          as: 'techniques', // Output array field name
+        },
+      },
+      {
+        $project: {
+          title: 1,
+          desc: 1,
+          techniques: {
+            title: 1,
+            id: 1,
+            subtechniques: 1,
+          }, // Only include necessary fields from techniques
+        },
+      },
+    ]).exec();
+
+    console.log(tactics); // Log to check output
+
+    res.send({
+      success: true,
+      navData: tactics,
     });
-  });
+  } catch (error) {
+    console.error('Error fetching data:', error);
+    res.status(500).send({
+      success: false,
+      message: 'An error occurred while fetching the data',
+    });
+  }
 });
+
+
+// router.get('/user/navigatorData', async (req, res) => {
+//   try {
+//     const techniques = await techniqueData.aggregate([
+//       {
+//         $addFields: {
+//           parentID: {
+//             $convert: {
+//               input: "$parentID",
+//               to: "objectId",
+//               onError: null, // Handle cases where conversion might fail
+//             }
+//           }
+//         }
+//       },
+//       {
+//         $lookup: {
+//           from: 'tactics', // Ensure this matches the name of your tactics collection
+//           localField: 'parentID', // Field in Technique schema
+//           foreignField: '_id', // Field in Tactic schema
+//           as: 'tacticDetails', // Output array field name
+//         },
+//       },
+//       {
+//         $unwind: {
+//           path: '$tacticDetails', // Deconstruct tacticDetails array to get individual tactics
+//           preserveNullAndEmptyArrays: true, // Include techniques even if they have no matching tactics
+//         },
+//       },
+//       {
+//         $project: {
+//           title: 1,
+//           id: 1,
+//           subtechniques: 1,
+//           parentID: 1,
+//           'tacticDetails.desc': 1,
+//           'tacticDetails.title': 1, // Include specific fields from tacticDetails
+          
+//         },
+//       },
+//     ]).exec();
+
+//     console.log(techniques); // Log to check output
+
+//     res.send({
+//       success: true,
+//       navData: techniques,
+//     });
+//   } catch (error) {
+//     console.error('Error fetching data:', error);
+//     res.status(500).send({
+//       success: false,
+//       message: 'An error occurred while fetching the data',
+//     });
+//   }
+// });
+
+
 
 router.post("/user/technique/upsert", upsertTechnique);
 
@@ -179,7 +266,7 @@ router.get(
 );
 router.put(
   "/user/digital-artifacts/:artifactID/update",
-  [verifyToken, verifyRoleAndPermission("DIGITAL_ARTIFACTS", "write")],
+  [verifyToken, verifyRoleAndPermission("DIGITAL_ARTIFACTS", "write")], //This is for to update the tree and nodes
   updateDigitalArtifact
 );
 router.delete(

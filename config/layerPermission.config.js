@@ -4,3 +4,4 @@ module.exports = {
   OWNER: 15,
   NONE: 0,
 };
+  
