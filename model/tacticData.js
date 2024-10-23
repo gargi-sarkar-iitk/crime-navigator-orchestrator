@@ -28,6 +28,7 @@ const Technique = require('./techniqueData'); // Ensure this path is correct
 const tacticSchema = new mongoose.Schema({
   title: String,
   desc: String,
+  
   techniques: [{
     type: mongoose.Schema.Types.ObjectId,
     ref: 'Technique',

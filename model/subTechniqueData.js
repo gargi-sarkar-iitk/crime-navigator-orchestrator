@@ -6,7 +6,10 @@ const subTechniqueData = mongoose.model(
     {
       title: String,
       id: String,
-      parentID: String,
+      parentID: {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: 'Technique',
+      },
     },
     {
       versionKey: false, // Disable the version key
