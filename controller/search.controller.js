@@ -8,6 +8,14 @@ const Typo = require("typo-js");
 const navDummy = require("../model/navigator-data");
 
 const searchItems = async (req, res, next) => {
+  if(req.body?.searchItems && req.body?.searchItems?.length ===0 )
+  {
+    res.status(200).send({
+      result:[],
+      success:	true
+    })
+    return;
+  }
   await crimePaths
     .find({
       $or: req.body.searchItems.map((keyword) => ({
@@ -19,11 +27,12 @@ const searchItems = async (req, res, next) => {
     })
 
     .then((searchResults) => {
+      console.log(searchResults);
       if (!searchResults.length) {
         next();
         return;
       }
-      searchResults = searchResults.reverse();
+      // searchResults = searchResults.reverse();
 
       getCrimepathResults(searchResults).then((result) => {
         getValidationResults(result).then((final) => {
