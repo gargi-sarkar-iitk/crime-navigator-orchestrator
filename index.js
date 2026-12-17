@@ -57,6 +57,11 @@ app.use(express.urlencoded({ extended: true }));
 
 app.use(userRoutes);
 
+// A failed request must not take the whole service down.
+process.on("unhandledRejection", (reason) => {
+  console.error("Unhandled rejection:", reason);
+});
+
 const PORT = process.env.PORT || 8082;
 
 app.listen(PORT, () => {

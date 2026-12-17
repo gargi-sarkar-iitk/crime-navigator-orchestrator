@@ -62,6 +62,10 @@ const registerUser = async (req, res) => {
 
 const createLayer = async (req, res) => {
   try {
+    if (!layerPermission[req.body.permission]) {
+      res.status(400).send({ success: false, message: "Invalid permission" });
+      return;
+    }
     const user = await User.findOne({ userId: req.userId });
     if (!user) {
       res.status(404).send({ message: "User not found" });
@@ -98,6 +102,10 @@ const createLayer = async (req, res) => {
 };
 
 const shareLayer = (req, res) => {
+  if (!layerPermission[req.body.type]) {
+    res.status(400).send({ success: false, message: "Invalid permission" });
+    return;
+  }
   Layer.findOne({ userId: req.userId, layerID: req.params.layerID })
     .then((layer) => {
       if (!layer) {
@@ -365,6 +373,7 @@ const getAllLayers = (req, res) => {
 };
 
 const getLayer = (req, res) => {
+  // Access to this layer has already been checked by verifyPermissionBit.
   Layer.find({ layerID: req.params.layerID }).exec((err, layer) => {
     if (err) {
       res

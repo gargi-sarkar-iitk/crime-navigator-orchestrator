@@ -43,44 +43,31 @@ const verifyRoleAndPermission = (permission, type) => {
   };
 };
 
+// Checks the caller's permission on the layer named in the URL
+// (req.params.layerID). The released version looked up *any* layer the caller
+// owned, so owning one layer granted access to every layer, and getLayer /
+// updateLayer do not re-check ownership.
 const verifyPermissionBit = (type) => {
   return async (req, res, next) => {
-    Layer.findOne({ "ownedBy.userId": req.userId }).then((layerInfo) => {
-      if (layerInfo) {
-        const userInfo = layerInfo.ownedBy.find((item) => {
-          return item.userId == req.userId;
-        });
-
-        const permissionGranted = userInfo.permission & PERMISSION[type];
-        if (permissionGranted) {
-          next();
-        }
-      } else {
-        Layer.findOne({ "accessedBy.userId": req.userId }).then(
-          (accessedlayerInfo) => {
-            if (accessedlayerInfo) {
-              const userInfo = accessedlayerInfo.accessedBy.find((item) => {
-                return item.userId == req.userId;
-              });
-              const permissionGranted = userInfo.permission & PERMISSION[type];
-              if (permissionGranted) {
-                next();
-              } else {
-                res.send({
-                  success: false,
-                  message: `No Permission, you need ${type} permission`,
-                });
-              }
-            } else {
-              res.send({
-                success: false,
-                message: `You don't have access to this layer`,
-              });
-            }
-          }
-        );
+    try {
+      const layer = await Layer.findOne({ layerID: req.params.layerID });
+      if (!layer) {
+        return res.status(404).send({ success: false, message: "Layer not found" });
       }
-    });
+      const uid = String(req.userId);
+      const entry =
+        (layer.ownedBy || []).find((item) => String(item.userId) === uid) ||
+        (layer.accessedBy || []).find((item) => String(item.userId) === uid);
+      if (entry && (Number(entry.permission) & PERMISSION[type]) === PERMISSION[type]) {
+        return next();
+      }
+      return res.status(403).send({
+        success: false,
+        message: `No Permission, you need ${type} permission on this layer`,
+      });
+    } catch (err) {
+      return res.status(500).send({ success: false, message: "Permission check failed" });
+    }
   };
 };
 

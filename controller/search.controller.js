@@ -8,6 +8,8 @@ const Typo = require("typo-js");
 const navDummy = require("../model/navigator-data");
 
 const searchItems = async (req, res, next) => {
+  req.validationResult = [];
+  req.searchResults = [];
   await crimePaths
     .find({
       $or: req.body.searchItems.map((keyword) => ({
@@ -154,9 +156,11 @@ const searchSubTechnique = async (req, res, next) => {
     .then((searchResults) => {
       processSubtechniqueResult(searchResults).then((data) => {
         if (!data.length) {
-          res.status(200).send({
-            message: "No result",
-          });
+          if (!req.searchResults.length && !req.validationResult.length) {
+            res.status(200).send({ message: "No result" });
+            return;
+          }
+          compareAgainstValidationData(req.searchResults, res, next, req);
           return;
         }
         processTechniqueResult(data).then(async (finalResult) => {
@@ -174,6 +178,7 @@ const searchSubTechnique = async (req, res, next) => {
     })
     .catch((err) => {
       console.log("Error executing MongoDB query:", err);
+      res.status(500).send({ success: false, message: "Search failed" });
     });
 };
 
@@ -237,7 +242,7 @@ const compareAgainstValidationData = (searchedIDs, res, next, req) => {
       getMatchedValidationData(scores[0]).then((valData) => {
         console.log(req.validationResult, "VALIDATION RESULT");
         let finalresult = [];
-        if (!req.validationResult.length) {
+        if (!req.validationResult || !req.validationResult.length) {
           finalresult = [...valData];
         } else {
           finalresult = [...req.validationResult, ...valData];
@@ -251,58 +256,41 @@ const compareAgainstValidationData = (searchedIDs, res, next, req) => {
   });
 };
 
-const generateScores = (paths, searchedIDs) => {
-  const promises = [];
-  const scores = [];
-
-  promises.push(
-    new Promise((resolve, reject) => {
-      paths.forEach((path) => {
-        searchedIDs.forEach((spath) => {
-          calcScore(path, spath).then((score) => {
-            if (score[0] > 0) {
-              const found = scores.find(
-                (score) => String(score.id) == String(path._id)
-              );
-
-              if (!found) {
-                scores.push({ score: score[0], id: path._id });
-              }
-              resolve(scores);
-            }
-          });
-        });
-      });
-    })
-  );
-  return Promise.all(promises);
+// sigma(pi, Q) of Eq. 1. Q is the *set* of technique identifiers and
+// (technique, sub-technique) pairs matched by the keywords, so a technique
+// found by both Stage 2 and Stage 3 counts once. The released version kept
+// only the score against the first query triple that matched.
+const buildQuerySets = (searchedIDs) => {
+  const QE = new Set();
+  const QP = new Set();
+  searchedIDs.forEach((spath) => {
+    QE.add(spath.tnid);
+    (spath.stnid || []).forEach((s) => QP.add(spath.tnid + "/" + s));
+  });
+  return { QE, QP };
 };
 
-const calcScore = (path, spath) => {
-  const promises = [];
-  score = 0;
-  promises.push(
-    new Promise((resolve, reject) => {
-      path.path.forEach((vpath) => {
-        if (spath.tid == vpath.tid) {
-          if (spath.tnid == vpath.tnid) {
-            score += 1;
-            if (spath.stnid && vpath.stnid) {
-              spath.stnid.forEach((sStnid) => {
-                vpath.stnid.forEach((vStnid) => {
-                  if (vStnid == sStnid) {
-                    score += 1;
-                  }
-                });
-              });
-            }
-          }
-        }
+const calcScore = (path, QE, QP) => {
+  let score = 0;
+  path.path.forEach((vpath) => {
+    if (QE.has(vpath.tnid)) {
+      score += 1;
+      (vpath.stnid || []).forEach((s) => {
+        if (QP.has(vpath.tnid + "/" + s)) score += 1;
       });
-      resolve(score);
-    })
-  );
-  return Promise.all(promises);
+    }
+  });
+  return score;
+};
+
+const generateScores = async (paths, searchedIDs) => {
+  const { QE, QP } = buildQuerySets(searchedIDs);
+  const scores = [];
+  paths.forEach((path) => {
+    const total = calcScore(path, QE, QP);
+    if (total > 0) scores.push({ score: total, id: path._id });
+  });
+  return [scores];
 };
 
 const getMatchedValidationData = (scores) => {
