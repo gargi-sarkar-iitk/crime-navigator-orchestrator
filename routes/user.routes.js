@@ -44,6 +44,7 @@ const {
   fuzzySearch,
 } = require("../controller/search.controller");
 const { verify } = require("jsonwebtoken");
+const { auditLog } = require("../middleware/auditLog");
 
 router.get("/user/checkUser", verifyToken, checkUser);
 
@@ -54,7 +55,7 @@ router.get(
 );
 router.post(
   "/user/layers/create",
-  [verifyToken, verifyRoleAndPermission("LAYER", "write")],
+  [verifyToken, verifyRoleAndPermission("LAYER", "write"), auditLog("layer.create")],
   createLayer
 );
 router.get(
@@ -69,6 +70,7 @@ router.get(
     verifyToken,
     verifyRoleAndPermission("LAYER", "read"),
     verifyPermissionBit("read"),
+    auditLog("layer.read"),
   ],
   getLayer
 );
@@ -79,6 +81,7 @@ router.put(
     verifyToken,
     verifyRoleAndPermission("LAYER", "update"),
     verifyPermissionBit("write"),
+    auditLog("layer.update"),
   ],
   updateLayer
 );
@@ -88,15 +91,14 @@ router.delete(
     verifyToken,
     verifyRoleAndPermission("LAYER", "delete"),
     verifyPermissionBit("write"),
+    auditLog("layer.delete"),
   ],
   deleteLayer
 );
 
-router.get(
-  "/user/layers/shared/fetch",
-  [verifyToken, verifyPermissionBit("read")],
-  getSharedLayers
-);
+// getSharedLayers already filters on accessedBy.userId; there is no single
+// layer to check here, so the per-layer permission middleware does not apply.
+router.get("/user/layers/shared/fetch", [verifyToken], getSharedLayers);
 
 router.get("/user/navigatorData", (req, res) => {
   tacticData.find({}).then((tactics) => {
@@ -109,18 +111,22 @@ router.get("/user/navigatorData", (req, res) => {
   });
 });
 
-router.post("/user/technique/upsert", upsertTechnique);
+router.post(
+  "/user/technique/upsert",
+  [verifyToken, verifyRoleAndPermission("TECHNIQUE", "write"), auditLog("technique.upsert")],
+  upsertTechnique
+);
 
-router.post("/user/layers/:layerID/share", [verifyToken], shareLayer);
+router.post("/user/layers/:layerID/share", [verifyToken, auditLog("layer.share")], shareLayer);
 router.get("/user/layers/:layerID/shareList", [verifyToken], fetchSharedList);
 router.post(
   "/user/layers/:layerID/share/remove",
-  [verifyToken],
+  [verifyToken, auditLog("layer.share.remove")],
   removeSharedLayer
 );
 router.post(
   "/user/layers/:layerID/share/permission",
-  [verifyToken],
+  [verifyToken, auditLog("layer.share.permission")],
   changeLayerPermission
 );
 
@@ -153,14 +159,21 @@ router.get("/user/path/:searchItem", [verifyToken], getCrimePaths);
 router.get("/user/validations/:searchItem", [verifyToken], getValidationData);
 router.get("/user/handles-list", [verifyToken], getHandles);
 router.post("/user/handles/search", [verifyToken], searchThirdPartyHandles);
-router.post("/user/handles-info/save", [verifyToken], saveHandlesInfo);
-router.post("/user/handles-info/remove", [verifyToken], removeHandle);
+router.post("/user/handles-info/save", [verifyToken, auditLog("handle.save")], saveHandlesInfo);
+router.post("/user/handles-info/remove", [verifyToken, auditLog("handle.remove")], removeHandle);
 router.get("/user/handles-info/:layerID", [verifyToken], fetchHandles);
 router.post("/user/register", verifyToken, registerUser);
 router.get("/user/list", [verifyToken], fetchUsers);
 
 // Only for Dev purpose //////////////////
-router.post("/appendValidationData", (req, res) => {
+// Seeding routes write directly into the shared knowledge base. They are
+// mounted only when CN_ENABLE_SEED_ROUTES=true and always require a token.
+const seedGuard = (req, res, next) =>
+  process.env.CN_ENABLE_SEED_ROUTES === "true"
+    ? next()
+    : res.status(404).send({ message: "Not found" });
+
+router.post("/appendValidationData", [seedGuard, verifyToken, verifyRoleAndPermission("SEED", "write")], (req, res) => {
   req.body.navData.forEach((nav) => {
     createPaths(nav.path).then((results) => {
       if (results) {
@@ -220,7 +233,7 @@ const createValidations = (nav, pathInfo) => {
   });
 };
 
-router.post("/appendNavigationData", (req, res) => {
+router.post("/appendNavigationData", [seedGuard, verifyToken, verifyRoleAndPermission("SEED", "write")], (req, res) => {
   req.body.navData.forEach((nav) => {
     createTactics(nav).then((tacticResult) => {
       console.log("TacticResult:: ", tacticResult);
