@@ -1,7 +1,7 @@
 # Cybercrime Navigator — retrieval evaluation kit (instrument CN-QS v1.0)
 
-For the FSIDI-D-26-00528 revision. Everything here runs on the public repositories:
-`crime-navigator-orchestrator` (backend) and `Cybercrime-Navigator` (frontend), commits of 19 Sep 2023.
+Everything here runs on the two Cybercrime Navigator repositories:
+`crime-navigator-orchestrator` (backend) and `Cybercrime-Navigator` (frontend), at the evaluated commits (backend release v1.1; frontend commit ec73b9a).
 
 ## Files
 
@@ -20,7 +20,6 @@ For the FSIDI-D-26-00528 revision. Everything here runs on the public repositori
 | `ANNOTATION_PROTOCOL.md` | Sample, redaction and reference labels; the optional outside-annotator workflow, not used for the reported run |
 | `queries_v1.0_generated.json` | The 40 rule-generated queries (no narratives yet) |
 | `*_TEMPLATE.csv` | Column layouts for the final narrative queries, the two labellers' categories, and the 40-narrative tactic coding check |
-| `narrative_PILOT_claude_draft_NOT_FOR_REPORTING.csv` | 20 narratives drafted by Claude to test the harness. **Not independent, not annotated — never report numbers from them.** |
 
 ## Run (as reported)
 
@@ -56,15 +55,3 @@ to NCRP acknowledgement numbers is not released. `FROZEN_SHA256.txt` gives the h
 
 `B3-fixed` in `cn_eval.py` is the released pipeline with exactly these three defects corrected.
 Anything else (stage order, regex matching, expanding a matched technique to all its sub-techniques) is unchanged.
-
-## Pilot run (Claude-drafted narratives, NOT reportable)
-
-Shown only to show the harness works and what the released code does. On 60 queries the released
-endpoint crashed on 24 and returned "No result" on 6; on the 20 pilot narrative queries, 13 crashed and 3
-returned "No result". With the defects fixed, narrative P@1 was 0.50 for B3-v1.1 and 0.50 for BM25-full
-(McNemar 4/4, p = 1.0). Expect the annotated instrument to look similar: plan the paper's argument on the
-system and its evidence links, not on beating BM25.
-
-Before you run the annotated instrument, decide whether v1.1 should also switch Stage 1 to whole-word
-matching (the pilot showed "app" matching inside "WhatsApp"). Decide it **before** seeing the final
-results and say so in the paper; changing the method after looking at the test results would bias them.
