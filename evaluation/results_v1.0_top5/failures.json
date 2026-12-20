@@ -1,0 +1,704 @@
+{
+ "counts": {
+  "s1_other_title": 9,
+  "outscored": 51,
+  "no_result": 43,
+  "s1_substring": 8,
+  "tie": 4
+ },
+ "masked_by_stage1": 0,
+ "n_failed": 115,
+ "n": 135,
+ "rows": [
+  {
+   "qid": "R001",
+   "target": "Impersonation Fraud",
+   "cause": "s1_other_title",
+   "top": "Frauds using SIM Swap / Accessing transactional OTP after SIM Swap"
+  },
+  {
+   "qid": "R005",
+   "target": "Sextortion",
+   "cause": "s1_other_title",
+   "top": "Fake Website Frauds / Hosting a website for goods with pre-booking"
+  },
+  {
+   "qid": "R007",
+   "target": "Trading Fraud",
+   "cause": "outscored",
+   "top": "KYC Frauds / KYC fraud using vishing"
+  },
+  {
+   "qid": "R008",
+   "target": "Fingerprint Cloning",
+   "cause": "outscored",
+   "top": "Investment Fraud / Task fraud"
+  },
+  {
+   "qid": "R009",
+   "target": "Job Frauds",
+   "cause": "outscored",
+   "top": "Advertisement Frauds / OLX Fruad (Criminal as a buyer)"
+  },
+  {
+   "qid": "R010",
+   "target": "Customer Care Fraud",
+   "cause": "no_result",
+   "top": null
+  },
+  {
+   "qid": "R011",
+   "target": "Investment Fraud",
+   "cause": "outscored",
+   "top": "Trading Fraud / Fake trading apps"
+  },
+  {
+   "qid": "R012",
+   "target": "Loan Scams",
+   "cause": "outscored",
+   "top": "KYC Frauds / KYC fraud using vishing"
+  },
+  {
+   "qid": "R013",
+   "target": "Impersonation Fraud",
+   "cause": "s1_substring",
+   "top": "Sextortion / Sextortion via deepfake technology"
+  },
+  {
+   "qid": "R015",
+   "target": "Gift Fraud/Custom Frauds",
+   "cause": "outscored",
+   "top": "Business Fraud / Business Fraud using impersonation"
+  },
+  {
+   "qid": "R016",
+   "target": "Advertisement Frauds",
+   "cause": "s1_substring",
+   "top": "Investment Fraud / Task fraud"
+  },
+  {
+   "qid": "R017",
+   "target": "Matrimony Fraud",
+   "cause": "outscored",
+   "top": "Advertisement Frauds / OLX Fruad (Criminal as a buyer)"
+  },
+  {
+   "qid": "R019",
+   "target": "Fake Website Frauds",
+   "cause": "no_result",
+   "top": null
+  },
+  {
+   "qid": "R020",
+   "target": "Insurance Fraud",
+   "cause": "no_result",
+   "top": null
+  },
+  {
+   "qid": "R022",
+   "target": "Fake Website Frauds",
+   "cause": "outscored",
+   "top": "Trading Fraud / Fake trading apps"
+  },
+  {
+   "qid": "R025",
+   "target": "Trading Fraud",
+   "cause": "outscored",
+   "top": "Investment Fraud / Task fraud"
+  },
+  {
+   "qid": "R026",
+   "target": "Advertisement Frauds",
+   "cause": "outscored",
+   "top": "Gift Fraud/Custom Frauds / Custom fraud"
+  },
+  {
+   "qid": "R028",
+   "target": "Trading Fraud",
+   "cause": "no_result",
+   "top": null
+  },
+  {
+   "qid": "R031",
+   "target": "Job Frauds",
+   "cause": "s1_other_title",
+   "top": "GST Frauds / GST fraud using Shell Company"
+  },
+  {
+   "qid": "R032",
+   "target": "KYC Frauds",
+   "cause": "outscored",
+   "top": "Fake Website Frauds / Brand impersonation fraud using fake websites"
+  },
+  {
+   "qid": "R033",
+   "target": "Gift Fraud/Custom Frauds",
+   "cause": "outscored",
+   "top": "Gambling and Online Gaming Fraud / Gambling using fake websites"
+  },
+  {
+   "qid": "R034",
+   "target": "Trading Fraud",
+   "cause": "outscored",
+   "top": "KYC Frauds / KYC fraud using smishing"
+  },
+  {
+   "qid": "R035",
+   "target": "Fake Website Frauds",
+   "cause": "no_result",
+   "top": null
+  },
+  {
+   "qid": "R036",
+   "target": "Investment Fraud",
+   "cause": "no_result",
+   "top": null
+  },
+  {
+   "qid": "R037",
+   "target": "Matrimony Fraud",
+   "cause": "no_result",
+   "top": null
+  },
+  {
+   "qid": "R038",
+   "target": "Trading Fraud",
+   "cause": "no_result",
+   "top": null
+  },
+  {
+   "qid": "R040",
+   "target": "Impersonation Fraud",
+   "cause": "no_result",
+   "top": null
+  },
+  {
+   "qid": "R041",
+   "target": "Gift Fraud/Custom Frauds",
+   "cause": "no_result",
+   "top": null
+  },
+  {
+   "qid": "R042",
+   "target": "Impersonation Fraud",
+   "cause": "outscored",
+   "top": "Insurance Fraud / Insurance fraud using vishing"
+  },
+  {
+   "qid": "R043",
+   "target": "Insurance Fraud",
+   "cause": "outscored",
+   "top": "Fingerprint Cloning / Fingerprint cloning and using of AEPS portal"
+  },
+  {
+   "qid": "R044",
+   "target": "Impersonation Fraud",
+   "cause": "outscored",
+   "top": "Business Fraud / Business Fraud using impersonation"
+  },
+  {
+   "qid": "R045",
+   "target": "Job Frauds",
+   "cause": "s1_substring",
+   "top": "Fake Website Frauds / Fake websites offering franchies"
+  },
+  {
+   "qid": "R046",
+   "target": "Advertisement Frauds",
+   "cause": "no_result",
+   "top": null
+  },
+  {
+   "qid": "R048",
+   "target": "Job Frauds",
+   "cause": "outscored",
+   "top": "Advertisement Frauds / OLX Fruad (Criminal as a buyer)"
+  },
+  {
+   "qid": "R050",
+   "target": "Gift Fraud/Custom Frauds",
+   "cause": "s1_substring",
+   "top": "WhatsApp Hijacking / WhatsApp Hijacking via SIM Swapping"
+  },
+  {
+   "qid": "R051",
+   "target": "Loan Scams",
+   "cause": "outscored",
+   "top": "Insurance Fraud / Insurance fraud using vishing"
+  },
+  {
+   "qid": "R052",
+   "target": "Job Frauds",
+   "cause": "outscored",
+   "top": "Customer Care Fraud / SEO and Toll free number"
+  },
+  {
+   "qid": "R053",
+   "target": "Fake Website Frauds",
+   "cause": "tie",
+   "top": "Advertisement Frauds / OLX Fruad (Criminal as a buyer)"
+  },
+  {
+   "qid": "R054",
+   "target": "Gift Fraud/Custom Frauds",
+   "cause": "s1_other_title",
+   "top": "Fake Website Frauds / Hosting a website for goods with pre-booking"
+  },
+  {
+   "qid": "R056",
+   "target": "Sextortion",
+   "cause": "tie",
+   "top": "Advertisement Frauds / OLX Fruad (Criminal as a buyer)"
+  },
+  {
+   "qid": "R057",
+   "target": "Investment Fraud",
+   "cause": "no_result",
+   "top": null
+  },
+  {
+   "qid": "R058",
+   "target": "Impersonation Fraud",
+   "cause": "no_result",
+   "top": null
+  },
+  {
+   "qid": "R059",
+   "target": "Gambling and Online Gaming Fraud",
+   "cause": "tie",
+   "top": "Advertisement Frauds / OLX Fruad (Criminal as a buyer)"
+  },
+  {
+   "qid": "R060",
+   "target": "Customer Care Fraud",
+   "cause": "no_result",
+   "top": null
+  },
+  {
+   "qid": "R061",
+   "target": "Gift Fraud/Custom Frauds",
+   "cause": "s1_other_title",
+   "top": "GST Frauds / GST fraud using Shell Company"
+  },
+  {
+   "qid": "R062",
+   "target": "Matrimony Fraud",
+   "cause": "no_result",
+   "top": null
+  },
+  {
+   "qid": "R063",
+   "target": "Impersonation Fraud",
+   "cause": "no_result",
+   "top": null
+  },
+  {
+   "qid": "R064",
+   "target": "Insurance Fraud",
+   "cause": "no_result",
+   "top": null
+  },
+  {
+   "qid": "R067",
+   "target": "Gift Fraud/Custom Frauds",
+   "cause": "outscored",
+   "top": "Advertisement Frauds / OLX Fraud (Criminal is the Seller)"
+  },
+  {
+   "qid": "R068",
+   "target": "Job Frauds",
+   "cause": "outscored",
+   "top": "Fingerprint Cloning / Fingerprint cloning and using of AEPS portal"
+  },
+  {
+   "qid": "R069",
+   "target": "KYC Frauds",
+   "cause": "no_result",
+   "top": null
+  },
+  {
+   "qid": "R071",
+   "target": "Impersonation Fraud",
+   "cause": "outscored",
+   "top": "Business Fraud / Business Fraud using impersonation"
+  },
+  {
+   "qid": "R072",
+   "target": "Fingerprint Cloning",
+   "cause": "outscored",
+   "top": "KYC Frauds / KYC fraud using vishing"
+  },
+  {
+   "qid": "R073",
+   "target": "Gambling and Online Gaming Fraud",
+   "cause": "no_result",
+   "top": null
+  },
+  {
+   "qid": "R076",
+   "target": "Insurance Fraud",
+   "cause": "outscored",
+   "top": "Fake Website Frauds / Fake websites offering franchies"
+  },
+  {
+   "qid": "R077",
+   "target": "Trading Fraud",
+   "cause": "outscored",
+   "top": "Investment Fraud / Task fraud"
+  },
+  {
+   "qid": "R079",
+   "target": "Fake Website Frauds",
+   "cause": "outscored",
+   "top": "KYC Frauds / KYC fraud using vishing"
+  },
+  {
+   "qid": "R080",
+   "target": "WhatsApp Hijacking",
+   "cause": "outscored",
+   "top": "Sextortion / Sextortion using multi-persona impersonation"
+  },
+  {
+   "qid": "R082",
+   "target": "Customer Care Fraud",
+   "cause": "outscored",
+   "top": "Sextortion / Sextortion via deepfake technology"
+  },
+  {
+   "qid": "R083",
+   "target": "Job Frauds",
+   "cause": "outscored",
+   "top": "Business Fraud / Business Fraud using impersonation"
+  },
+  {
+   "qid": "R084",
+   "target": "KYC Frauds",
+   "cause": "no_result",
+   "top": null
+  },
+  {
+   "qid": "R085",
+   "target": "Job Frauds",
+   "cause": "s1_substring",
+   "top": "WhatsApp Hijacking / WhatsApp Hijacking via SIM Swapping"
+  },
+  {
+   "qid": "R086",
+   "target": "Sextortion",
+   "cause": "outscored",
+   "top": "Gift Fraud/Custom Frauds / Custom fraud"
+  },
+  {
+   "qid": "R087",
+   "target": "Impersonation Fraud",
+   "cause": "outscored",
+   "top": "Advertisement Frauds / OLX Fruad (Criminal as a buyer)"
+  },
+  {
+   "qid": "R088",
+   "target": "Impersonation Fraud",
+   "cause": "outscored",
+   "top": "Business Fraud / Business Fraud using impersonation"
+  },
+  {
+   "qid": "R089",
+   "target": "Insurance Fraud",
+   "cause": "no_result",
+   "top": null
+  },
+  {
+   "qid": "R090",
+   "target": "KYC Frauds",
+   "cause": "no_result",
+   "top": null
+  },
+  {
+   "qid": "R091",
+   "target": "KYC Frauds",
+   "cause": "s1_other_title",
+   "top": "Job Frauds / Installing stealer malware using LinkedIn"
+  },
+  {
+   "qid": "R092",
+   "target": "Trading Fraud",
+   "cause": "no_result",
+   "top": null
+  },
+  {
+   "qid": "R093",
+   "target": "Fake Website Frauds",
+   "cause": "no_result",
+   "top": null
+  },
+  {
+   "qid": "R094",
+   "target": "Insurance Fraud",
+   "cause": "outscored",
+   "top": "Advertisement Frauds / OLX Fraud (Criminal is the Seller)"
+  },
+  {
+   "qid": "R096",
+   "target": "Fingerprint Cloning",
+   "cause": "no_result",
+   "top": null
+  },
+  {
+   "qid": "R097",
+   "target": "Advertisement Frauds",
+   "cause": "outscored",
+   "top": "Trading Fraud / Fake trading apps"
+  },
+  {
+   "qid": "R098",
+   "target": "Customer Care Fraud",
+   "cause": "no_result",
+   "top": null
+  },
+  {
+   "qid": "R100",
+   "target": "KYC Frauds",
+   "cause": "no_result",
+   "top": null
+  },
+  {
+   "qid": "R101",
+   "target": "Loan Scams",
+   "cause": "outscored",
+   "top": "Gambling and Online Gaming Fraud / Gambling using fake websites"
+  },
+  {
+   "qid": "R103",
+   "target": "Loan Scams",
+   "cause": "outscored",
+   "top": "Job Frauds / Installing stealer malware using LinkedIn"
+  },
+  {
+   "qid": "R108",
+   "target": "Gift Fraud/Custom Frauds",
+   "cause": "no_result",
+   "top": null
+  },
+  {
+   "qid": "R109",
+   "target": "Sextortion",
+   "cause": "no_result",
+   "top": null
+  },
+  {
+   "qid": "R110",
+   "target": "Investment Fraud",
+   "cause": "no_result",
+   "top": null
+  },
+  {
+   "qid": "R111",
+   "target": "Gambling and Online Gaming Fraud",
+   "cause": "no_result",
+   "top": null
+  },
+  {
+   "qid": "R113",
+   "target": "Sextortion",
+   "cause": "s1_substring",
+   "top": "Fake Website Frauds / Fake websites offering franchies"
+  },
+  {
+   "qid": "R114",
+   "target": "Matrimony Fraud",
+   "cause": "outscored",
+   "top": "Sextortion / Sextortion via exploitation of romance"
+  },
+  {
+   "qid": "R115",
+   "target": "Customer Care Fraud",
+   "cause": "s1_other_title",
+   "top": "Fake Website Frauds / Hosting a website for goods with pre-booking"
+  },
+  {
+   "qid": "R116",
+   "target": "Fingerprint Cloning",
+   "cause": "outscored",
+   "top": "WhatsApp Hijacking / WhatsApp Hijacking via SIM Swapping"
+  },
+  {
+   "qid": "R117",
+   "target": "Gift Fraud/Custom Frauds",
+   "cause": "no_result",
+   "top": null
+  },
+  {
+   "qid": "R118",
+   "target": "Matrimony Fraud",
+   "cause": "outscored",
+   "top": "Trading Fraud / Fake trading apps"
+  },
+  {
+   "qid": "R119",
+   "target": "Trading Fraud",
+   "cause": "outscored",
+   "top": "Customer Care Fraud / SEO and Toll free number"
+  },
+  {
+   "qid": "R120",
+   "target": "Fingerprint Cloning",
+   "cause": "no_result",
+   "top": null
+  },
+  {
+   "qid": "R121",
+   "target": "Investment Fraud",
+   "cause": "outscored",
+   "top": "Trading Fraud / Fake trading apps"
+  },
+  {
+   "qid": "R122",
+   "target": "Gift Fraud/Custom Frauds",
+   "cause": "outscored",
+   "top": "Investment Fraud / Task fraud"
+  },
+  {
+   "qid": "R123",
+   "target": "Gift Fraud/Custom Frauds",
+   "cause": "no_result",
+   "top": null
+  },
+  {
+   "qid": "R124",
+   "target": "Gambling and Online Gaming Fraud",
+   "cause": "outscored",
+   "top": "Gift Fraud/Custom Frauds / Custom fraud"
+  },
+  {
+   "qid": "R125",
+   "target": "Impersonation Fraud",
+   "cause": "no_result",
+   "top": null
+  },
+  {
+   "qid": "R126",
+   "target": "Customer Care Fraud",
+   "cause": "no_result",
+   "top": null
+  },
+  {
+   "qid": "R127",
+   "target": "Investment Fraud",
+   "cause": "outscored",
+   "top": "Trading Fraud / Fake trading apps"
+  },
+  {
+   "qid": "R128",
+   "target": "Sextortion",
+   "cause": "no_result",
+   "top": null
+  },
+  {
+   "qid": "R130",
+   "target": "Matrimony Fraud",
+   "cause": "s1_substring",
+   "top": "Fake Website Frauds / Brand impersonation fraud using fake websites"
+  },
+  {
+   "qid": "R132",
+   "target": "Investment Fraud",
+   "cause": "outscored",
+   "top": "WhatsApp Hijacking / WhatsApp hijacking Via call forwarding"
+  },
+  {
+   "qid": "R133",
+   "target": "Job Frauds",
+   "cause": "outscored",
+   "top": "Gift Fraud/Custom Frauds / Custom fraud"
+  },
+  {
+   "qid": "R136",
+   "target": "Trading Fraud",
+   "cause": "outscored",
+   "top": "KYC Frauds / KYC fraud using smishing"
+  },
+  {
+   "qid": "R137",
+   "target": "Fingerprint Cloning",
+   "cause": "outscored",
+   "top": "Job Frauds / Taking bankloans using Job Trap"
+  },
+  {
+   "qid": "R139",
+   "target": "Trading Fraud",
+   "cause": "tie",
+   "top": "Investment Fraud / Task fraud"
+  },
+  {
+   "qid": "R140",
+   "target": "Advertisement Frauds",
+   "cause": "s1_other_title",
+   "top": "Customer Care Fraud / SEO and Toll free number"
+  },
+  {
+   "qid": "R141",
+   "target": "Loan Scams",
+   "cause": "no_result",
+   "top": null
+  },
+  {
+   "qid": "R142",
+   "target": "Loan Scams",
+   "cause": "no_result",
+   "top": null
+  },
+  {
+   "qid": "R144",
+   "target": "Investment Fraud",
+   "cause": "outscored",
+   "top": "Gambling and Online Gaming Fraud / Gambling using fake websites"
+  },
+  {
+   "qid": "R146",
+   "target": "KYC Frauds",
+   "cause": "s1_other_title",
+   "top": "Frauds using SIM Swap / Accessing transactional OTP after SIM Swap"
+  },
+  {
+   "qid": "R147",
+   "target": "Gift Fraud/Custom Frauds",
+   "cause": "no_result",
+   "top": null
+  },
+  {
+   "qid": "R148",
+   "target": "Advertisement Frauds",
+   "cause": "outscored",
+   "top": "KYC Frauds / KYC fraud using vishing"
+  },
+  {
+   "qid": "R149",
+   "target": "Fake Website Frauds",
+   "cause": "no_result",
+   "top": null
+  },
+  {
+   "qid": "R150",
+   "target": "Loan Scams",
+   "cause": "s1_substring",
+   "top": "Job Frauds / Taking bankloans using Job Trap"
+  },
+  {
+   "qid": "R152",
+   "target": "Gift Fraud/Custom Frauds",
+   "cause": "no_result",
+   "top": null
+  },
+  {
+   "qid": "R153",
+   "target": "Advertisement Frauds",
+   "cause": "outscored",
+   "top": "KYC Frauds / KYC fraud using vishing"
+  },
+  {
+   "qid": "R154",
+   "target": "Gambling and Online Gaming Fraud",
+   "cause": "no_result",
+   "top": null
+  }
+ ]
+}

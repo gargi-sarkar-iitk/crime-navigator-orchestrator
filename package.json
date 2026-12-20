@@ -12,7 +12,7 @@
     "url": "git+https://github.com/c3i-hub/crime-navigator-orchestrator.git"
   },
   "author": "Vinayaka Raju S",
-  "license": "ISC",
+  "license": "MIT",
   "bugs": {
     "url": "https://github.com/c3i-hub/crime-navigator-orchestrator/issues"
   },

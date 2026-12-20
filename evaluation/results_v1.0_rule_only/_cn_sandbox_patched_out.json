@@ -1,0 +1,4433 @@
+[
+ {
+  "qid": "T01",
+  "status": "ok",
+  "results": [
+   {
+    "category": "Loan Scams",
+    "paths": [
+     "Loan fraud via Fake advertisement"
+    ],
+    "score": null
+   },
+   {
+    "category": "Advertisement Frauds",
+    "paths": [
+     "OLX Fruad (Criminal as a buyer)"
+    ],
+    "score": 1
+   },
+   {
+    "category": "Advertisement Frauds",
+    "paths": [
+     "OLX Fraud (Criminal is the Seller)"
+    ],
+    "score": 1
+   },
+   {
+    "category": "Loan Scams",
+    "paths": [
+     "Loan fraud via Fake app"
+    ],
+    "score": 1
+   }
+  ]
+ },
+ {
+  "qid": "E01",
+  "status": "ok",
+  "results": [
+   {
+    "category": "Advertisement Frauds",
+    "paths": [
+     "OLX Fruad (Criminal as a buyer)"
+    ],
+    "score": 4
+   },
+   {
+    "category": "Advertisement Frauds",
+    "paths": [
+     "OLX Fraud (Criminal is the Seller)"
+    ],
+    "score": 4
+   },
+   {
+    "category": "Insurance Fraud",
+    "paths": [
+     "Insurance fraud using vishing"
+    ],
+    "score": 2
+   },
+   {
+    "category": "Fingerprint Cloning",
+    "paths": [
+     "Fingerprint cloning and using of AEPS portal"
+    ],
+    "score": 2
+   },
+   {
+    "category": "WhatsApp Hijacking",
+    "paths": [
+     "WhatsApp Hijacking via SIM Swapping"
+    ],
+    "score": 2
+   },
+   {
+    "category": "Frauds using SIM Swap",
+    "paths": [
+     "Accessing transactional OTP after SIM Swap"
+    ],
+    "score": 2
+   },
+   {
+    "category": "Job Frauds",
+    "paths": [
+     "Installing stealer malware using LinkedIn"
+    ],
+    "score": 1
+   },
+   {
+    "category": "Job Frauds",
+    "paths": [
+     "Taking bankloans using Job Trap"
+    ],
+    "score": 1
+   }
+  ]
+ },
+ {
+  "qid": "T02",
+  "status": "ok",
+  "results": [
+   {
+    "category": "Business Fraud",
+    "paths": [
+     "Business Fraud using impersonation"
+    ],
+    "score": null
+   },
+   {
+    "category": "Business Fraud",
+    "paths": [
+     "Business Fraud using impersonation"
+    ],
+    "score": 2
+   },
+   {
+    "category": "Fake Website Frauds",
+    "paths": [
+     "Brand impersonation fraud using fake websites"
+    ],
+    "score": 2
+   },
+   {
+    "category": "Fake Website Frauds",
+    "paths": [
+     "Fake websites offering franchies"
+    ],
+    "score": 2
+   },
+   {
+    "category": "Insurance Fraud",
+    "paths": [
+     "Insurance fraud using vishing"
+    ],
+    "score": 1
+   },
+   {
+    "category": "Job Frauds",
+    "paths": [
+     "Taking bankloans using Job Trap"
+    ],
+    "score": 1
+   },
+   {
+    "category": "KYC Frauds",
+    "paths": [
+     "KYC fraud using vishing"
+    ],
+    "score": 1
+   },
+   {
+    "category": "KYC Frauds",
+    "paths": [
+     "KYC fraud using smishing"
+    ],
+    "score": 1
+   },
+   {
+    "category": "Loan Scams",
+    "paths": [
+     "Loan fraud via Fake advertisement"
+    ],
+    "score": 1
+   },
+   {
+    "category": "Gambling and Online Gaming Fraud",
+    "paths": [
+     "Gambling using fake websites"
+    ],
+    "score": 1
+   },
+   {
+    "category": "WhatsApp Hijacking",
+    "paths": [
+     "WhatsApp hijacking Via call forwarding"
+    ],
+    "score": 1
+   }
+  ]
+ },
+ {
+  "qid": "E02",
+  "status": "ok",
+  "results": [
+   {
+    "category": "Advertisement Frauds",
+    "paths": [
+     "OLX Fraud (Criminal is the Seller)"
+    ],
+    "score": null
+   },
+   {
+    "category": "Advertisement Frauds",
+    "paths": [
+     "OLX Fruad (Criminal as a buyer)"
+    ],
+    "score": 4
+   },
+   {
+    "category": "Investment Fraud",
+    "paths": [
+     "Task fraud"
+    ],
+    "score": 3
+   },
+   {
+    "category": "Fake Website Frauds",
+    "paths": [
+     "Hosting a website for goods with pre-booking"
+    ],
+    "score": 3
+   },
+   {
+    "category": "Business Fraud",
+    "paths": [
+     "Business Fraud using impersonation"
+    ],
+    "score": 2
+   },
+   {
+    "category": "Customer Care Fraud",
+    "paths": [
+     "SEO and Toll free number"
+    ],
+    "score": 2
+   },
+   {
+    "category": "Insurance Fraud",
+    "paths": [
+     "Insurance fraud using vishing"
+    ],
+    "score": 2
+   },
+   {
+    "category": "Advertisement Frauds",
+    "paths": [
+     "OLX Fraud (Criminal is the Seller)"
+    ],
+    "score": 1
+   },
+   {
+    "category": "Gambling and Online Gaming Fraud",
+    "paths": [
+     "Gambling using fake websites"
+    ],
+    "score": 1
+   },
+   {
+    "category": "Fake Website Frauds",
+    "paths": [
+     "Brand impersonation fraud using fake websites"
+    ],
+    "score": 1
+   },
+   {
+    "category": "Fake Website Frauds",
+    "paths": [
+     "Fake websites offering franchies"
+    ],
+    "score": 1
+   }
+  ]
+ },
+ {
+  "qid": "T03",
+  "status": "ok",
+  "results": [
+   {
+    "category": "Customer Care Fraud",
+    "paths": [
+     "SEO and Toll free number"
+    ],
+    "score": 6
+   },
+   {
+    "category": "Investment Fraud",
+    "paths": [
+     "Task fraud"
+    ],
+    "score": 5
+   },
+   {
+    "category": "Trading Fraud",
+    "paths": [
+     "Fake trading apps"
+    ],
+    "score": 5
+   },
+   {
+    "category": "Gambling and Online Gaming Fraud",
+    "paths": [
+     "Gambling using fake websites"
+    ],
+    "score": 3
+   },
+   {
+    "category": "Fake Website Frauds",
+    "paths": [
+     "Hosting a website for goods with pre-booking"
+    ],
+    "score": 3
+   },
+   {
+    "category": "Fake Website Frauds",
+    "paths": [
+     "Brand impersonation fraud using fake websites"
+    ],
+    "score": 1
+   },
+   {
+    "category": "Fake Website Frauds",
+    "paths": [
+     "Fake websites offering franchies"
+    ],
+    "score": 1
+   }
+  ]
+ },
+ {
+  "qid": "E03",
+  "status": "ok",
+  "results": [
+   {
+    "category": "KYC Frauds",
+    "paths": [
+     "KYC fraud using vishing"
+    ],
+    "score": 8
+   },
+   {
+    "category": "KYC Frauds",
+    "paths": [
+     "KYC fraud using smishing"
+    ],
+    "score": 8
+   },
+   {
+    "category": "Impersonation Fraud",
+    "paths": [
+     "Frauds using Fake High Profiled Identity"
+    ],
+    "score": 4
+   },
+   {
+    "category": "Customer Care Fraud",
+    "paths": [
+     "SEO and Toll free number"
+    ],
+    "score": 3
+   },
+   {
+    "category": "Business Fraud",
+    "paths": [
+     "Business Fraud using impersonation"
+    ],
+    "score": 2
+   },
+   {
+    "category": "Insurance Fraud",
+    "paths": [
+     "Insurance fraud using vishing"
+    ],
+    "score": 2
+   },
+   {
+    "category": "Job Frauds",
+    "paths": [
+     "Installing stealer malware using LinkedIn"
+    ],
+    "score": 2
+   },
+   {
+    "category": "Job Frauds",
+    "paths": [
+     "Taking bankloans using Job Trap"
+    ],
+    "score": 2
+   },
+   {
+    "category": "Loan Scams",
+    "paths": [
+     "Loan fraud via Fake advertisement"
+    ],
+    "score": 2
+   },
+   {
+    "category": "Gambling and Online Gaming Fraud",
+    "paths": [
+     "Gambling using fake websites"
+    ],
+    "score": 2
+   },
+   {
+    "category": "WhatsApp Hijacking",
+    "paths": [
+     "WhatsApp hijacking Via call forwarding"
+    ],
+    "score": 2
+   },
+   {
+    "category": "Fingerprint Cloning",
+    "paths": [
+     "Fingerprint cloning and using of AEPS portal"
+    ],
+    "score": 1
+   }
+  ]
+ },
+ {
+  "qid": "T04",
+  "status": "ok",
+  "results": [
+   {
+    "category": "Matrimony Fraud",
+    "paths": [
+     "Custom fraud execution"
+    ],
+    "score": null
+   },
+   {
+    "category": "Gift Fraud/Custom Frauds",
+    "paths": [
+     "Custom fraud"
+    ],
+    "score": null
+   },
+   {
+    "category": "Customer Care Fraud",
+    "paths": [
+     "SEO and Toll free number"
+    ],
+    "score": 6
+   },
+   {
+    "category": "Gift Fraud/Custom Frauds",
+    "paths": [
+     "Custom fraud"
+    ],
+    "score": 6
+   },
+   {
+    "category": "Matrimony Fraud",
+    "paths": [
+     "Custom fraud execution"
+    ],
+    "score": 6
+   },
+   {
+    "category": "Investment Fraud",
+    "paths": [
+     "Task fraud"
+    ],
+    "score": 5
+   },
+   {
+    "category": "Trading Fraud",
+    "paths": [
+     "Fake trading apps"
+    ],
+    "score": 5
+   },
+   {
+    "category": "Gambling and Online Gaming Fraud",
+    "paths": [
+     "Gambling using fake websites"
+    ],
+    "score": 4
+   },
+   {
+    "category": "Fake Website Frauds",
+    "paths": [
+     "Hosting a website for goods with pre-booking"
+    ],
+    "score": 3
+   },
+   {
+    "category": "Business Fraud",
+    "paths": [
+     "Business Fraud using impersonation"
+    ],
+    "score": 2
+   },
+   {
+    "category": "Matrimony Fraud",
+    "paths": [
+     "Pig Butchering"
+    ],
+    "score": 2
+   },
+   {
+    "category": "Advertisement Frauds",
+    "paths": [
+     "OLX Fruad (Criminal as a buyer)"
+    ],
+    "score": 1
+   },
+   {
+    "category": "Advertisement Frauds",
+    "paths": [
+     "OLX Fraud (Criminal is the Seller)"
+    ],
+    "score": 1
+   },
+   {
+    "category": "Insurance Fraud",
+    "paths": [
+     "Insurance fraud using vishing"
+    ],
+    "score": 1
+   },
+   {
+    "category": "Job Frauds",
+    "paths": [
+     "Taking bankloans using Job Trap"
+    ],
+    "score": 1
+   },
+   {
+    "category": "KYC Frauds",
+    "paths": [
+     "KYC fraud using vishing"
+    ],
+    "score": 1
+   },
+   {
+    "category": "KYC Frauds",
+    "paths": [
+     "KYC fraud using smishing"
+    ],
+    "score": 1
+   },
+   {
+    "category": "Loan Scams",
+    "paths": [
+     "Loan fraud via Fake advertisement"
+    ],
+    "score": 1
+   },
+   {
+    "category": "WhatsApp Hijacking",
+    "paths": [
+     "WhatsApp hijacking Via call forwarding"
+    ],
+    "score": 1
+   },
+   {
+    "category": "Fake Website Frauds",
+    "paths": [
+     "Brand impersonation fraud using fake websites"
+    ],
+    "score": 1
+   },
+   {
+    "category": "Fake Website Frauds",
+    "paths": [
+     "Fake websites offering franchies"
+    ],
+    "score": 1
+   }
+  ]
+ },
+ {
+  "qid": "E04",
+  "status": "ok",
+  "results": [
+   {
+    "category": "Gift Fraud/Custom Frauds",
+    "paths": [
+     "Custom fraud"
+    ],
+    "score": 4
+   },
+   {
+    "category": "Matrimony Fraud",
+    "paths": [
+     "Custom fraud execution"
+    ],
+    "score": 4
+   },
+   {
+    "category": "Matrimony Fraud",
+    "paths": [
+     "Pig Butchering"
+    ],
+    "score": 2
+   }
+  ]
+ },
+ {
+  "qid": "T05",
+  "status": "ok",
+  "results": [
+   {
+    "category": "Fake Website Frauds",
+    "paths": [
+     "Brand impersonation fraud using fake websites"
+    ],
+    "score": null
+   },
+   {
+    "category": "Sextortion",
+    "paths": [
+     "Sextortion using multi-persona impersonation"
+    ],
+    "score": null
+   },
+   {
+    "category": "Business Fraud",
+    "paths": [
+     "Business Fraud using impersonation"
+    ],
+    "score": null
+   },
+   {
+    "category": "KYC Frauds",
+    "paths": [
+     "KYC fraud using smishing"
+    ],
+    "score": 2
+   },
+   {
+    "category": "Gift Fraud/Custom Frauds",
+    "paths": [
+     "Custom fraud"
+    ],
+    "score": 1
+   },
+   {
+    "category": "Insurance Fraud",
+    "paths": [
+     "Insurance fraud using vishing"
+    ],
+    "score": 1
+   },
+   {
+    "category": "Investment Fraud",
+    "paths": [
+     "Task fraud"
+    ],
+    "score": 1
+   },
+   {
+    "category": "Job Frauds",
+    "paths": [
+     "Installing stealer malware using LinkedIn"
+    ],
+    "score": 1
+   },
+   {
+    "category": "Matrimony Fraud",
+    "paths": [
+     "Custom fraud execution"
+    ],
+    "score": 1
+   }
+  ]
+ },
+ {
+  "qid": "E05",
+  "status": "ok",
+  "results": [
+   {
+    "category": "Impersonation Fraud",
+    "paths": [
+     "Frauds using Fake High Profiled Identity"
+    ],
+    "score": null
+   },
+   {
+    "category": "KYC Frauds",
+    "paths": [
+     "KYC fraud using vishing"
+    ],
+    "score": 18
+   },
+   {
+    "category": "KYC Frauds",
+    "paths": [
+     "KYC fraud using smishing"
+    ],
+    "score": 16
+   },
+   {
+    "category": "Advertisement Frauds",
+    "paths": [
+     "OLX Fruad (Criminal as a buyer)"
+    ],
+    "score": 10
+   },
+   {
+    "category": "Gambling and Online Gaming Fraud",
+    "paths": [
+     "Gambling using fake websites"
+    ],
+    "score": 9
+   },
+   {
+    "category": "Advertisement Frauds",
+    "paths": [
+     "OLX Fraud (Criminal is the Seller)"
+    ],
+    "score": 8
+   },
+   {
+    "category": "Impersonation Fraud",
+    "paths": [
+     "Frauds using Fake High Profiled Identity"
+    ],
+    "score": 7
+   },
+   {
+    "category": "WhatsApp Hijacking",
+    "paths": [
+     "WhatsApp hijacking Via call forwarding"
+    ],
+    "score": 7
+   },
+   {
+    "category": "Insurance Fraud",
+    "paths": [
+     "Insurance fraud using vishing"
+    ],
+    "score": 6
+   },
+   {
+    "category": "Business Fraud",
+    "paths": [
+     "Business Fraud using impersonation"
+    ],
+    "score": 5
+   },
+   {
+    "category": "Investment Fraud",
+    "paths": [
+     "Task fraud"
+    ],
+    "score": 5
+   },
+   {
+    "category": "Job Frauds",
+    "paths": [
+     "Taking bankloans using Job Trap"
+    ],
+    "score": 5
+   },
+   {
+    "category": "Loan Scams",
+    "paths": [
+     "Loan fraud via Fake app"
+    ],
+    "score": 5
+   },
+   {
+    "category": "Sextortion",
+    "paths": [
+     "Sextortion via morphing"
+    ],
+    "score": 5
+   },
+   {
+    "category": "Fingerprint Cloning",
+    "paths": [
+     "Fingerprint cloning and using of AEPS portal"
+    ],
+    "score": 5
+   },
+   {
+    "category": "Fake Website Frauds",
+    "paths": [
+     "Fake websites offering franchies"
+    ],
+    "score": 5
+   },
+   {
+    "category": "Gift Fraud/Custom Frauds",
+    "paths": [
+     "Custom fraud"
+    ],
+    "score": 4
+   },
+   {
+    "category": "Job Frauds",
+    "paths": [
+     "Installing stealer malware using LinkedIn"
+    ],
+    "score": 4
+   },
+   {
+    "category": "Loan Scams",
+    "paths": [
+     "Loan fraud via Fake advertisement"
+    ],
+    "score": 4
+   },
+   {
+    "category": "Matrimony Fraud",
+    "paths": [
+     "Custom fraud execution"
+    ],
+    "score": 4
+   },
+   {
+    "category": "Sextortion",
+    "paths": [
+     "Sextortion via exploitation of romance"
+    ],
+    "score": 4
+   },
+   {
+    "category": "Sextortion",
+    "paths": [
+     "Sextortion via deepfake technology"
+    ],
+    "score": 4
+   },
+   {
+    "category": "Trading Fraud",
+    "paths": [
+     "Fake trading apps"
+    ],
+    "score": 4
+   },
+   {
+    "category": "WhatsApp Hijacking",
+    "paths": [
+     "WhatsApp Hijacking via SIM Swapping"
+    ],
+    "score": 4
+   },
+   {
+    "category": "Matrimony Fraud",
+    "paths": [
+     "Pig Butchering"
+    ],
+    "score": 3
+   },
+   {
+    "category": "Sextortion",
+    "paths": [
+     "Sextortion using multi-persona impersonation"
+    ],
+    "score": 3
+   },
+   {
+    "category": "Frauds using SIM Swap",
+    "paths": [
+     "Accessing transactional OTP after SIM Swap"
+    ],
+    "score": 3
+   },
+   {
+    "category": "Fake Website Frauds",
+    "paths": [
+     "Hosting a website for goods with pre-booking"
+    ],
+    "score": 2
+   },
+   {
+    "category": "Fake Website Frauds",
+    "paths": [
+     "Brand impersonation fraud using fake websites"
+    ],
+    "score": 2
+   },
+   {
+    "category": "Customer Care Fraud",
+    "paths": [
+     "SEO and Toll free number"
+    ],
+    "score": 1
+   }
+  ]
+ },
+ {
+  "qid": "T06",
+  "status": "ok",
+  "results": [
+   {
+    "category": "Insurance Fraud",
+    "paths": [
+     "Insurance fraud using vishing"
+    ],
+    "score": null
+   }
+  ]
+ },
+ {
+  "qid": "E06",
+  "status": "ok",
+  "results": [
+   {
+    "category": "KYC Frauds",
+    "paths": [
+     "KYC fraud using vishing"
+    ],
+    "score": 14
+   },
+   {
+    "category": "KYC Frauds",
+    "paths": [
+     "KYC fraud using smishing"
+    ],
+    "score": 13
+   },
+   {
+    "category": "Advertisement Frauds",
+    "paths": [
+     "OLX Fruad (Criminal as a buyer)"
+    ],
+    "score": 4
+   },
+   {
+    "category": "Advertisement Frauds",
+    "paths": [
+     "OLX Fraud (Criminal is the Seller)"
+    ],
+    "score": 4
+   },
+   {
+    "category": "Impersonation Fraud",
+    "paths": [
+     "Frauds using Fake High Profiled Identity"
+    ],
+    "score": 4
+   },
+   {
+    "category": "Fingerprint Cloning",
+    "paths": [
+     "Fingerprint cloning and using of AEPS portal"
+    ],
+    "score": 3
+   },
+   {
+    "category": "WhatsApp Hijacking",
+    "paths": [
+     "WhatsApp hijacking Via call forwarding"
+    ],
+    "score": 3
+   },
+   {
+    "category": "Insurance Fraud",
+    "paths": [
+     "Insurance fraud using vishing"
+    ],
+    "score": 2
+   },
+   {
+    "category": "Job Frauds",
+    "paths": [
+     "Installing stealer malware using LinkedIn"
+    ],
+    "score": 2
+   },
+   {
+    "category": "Gambling and Online Gaming Fraud",
+    "paths": [
+     "Gambling using fake websites"
+    ],
+    "score": 2
+   },
+   {
+    "category": "Customer Care Fraud",
+    "paths": [
+     "SEO and Toll free number"
+    ],
+    "score": 1
+   },
+   {
+    "category": "Job Frauds",
+    "paths": [
+     "Taking bankloans using Job Trap"
+    ],
+    "score": 1
+   }
+  ]
+ },
+ {
+  "qid": "T07",
+  "status": "ok",
+  "results": [
+   {
+    "category": "Trading Fraud",
+    "paths": [
+     "Fake trading apps"
+    ],
+    "score": 7
+   },
+   {
+    "category": "Gambling and Online Gaming Fraud",
+    "paths": [
+     "Gambling using fake websites"
+    ],
+    "score": 3
+   },
+   {
+    "category": "Investment Fraud",
+    "paths": [
+     "Task fraud"
+    ],
+    "score": 2
+   },
+   {
+    "category": "Advertisement Frauds",
+    "paths": [
+     "OLX Fraud (Criminal is the Seller)"
+    ],
+    "score": 1
+   },
+   {
+    "category": "Job Frauds",
+    "paths": [
+     "Taking bankloans using Job Trap"
+    ],
+    "score": 1
+   },
+   {
+    "category": "Loan Scams",
+    "paths": [
+     "Loan fraud via Fake app"
+    ],
+    "score": 1
+   },
+   {
+    "category": "Fake Website Frauds",
+    "paths": [
+     "Hosting a website for goods with pre-booking"
+    ],
+    "score": 1
+   },
+   {
+    "category": "Fake Website Frauds",
+    "paths": [
+     "Brand impersonation fraud using fake websites"
+    ],
+    "score": 1
+   },
+   {
+    "category": "Fake Website Frauds",
+    "paths": [
+     "Fake websites offering franchies"
+    ],
+    "score": 1
+   }
+  ]
+ },
+ {
+  "qid": "E07",
+  "status": "ok",
+  "results": [
+   {
+    "category": "Fake Website Frauds",
+    "paths": [
+     "Fake websites offering franchies"
+    ],
+    "score": null
+   },
+   {
+    "category": "Investment Fraud",
+    "paths": [
+     "Task fraud"
+    ],
+    "score": null
+   },
+   {
+    "category": "Investment Fraud",
+    "paths": [
+     "Task fraud"
+    ],
+    "score": 9
+   },
+   {
+    "category": "Business Fraud",
+    "paths": [
+     "Business Fraud using impersonation"
+    ],
+    "score": 5
+   },
+   {
+    "category": "Advertisement Frauds",
+    "paths": [
+     "OLX Fruad (Criminal as a buyer)"
+    ],
+    "score": 4
+   },
+   {
+    "category": "Advertisement Frauds",
+    "paths": [
+     "OLX Fraud (Criminal is the Seller)"
+    ],
+    "score": 4
+   },
+   {
+    "category": "Gift Fraud/Custom Frauds",
+    "paths": [
+     "Custom fraud"
+    ],
+    "score": 4
+   },
+   {
+    "category": "Matrimony Fraud",
+    "paths": [
+     "Custom fraud execution"
+    ],
+    "score": 4
+   },
+   {
+    "category": "Trading Fraud",
+    "paths": [
+     "Fake trading apps"
+    ],
+    "score": 4
+   },
+   {
+    "category": "Fake Website Frauds",
+    "paths": [
+     "Fake websites offering franchies"
+    ],
+    "score": 4
+   },
+   {
+    "category": "Insurance Fraud",
+    "paths": [
+     "Insurance fraud using vishing"
+    ],
+    "score": 3
+   },
+   {
+    "category": "Job Frauds",
+    "paths": [
+     "Installing stealer malware using LinkedIn"
+    ],
+    "score": 3
+   },
+   {
+    "category": "Job Frauds",
+    "paths": [
+     "Taking bankloans using Job Trap"
+    ],
+    "score": 3
+   },
+   {
+    "category": "Matrimony Fraud",
+    "paths": [
+     "Pig Butchering"
+    ],
+    "score": 3
+   },
+   {
+    "category": "WhatsApp Hijacking",
+    "paths": [
+     "WhatsApp hijacking Via call forwarding"
+    ],
+    "score": 3
+   },
+   {
+    "category": "Fake Website Frauds",
+    "paths": [
+     "Hosting a website for goods with pre-booking"
+    ],
+    "score": 3
+   },
+   {
+    "category": "Fake Website Frauds",
+    "paths": [
+     "Brand impersonation fraud using fake websites"
+    ],
+    "score": 3
+   },
+   {
+    "category": "Customer Care Fraud",
+    "paths": [
+     "SEO and Toll free number"
+    ],
+    "score": 2
+   },
+   {
+    "category": "Gambling and Online Gaming Fraud",
+    "paths": [
+     "Gambling using fake websites"
+    ],
+    "score": 2
+   },
+   {
+    "category": "Fingerprint Cloning",
+    "paths": [
+     "Fingerprint cloning and using of AEPS portal"
+    ],
+    "score": 2
+   },
+   {
+    "category": "Impersonation Fraud",
+    "paths": [
+     "Frauds using Fake High Profiled Identity"
+    ],
+    "score": 1
+   },
+   {
+    "category": "KYC Frauds",
+    "paths": [
+     "KYC fraud using vishing"
+    ],
+    "score": 1
+   },
+   {
+    "category": "KYC Frauds",
+    "paths": [
+     "KYC fraud using smishing"
+    ],
+    "score": 1
+   },
+   {
+    "category": "Loan Scams",
+    "paths": [
+     "Loan fraud via Fake advertisement"
+    ],
+    "score": 1
+   },
+   {
+    "category": "Sextortion",
+    "paths": [
+     "Sextortion via exploitation of romance"
+    ],
+    "score": 1
+   },
+   {
+    "category": "Sextortion",
+    "paths": [
+     "Sextortion via morphing"
+    ],
+    "score": 1
+   },
+   {
+    "category": "Sextortion",
+    "paths": [
+     "Sextortion via deepfake technology"
+    ],
+    "score": 1
+   },
+   {
+    "category": "Sextortion",
+    "paths": [
+     "Sextortion using multi-persona impersonation"
+    ],
+    "score": 1
+   }
+  ]
+ },
+ {
+  "qid": "T08",
+  "status": "ok",
+  "results": [
+   {
+    "category": "Job Frauds",
+    "paths": [
+     "Taking bankloans using Job Trap"
+    ],
+    "score": null
+   },
+   {
+    "category": "Investment Fraud",
+    "paths": [
+     "Task fraud"
+    ],
+    "score": 8
+   },
+   {
+    "category": "Advertisement Frauds",
+    "paths": [
+     "OLX Fruad (Criminal as a buyer)"
+    ],
+    "score": 3
+   },
+   {
+    "category": "Advertisement Frauds",
+    "paths": [
+     "OLX Fraud (Criminal is the Seller)"
+    ],
+    "score": 3
+   },
+   {
+    "category": "Gift Fraud/Custom Frauds",
+    "paths": [
+     "Custom fraud"
+    ],
+    "score": 3
+   },
+   {
+    "category": "Job Frauds",
+    "paths": [
+     "Installing stealer malware using LinkedIn"
+    ],
+    "score": 3
+   },
+   {
+    "category": "Matrimony Fraud",
+    "paths": [
+     "Pig Butchering"
+    ],
+    "score": 3
+   },
+   {
+    "category": "Matrimony Fraud",
+    "paths": [
+     "Custom fraud execution"
+    ],
+    "score": 3
+   },
+   {
+    "category": "Fake Website Frauds",
+    "paths": [
+     "Hosting a website for goods with pre-booking"
+    ],
+    "score": 3
+   },
+   {
+    "category": "Fake Website Frauds",
+    "paths": [
+     "Brand impersonation fraud using fake websites"
+    ],
+    "score": 3
+   },
+   {
+    "category": "Fake Website Frauds",
+    "paths": [
+     "Fake websites offering franchies"
+    ],
+    "score": 3
+   },
+   {
+    "category": "Business Fraud",
+    "paths": [
+     "Business Fraud using impersonation"
+    ],
+    "score": 2
+   },
+   {
+    "category": "Customer Care Fraud",
+    "paths": [
+     "SEO and Toll free number"
+    ],
+    "score": 2
+   },
+   {
+    "category": "Insurance Fraud",
+    "paths": [
+     "Insurance fraud using vishing"
+    ],
+    "score": 2
+   },
+   {
+    "category": "Job Frauds",
+    "paths": [
+     "Taking bankloans using Job Trap"
+    ],
+    "score": 2
+   },
+   {
+    "category": "Trading Fraud",
+    "paths": [
+     "Fake trading apps"
+    ],
+    "score": 2
+   },
+   {
+    "category": "WhatsApp Hijacking",
+    "paths": [
+     "WhatsApp hijacking Via call forwarding"
+    ],
+    "score": 2
+   },
+   {
+    "category": "Impersonation Fraud",
+    "paths": [
+     "Frauds using Fake High Profiled Identity"
+    ],
+    "score": 1
+   },
+   {
+    "category": "Gambling and Online Gaming Fraud",
+    "paths": [
+     "Gambling using fake websites"
+    ],
+    "score": 1
+   },
+   {
+    "category": "Sextortion",
+    "paths": [
+     "Sextortion via exploitation of romance"
+    ],
+    "score": 1
+   },
+   {
+    "category": "Sextortion",
+    "paths": [
+     "Sextortion via morphing"
+    ],
+    "score": 1
+   },
+   {
+    "category": "Sextortion",
+    "paths": [
+     "Sextortion via deepfake technology"
+    ],
+    "score": 1
+   },
+   {
+    "category": "Sextortion",
+    "paths": [
+     "Sextortion using multi-persona impersonation"
+    ],
+    "score": 1
+   }
+  ]
+ },
+ {
+  "qid": "E08",
+  "status": "ok",
+  "results": [
+   {
+    "category": "WhatsApp Hijacking",
+    "paths": [
+     "WhatsApp Hijacking via SIM Swapping",
+     "WhatsApp hijacking Via call forwarding"
+    ],
+    "score": null
+   },
+   {
+    "category": "Gift Fraud/Custom Frauds",
+    "paths": [
+     "Custom fraud"
+    ],
+    "score": 17
+   },
+   {
+    "category": "KYC Frauds",
+    "paths": [
+     "KYC fraud using smishing"
+    ],
+    "score": 17
+   },
+   {
+    "category": "KYC Frauds",
+    "paths": [
+     "KYC fraud using vishing"
+    ],
+    "score": 16
+   },
+   {
+    "category": "Matrimony Fraud",
+    "paths": [
+     "Custom fraud execution"
+    ],
+    "score": 14
+   },
+   {
+    "category": "Advertisement Frauds",
+    "paths": [
+     "OLX Fruad (Criminal as a buyer)"
+    ],
+    "score": 12
+   },
+   {
+    "category": "Advertisement Frauds",
+    "paths": [
+     "OLX Fraud (Criminal is the Seller)"
+    ],
+    "score": 12
+   },
+   {
+    "category": "Investment Fraud",
+    "paths": [
+     "Task fraud"
+    ],
+    "score": 12
+   },
+   {
+    "category": "Gambling and Online Gaming Fraud",
+    "paths": [
+     "Gambling using fake websites"
+    ],
+    "score": 12
+   },
+   {
+    "category": "WhatsApp Hijacking",
+    "paths": [
+     "WhatsApp hijacking Via call forwarding"
+    ],
+    "score": 12
+   },
+   {
+    "category": "Matrimony Fraud",
+    "paths": [
+     "Pig Butchering"
+    ],
+    "score": 11
+   },
+   {
+    "category": "Business Fraud",
+    "paths": [
+     "Business Fraud using impersonation"
+    ],
+    "score": 10
+   },
+   {
+    "category": "Impersonation Fraud",
+    "paths": [
+     "Frauds using Fake High Profiled Identity"
+    ],
+    "score": 10
+   },
+   {
+    "category": "Insurance Fraud",
+    "paths": [
+     "Insurance fraud using vishing"
+    ],
+    "score": 10
+   },
+   {
+    "category": "WhatsApp Hijacking",
+    "paths": [
+     "WhatsApp Hijacking via SIM Swapping"
+    ],
+    "score": 10
+   },
+   {
+    "category": "Sextortion",
+    "paths": [
+     "Sextortion via deepfake technology"
+    ],
+    "score": 9
+   },
+   {
+    "category": "Fake Website Frauds",
+    "paths": [
+     "Hosting a website for goods with pre-booking"
+    ],
+    "score": 9
+   },
+   {
+    "category": "Frauds using SIM Swap",
+    "paths": [
+     "Accessing transactional OTP after SIM Swap"
+    ],
+    "score": 9
+   },
+   {
+    "category": "Sextortion",
+    "paths": [
+     "Sextortion via exploitation of romance"
+    ],
+    "score": 8
+   },
+   {
+    "category": "Fake Website Frauds",
+    "paths": [
+     "Fake websites offering franchies"
+    ],
+    "score": 8
+   },
+   {
+    "category": "Customer Care Fraud",
+    "paths": [
+     "SEO and Toll free number"
+    ],
+    "score": 7
+   },
+   {
+    "category": "Sextortion",
+    "paths": [
+     "Sextortion via morphing"
+    ],
+    "score": 7
+   },
+   {
+    "category": "Trading Fraud",
+    "paths": [
+     "Fake trading apps"
+    ],
+    "score": 7
+   },
+   {
+    "category": "Fake Website Frauds",
+    "paths": [
+     "Brand impersonation fraud using fake websites"
+    ],
+    "score": 7
+   },
+   {
+    "category": "Job Frauds",
+    "paths": [
+     "Installing stealer malware using LinkedIn"
+    ],
+    "score": 6
+   },
+   {
+    "category": "Job Frauds",
+    "paths": [
+     "Taking bankloans using Job Trap"
+    ],
+    "score": 6
+   },
+   {
+    "category": "Sextortion",
+    "paths": [
+     "Sextortion using multi-persona impersonation"
+    ],
+    "score": 6
+   },
+   {
+    "category": "Loan Scams",
+    "paths": [
+     "Loan fraud via Fake advertisement"
+    ],
+    "score": 4
+   },
+   {
+    "category": "Loan Scams",
+    "paths": [
+     "Loan fraud via Fake app"
+    ],
+    "score": 3
+   }
+  ]
+ },
+ {
+  "qid": "T09",
+  "status": "ok",
+  "results": [
+   {
+    "category": "KYC Frauds",
+    "paths": [
+     "KYC fraud using smishing",
+     "KYC fraud using vishing"
+    ],
+    "score": null
+   }
+  ]
+ },
+ {
+  "qid": "E09",
+  "status": "ok",
+  "results": [
+   {
+    "category": "KYC Frauds",
+    "paths": [
+     "KYC fraud using smishing"
+    ],
+    "score": 4
+   },
+   {
+    "category": "Job Frauds",
+    "paths": [
+     "Installing stealer malware using LinkedIn"
+    ],
+    "score": 2
+   },
+   {
+    "category": "WhatsApp Hijacking",
+    "paths": [
+     "WhatsApp hijacking Via call forwarding"
+    ],
+    "score": 2
+   },
+   {
+    "category": "WhatsApp Hijacking",
+    "paths": [
+     "WhatsApp Hijacking via SIM Swapping"
+    ],
+    "score": 2
+   },
+   {
+    "category": "Frauds using SIM Swap",
+    "paths": [
+     "Accessing transactional OTP after SIM Swap"
+    ],
+    "score": 2
+   },
+   {
+    "category": "Business Fraud",
+    "paths": [
+     "Business Fraud using impersonation"
+    ],
+    "score": 1
+   },
+   {
+    "category": "Insurance Fraud",
+    "paths": [
+     "Insurance fraud using vishing"
+    ],
+    "score": 1
+   },
+   {
+    "category": "Job Frauds",
+    "paths": [
+     "Taking bankloans using Job Trap"
+    ],
+    "score": 1
+   },
+   {
+    "category": "KYC Frauds",
+    "paths": [
+     "KYC fraud using vishing"
+    ],
+    "score": 1
+   },
+   {
+    "category": "Loan Scams",
+    "paths": [
+     "Loan fraud via Fake advertisement"
+    ],
+    "score": 1
+   },
+   {
+    "category": "Gambling and Online Gaming Fraud",
+    "paths": [
+     "Gambling using fake websites"
+    ],
+    "score": 1
+   }
+  ]
+ },
+ {
+  "qid": "T10",
+  "status": "ok",
+  "results": [
+   {
+    "category": "Loan Scams",
+    "paths": [
+     "Loan fraud via Fake app",
+     "Loan fraud via Fake advertisement"
+    ],
+    "score": null
+   },
+   {
+    "category": "Job Frauds",
+    "paths": [
+     "Taking bankloans using Job Trap"
+    ],
+    "score": null
+   },
+   {
+    "category": "Job Frauds",
+    "paths": [
+     "Taking bankloans using Job Trap"
+    ],
+    "score": 3
+   },
+   {
+    "category": "Loan Scams",
+    "paths": [
+     "Loan fraud via Fake app"
+    ],
+    "score": 3
+   },
+   {
+    "category": "Investment Fraud",
+    "paths": [
+     "Task fraud"
+    ],
+    "score": 2
+   },
+   {
+    "category": "Loan Scams",
+    "paths": [
+     "Loan fraud via Fake advertisement"
+    ],
+    "score": 2
+   },
+   {
+    "category": "Gambling and Online Gaming Fraud",
+    "paths": [
+     "Gambling using fake websites"
+    ],
+    "score": 2
+   },
+   {
+    "category": "Advertisement Frauds",
+    "paths": [
+     "OLX Fraud (Criminal is the Seller)"
+    ],
+    "score": 1
+   },
+   {
+    "category": "KYC Frauds",
+    "paths": [
+     "KYC fraud using vishing"
+    ],
+    "score": 1
+   },
+   {
+    "category": "KYC Frauds",
+    "paths": [
+     "KYC fraud using smishing"
+    ],
+    "score": 1
+   },
+   {
+    "category": "Fake Website Frauds",
+    "paths": [
+     "Hosting a website for goods with pre-booking"
+    ],
+    "score": 1
+   },
+   {
+    "category": "Fake Website Frauds",
+    "paths": [
+     "Brand impersonation fraud using fake websites"
+    ],
+    "score": 1
+   },
+   {
+    "category": "Fake Website Frauds",
+    "paths": [
+     "Fake websites offering franchies"
+    ],
+    "score": 1
+   }
+  ]
+ },
+ {
+  "qid": "E10",
+  "status": "ok",
+  "results": [
+   {
+    "category": "Trading Fraud",
+    "paths": [
+     "Fake trading apps"
+    ],
+    "score": null
+   },
+   {
+    "category": "Gambling and Online Gaming Fraud",
+    "paths": [
+     "Gambling using fake websites"
+    ],
+    "score": 7
+   },
+   {
+    "category": "Trading Fraud",
+    "paths": [
+     "Fake trading apps"
+    ],
+    "score": 4
+   },
+   {
+    "category": "Loan Scams",
+    "paths": [
+     "Loan fraud via Fake app"
+    ],
+    "score": 3
+   },
+   {
+    "category": "Job Frauds",
+    "paths": [
+     "Taking bankloans using Job Trap"
+    ],
+    "score": 2
+   },
+   {
+    "category": "KYC Frauds",
+    "paths": [
+     "KYC fraud using vishing"
+    ],
+    "score": 2
+   },
+   {
+    "category": "KYC Frauds",
+    "paths": [
+     "KYC fraud using smishing"
+    ],
+    "score": 2
+   },
+   {
+    "category": "Frauds using SIM Swap",
+    "paths": [
+     "Accessing transactional OTP after SIM Swap"
+    ],
+    "score": 2
+   },
+   {
+    "category": "Business Fraud",
+    "paths": [
+     "Business Fraud using impersonation"
+    ],
+    "score": 1
+   },
+   {
+    "category": "Customer Care Fraud",
+    "paths": [
+     "SEO and Toll free number"
+    ],
+    "score": 1
+   },
+   {
+    "category": "Impersonation Fraud",
+    "paths": [
+     "Frauds using Fake High Profiled Identity"
+    ],
+    "score": 1
+   },
+   {
+    "category": "Insurance Fraud",
+    "paths": [
+     "Insurance fraud using vishing"
+    ],
+    "score": 1
+   },
+   {
+    "category": "Loan Scams",
+    "paths": [
+     "Loan fraud via Fake advertisement"
+    ],
+    "score": 1
+   },
+   {
+    "category": "WhatsApp Hijacking",
+    "paths": [
+     "WhatsApp hijacking Via call forwarding"
+    ],
+    "score": 1
+   },
+   {
+    "category": "Fake Website Frauds",
+    "paths": [
+     "Hosting a website for goods with pre-booking"
+    ],
+    "score": 1
+   }
+  ]
+ },
+ {
+  "qid": "T11",
+  "status": "no_result_message",
+  "results": []
+ },
+ {
+  "qid": "E11",
+  "status": "ok",
+  "results": [
+   {
+    "category": "Sextortion",
+    "paths": [
+     "Sextortion via exploitation of romance"
+    ],
+    "score": null
+   },
+   {
+    "category": "Matrimony Fraud",
+    "paths": [
+     "Pig Butchering"
+    ],
+    "score": 4
+   },
+   {
+    "category": "Sextortion",
+    "paths": [
+     "Sextortion via exploitation of romance"
+    ],
+    "score": 3
+   },
+   {
+    "category": "Sextortion",
+    "paths": [
+     "Sextortion using multi-persona impersonation"
+    ],
+    "score": 2
+   },
+   {
+    "category": "Gambling and Online Gaming Fraud",
+    "paths": [
+     "Gambling using fake websites"
+    ],
+    "score": 1
+   },
+   {
+    "category": "Trading Fraud",
+    "paths": [
+     "Fake trading apps"
+    ],
+    "score": 1
+   }
+  ]
+ },
+ {
+  "qid": "T12",
+  "status": "ok",
+  "results": [
+   {
+    "category": "Gambling and Online Gaming Fraud",
+    "paths": [
+     "Gambling using fake websites"
+    ],
+    "score": null
+   },
+   {
+    "category": "Gambling and Online Gaming Fraud",
+    "paths": [
+     "Gambling using fake websites"
+    ],
+    "score": 8
+   },
+   {
+    "category": "Investment Fraud",
+    "paths": [
+     "Task fraud"
+    ],
+    "score": 4
+   },
+   {
+    "category": "Job Frauds",
+    "paths": [
+     "Taking bankloans using Job Trap"
+    ],
+    "score": 3
+   },
+   {
+    "category": "Loan Scams",
+    "paths": [
+     "Loan fraud via Fake app"
+    ],
+    "score": 3
+   },
+   {
+    "category": "Advertisement Frauds",
+    "paths": [
+     "OLX Fruad (Criminal as a buyer)"
+    ],
+    "score": 2
+   },
+   {
+    "category": "Advertisement Frauds",
+    "paths": [
+     "OLX Fraud (Criminal is the Seller)"
+    ],
+    "score": 2
+   },
+   {
+    "category": "Gift Fraud/Custom Frauds",
+    "paths": [
+     "Custom fraud"
+    ],
+    "score": 1
+   },
+   {
+    "category": "Impersonation Fraud",
+    "paths": [
+     "Frauds using Fake High Profiled Identity"
+    ],
+    "score": 1
+   },
+   {
+    "category": "Matrimony Fraud",
+    "paths": [
+     "Pig Butchering"
+    ],
+    "score": 1
+   },
+   {
+    "category": "Matrimony Fraud",
+    "paths": [
+     "Custom fraud execution"
+    ],
+    "score": 1
+   },
+   {
+    "category": "Sextortion",
+    "paths": [
+     "Sextortion via exploitation of romance"
+    ],
+    "score": 1
+   },
+   {
+    "category": "Sextortion",
+    "paths": [
+     "Sextortion via morphing"
+    ],
+    "score": 1
+   },
+   {
+    "category": "Sextortion",
+    "paths": [
+     "Sextortion via deepfake technology"
+    ],
+    "score": 1
+   },
+   {
+    "category": "Sextortion",
+    "paths": [
+     "Sextortion using multi-persona impersonation"
+    ],
+    "score": 1
+   },
+   {
+    "category": "Fake Website Frauds",
+    "paths": [
+     "Hosting a website for goods with pre-booking"
+    ],
+    "score": 1
+   },
+   {
+    "category": "Fake Website Frauds",
+    "paths": [
+     "Brand impersonation fraud using fake websites"
+    ],
+    "score": 1
+   },
+   {
+    "category": "Fake Website Frauds",
+    "paths": [
+     "Fake websites offering franchies"
+    ],
+    "score": 1
+   }
+  ]
+ },
+ {
+  "qid": "E12",
+  "status": "ok",
+  "results": [
+   {
+    "category": "Trading Fraud",
+    "paths": [
+     "Fake trading apps"
+    ],
+    "score": null
+   },
+   {
+    "category": "Gambling and Online Gaming Fraud",
+    "paths": [
+     "Gambling using fake websites"
+    ],
+    "score": null
+   },
+   {
+    "category": "Matrimony Fraud",
+    "paths": [
+     "Custom fraud execution"
+    ],
+    "score": null
+   },
+   {
+    "category": "Gambling and Online Gaming Fraud",
+    "paths": [
+     "Gambling using fake websites"
+    ],
+    "score": 11
+   },
+   {
+    "category": "Fake Website Frauds",
+    "paths": [
+     "Hosting a website for goods with pre-booking"
+    ],
+    "score": 5
+   },
+   {
+    "category": "Fake Website Frauds",
+    "paths": [
+     "Fake websites offering franchies"
+    ],
+    "score": 5
+   },
+   {
+    "category": "Customer Care Fraud",
+    "paths": [
+     "SEO and Toll free number"
+    ],
+    "score": 4
+   },
+   {
+    "category": "Trading Fraud",
+    "paths": [
+     "Fake trading apps"
+    ],
+    "score": 4
+   },
+   {
+    "category": "Loan Scams",
+    "paths": [
+     "Loan fraud via Fake app"
+    ],
+    "score": 3
+   },
+   {
+    "category": "Fake Website Frauds",
+    "paths": [
+     "Brand impersonation fraud using fake websites"
+    ],
+    "score": 3
+   },
+   {
+    "category": "Advertisement Frauds",
+    "paths": [
+     "OLX Fraud (Criminal is the Seller)"
+    ],
+    "score": 2
+   },
+   {
+    "category": "Investment Fraud",
+    "paths": [
+     "Task fraud"
+    ],
+    "score": 2
+   },
+   {
+    "category": "Job Frauds",
+    "paths": [
+     "Taking bankloans using Job Trap"
+    ],
+    "score": 2
+   },
+   {
+    "category": "KYC Frauds",
+    "paths": [
+     "KYC fraud using vishing"
+    ],
+    "score": 2
+   },
+   {
+    "category": "KYC Frauds",
+    "paths": [
+     "KYC fraud using smishing"
+    ],
+    "score": 2
+   },
+   {
+    "category": "GST Frauds",
+    "paths": [
+     "GST fraud using Shell Company"
+    ],
+    "score": 2
+   },
+   {
+    "category": "Frauds using SIM Swap",
+    "paths": [
+     "Accessing transactional OTP after SIM Swap"
+    ],
+    "score": 2
+   },
+   {
+    "category": "Business Fraud",
+    "paths": [
+     "Business Fraud using impersonation"
+    ],
+    "score": 1
+   },
+   {
+    "category": "Impersonation Fraud",
+    "paths": [
+     "Frauds using Fake High Profiled Identity"
+    ],
+    "score": 1
+   },
+   {
+    "category": "Insurance Fraud",
+    "paths": [
+     "Insurance fraud using vishing"
+    ],
+    "score": 1
+   },
+   {
+    "category": "Loan Scams",
+    "paths": [
+     "Loan fraud via Fake advertisement"
+    ],
+    "score": 1
+   },
+   {
+    "category": "WhatsApp Hijacking",
+    "paths": [
+     "WhatsApp hijacking Via call forwarding"
+    ],
+    "score": 1
+   }
+  ]
+ },
+ {
+  "qid": "T13",
+  "status": "ok",
+  "results": [
+   {
+    "category": "Sextortion",
+    "paths": [
+     "Sextortion using multi-persona impersonation",
+     "Sextortion via deepfake technology",
+     "Sextortion via morphing",
+     "Sextortion via exploitation of romance"
+    ],
+    "score": null
+   },
+   {
+    "category": "Sextortion",
+    "paths": [
+     "Sextortion via exploitation of romance"
+    ],
+    "score": 3
+   },
+   {
+    "category": "Sextortion",
+    "paths": [
+     "Sextortion using multi-persona impersonation"
+    ],
+    "score": 3
+   },
+   {
+    "category": "Sextortion",
+    "paths": [
+     "Sextortion via morphing"
+    ],
+    "score": 2
+   },
+   {
+    "category": "Sextortion",
+    "paths": [
+     "Sextortion via deepfake technology"
+    ],
+    "score": 2
+   }
+  ]
+ },
+ {
+  "qid": "E13",
+  "status": "ok",
+  "results": [
+   {
+    "category": "Exam Fraud",
+    "paths": [
+     "Accessing PC using Remote Access Tools"
+    ],
+    "score": null
+   },
+   {
+    "category": "Impersonation Fraud",
+    "paths": [
+     "Frauds using Fake High Profiled Identity"
+    ],
+    "score": 7
+   },
+   {
+    "category": "KYC Frauds",
+    "paths": [
+     "KYC fraud using smishing"
+    ],
+    "score": 7
+   },
+   {
+    "category": "Gift Fraud/Custom Frauds",
+    "paths": [
+     "Custom fraud"
+    ],
+    "score": 6
+   },
+   {
+    "category": "KYC Frauds",
+    "paths": [
+     "KYC fraud using vishing"
+    ],
+    "score": 6
+   },
+   {
+    "category": "Sextortion",
+    "paths": [
+     "Sextortion via deepfake technology"
+    ],
+    "score": 6
+   },
+   {
+    "category": "Job Frauds",
+    "paths": [
+     "Installing stealer malware using LinkedIn"
+    ],
+    "score": 5
+   },
+   {
+    "category": "Sextortion",
+    "paths": [
+     "Sextortion via exploitation of romance"
+    ],
+    "score": 5
+   },
+   {
+    "category": "Sextortion",
+    "paths": [
+     "Sextortion via morphing"
+    ],
+    "score": 5
+   },
+   {
+    "category": "Investment Fraud",
+    "paths": [
+     "Task fraud"
+    ],
+    "score": 3
+   },
+   {
+    "category": "Matrimony Fraud",
+    "paths": [
+     "Pig Butchering"
+    ],
+    "score": 3
+   },
+   {
+    "category": "Matrimony Fraud",
+    "paths": [
+     "Custom fraud execution"
+    ],
+    "score": 3
+   },
+   {
+    "category": "Gambling and Online Gaming Fraud",
+    "paths": [
+     "Gambling using fake websites"
+    ],
+    "score": 3
+   },
+   {
+    "category": "Trading Fraud",
+    "paths": [
+     "Fake trading apps"
+    ],
+    "score": 3
+   },
+   {
+    "category": "Advertisement Frauds",
+    "paths": [
+     "OLX Fruad (Criminal as a buyer)"
+    ],
+    "score": 2
+   },
+   {
+    "category": "Advertisement Frauds",
+    "paths": [
+     "OLX Fraud (Criminal is the Seller)"
+    ],
+    "score": 2
+   },
+   {
+    "category": "Sextortion",
+    "paths": [
+     "Sextortion using multi-persona impersonation"
+    ],
+    "score": 2
+   },
+   {
+    "category": "Job Frauds",
+    "paths": [
+     "Taking bankloans using Job Trap"
+    ],
+    "score": 1
+   },
+   {
+    "category": "Loan Scams",
+    "paths": [
+     "Loan fraud via Fake app"
+    ],
+    "score": 1
+   },
+   {
+    "category": "WhatsApp Hijacking",
+    "paths": [
+     "WhatsApp hijacking Via call forwarding"
+    ],
+    "score": 1
+   },
+   {
+    "category": "WhatsApp Hijacking",
+    "paths": [
+     "WhatsApp Hijacking via SIM Swapping"
+    ],
+    "score": 1
+   },
+   {
+    "category": "Fake Website Frauds",
+    "paths": [
+     "Brand impersonation fraud using fake websites"
+    ],
+    "score": 1
+   },
+   {
+    "category": "Fake Website Frauds",
+    "paths": [
+     "Fake websites offering franchies"
+    ],
+    "score": 1
+   }
+  ]
+ },
+ {
+  "qid": "T14",
+  "status": "ok",
+  "results": [
+   {
+    "category": "Trading Fraud",
+    "paths": [
+     "Fake trading apps"
+    ],
+    "score": null
+   },
+   {
+    "category": "Trading Fraud",
+    "paths": [
+     "Fake trading apps"
+    ],
+    "score": 4
+   }
+  ]
+ },
+ {
+  "qid": "E14",
+  "status": "ok",
+  "results": [
+   {
+    "category": "Trading Fraud",
+    "paths": [
+     "Fake trading apps"
+    ],
+    "score": 8
+   },
+   {
+    "category": "Loan Scams",
+    "paths": [
+     "Loan fraud via Fake app"
+    ],
+    "score": 4
+   },
+   {
+    "category": "Gambling and Online Gaming Fraud",
+    "paths": [
+     "Gambling using fake websites"
+    ],
+    "score": 4
+   },
+   {
+    "category": "Investment Fraud",
+    "paths": [
+     "Task fraud"
+    ],
+    "score": 3
+   },
+   {
+    "category": "Sextortion",
+    "paths": [
+     "Sextortion via exploitation of romance"
+    ],
+    "score": 2
+   },
+   {
+    "category": "Sextortion",
+    "paths": [
+     "Sextortion via morphing"
+    ],
+    "score": 2
+   },
+   {
+    "category": "Sextortion",
+    "paths": [
+     "Sextortion via deepfake technology"
+    ],
+    "score": 2
+   },
+   {
+    "category": "Sextortion",
+    "paths": [
+     "Sextortion using multi-persona impersonation"
+    ],
+    "score": 2
+   },
+   {
+    "category": "Exam Fraud",
+    "paths": [
+     "Accessing PC using Remote Access Tools"
+    ],
+    "score": 2
+   },
+   {
+    "category": "Advertisement Frauds",
+    "paths": [
+     "OLX Fraud (Criminal is the Seller)"
+    ],
+    "score": 1
+   },
+   {
+    "category": "Job Frauds",
+    "paths": [
+     "Taking bankloans using Job Trap"
+    ],
+    "score": 1
+   },
+   {
+    "category": "Fingerprint Cloning",
+    "paths": [
+     "Fingerprint cloning and using of AEPS portal"
+    ],
+    "score": 1
+   },
+   {
+    "category": "Fake Website Frauds",
+    "paths": [
+     "Hosting a website for goods with pre-booking"
+    ],
+    "score": 1
+   },
+   {
+    "category": "Fake Website Frauds",
+    "paths": [
+     "Brand impersonation fraud using fake websites"
+    ],
+    "score": 1
+   },
+   {
+    "category": "Fake Website Frauds",
+    "paths": [
+     "Fake websites offering franchies"
+    ],
+    "score": 1
+   }
+  ]
+ },
+ {
+  "qid": "T15",
+  "status": "ok",
+  "results": [
+   {
+    "category": "Fingerprint Cloning",
+    "paths": [
+     "Fingerprint cloning and using of AEPS portal"
+    ],
+    "score": null
+   },
+   {
+    "category": "Fingerprint Cloning",
+    "paths": [
+     "Fingerprint cloning and using of AEPS portal"
+    ],
+    "score": 9
+   },
+   {
+    "category": "Fake Website Frauds",
+    "paths": [
+     "Hosting a website for goods with pre-booking"
+    ],
+    "score": 3
+   },
+   {
+    "category": "Investment Fraud",
+    "paths": [
+     "Task fraud"
+    ],
+    "score": 2
+   },
+   {
+    "category": "Gambling and Online Gaming Fraud",
+    "paths": [
+     "Gambling using fake websites"
+    ],
+    "score": 2
+   },
+   {
+    "category": "WhatsApp Hijacking",
+    "paths": [
+     "WhatsApp Hijacking via SIM Swapping"
+    ],
+    "score": 2
+   },
+   {
+    "category": "Frauds using SIM Swap",
+    "paths": [
+     "Accessing transactional OTP after SIM Swap"
+    ],
+    "score": 2
+   },
+   {
+    "category": "Advertisement Frauds",
+    "paths": [
+     "OLX Fruad (Criminal as a buyer)"
+    ],
+    "score": 1
+   },
+   {
+    "category": "Advertisement Frauds",
+    "paths": [
+     "OLX Fraud (Criminal is the Seller)"
+    ],
+    "score": 1
+   },
+   {
+    "category": "Business Fraud",
+    "paths": [
+     "Business Fraud using impersonation"
+    ],
+    "score": 1
+   },
+   {
+    "category": "Insurance Fraud",
+    "paths": [
+     "Insurance fraud using vishing"
+    ],
+    "score": 1
+   },
+   {
+    "category": "KYC Frauds",
+    "paths": [
+     "KYC fraud using vishing"
+    ],
+    "score": 1
+   },
+   {
+    "category": "Loan Scams",
+    "paths": [
+     "Loan fraud via Fake advertisement"
+    ],
+    "score": 1
+   },
+   {
+    "category": "Loan Scams",
+    "paths": [
+     "Loan fraud via Fake app"
+    ],
+    "score": 1
+   },
+   {
+    "category": "Sextortion",
+    "paths": [
+     "Sextortion via morphing"
+    ],
+    "score": 1
+   },
+   {
+    "category": "WhatsApp Hijacking",
+    "paths": [
+     "WhatsApp hijacking Via call forwarding"
+    ],
+    "score": 1
+   },
+   {
+    "category": "Fake Website Frauds",
+    "paths": [
+     "Brand impersonation fraud using fake websites"
+    ],
+    "score": 1
+   },
+   {
+    "category": "Fake Website Frauds",
+    "paths": [
+     "Fake websites offering franchies"
+    ],
+    "score": 1
+   }
+  ]
+ },
+ {
+  "qid": "E15",
+  "status": "ok",
+  "results": [
+   {
+    "category": "KYC Frauds",
+    "paths": [
+     "KYC fraud using vishing"
+    ],
+    "score": 15
+   },
+   {
+    "category": "KYC Frauds",
+    "paths": [
+     "KYC fraud using smishing"
+    ],
+    "score": 14
+   },
+   {
+    "category": "Advertisement Frauds",
+    "paths": [
+     "OLX Fruad (Criminal as a buyer)"
+    ],
+    "score": 8
+   },
+   {
+    "category": "Gambling and Online Gaming Fraud",
+    "paths": [
+     "Gambling using fake websites"
+    ],
+    "score": 7
+   },
+   {
+    "category": "Advertisement Frauds",
+    "paths": [
+     "OLX Fraud (Criminal is the Seller)"
+    ],
+    "score": 6
+   },
+   {
+    "category": "Impersonation Fraud",
+    "paths": [
+     "Frauds using Fake High Profiled Identity"
+    ],
+    "score": 6
+   },
+   {
+    "category": "Loan Scams",
+    "paths": [
+     "Loan fraud via Fake app"
+    ],
+    "score": 5
+   },
+   {
+    "category": "Fingerprint Cloning",
+    "paths": [
+     "Fingerprint cloning and using of AEPS portal"
+    ],
+    "score": 5
+   },
+   {
+    "category": "Insurance Fraud",
+    "paths": [
+     "Insurance fraud using vishing"
+    ],
+    "score": 4
+   },
+   {
+    "category": "Investment Fraud",
+    "paths": [
+     "Task fraud"
+    ],
+    "score": 4
+   },
+   {
+    "category": "Sextortion",
+    "paths": [
+     "Sextortion via morphing"
+    ],
+    "score": 4
+   },
+   {
+    "category": "Trading Fraud",
+    "paths": [
+     "Fake trading apps"
+    ],
+    "score": 4
+   },
+   {
+    "category": "WhatsApp Hijacking",
+    "paths": [
+     "WhatsApp hijacking Via call forwarding"
+    ],
+    "score": 4
+   },
+   {
+    "category": "Fake Website Frauds",
+    "paths": [
+     "Fake websites offering franchies"
+    ],
+    "score": 4
+   },
+   {
+    "category": "Sextortion",
+    "paths": [
+     "Sextortion via exploitation of romance"
+    ],
+    "score": 3
+   },
+   {
+    "category": "Sextortion",
+    "paths": [
+     "Sextortion via deepfake technology"
+    ],
+    "score": 3
+   },
+   {
+    "category": "WhatsApp Hijacking",
+    "paths": [
+     "WhatsApp Hijacking via SIM Swapping"
+    ],
+    "score": 3
+   },
+   {
+    "category": "Frauds using SIM Swap",
+    "paths": [
+     "Accessing transactional OTP after SIM Swap"
+    ],
+    "score": 3
+   },
+   {
+    "category": "Business Fraud",
+    "paths": [
+     "Business Fraud using impersonation"
+    ],
+    "score": 2
+   },
+   {
+    "category": "Job Frauds",
+    "paths": [
+     "Installing stealer malware using LinkedIn"
+    ],
+    "score": 2
+   },
+   {
+    "category": "Job Frauds",
+    "paths": [
+     "Taking bankloans using Job Trap"
+    ],
+    "score": 2
+   },
+   {
+    "category": "Loan Scams",
+    "paths": [
+     "Loan fraud via Fake advertisement"
+    ],
+    "score": 2
+   },
+   {
+    "category": "Sextortion",
+    "paths": [
+     "Sextortion using multi-persona impersonation"
+    ],
+    "score": 2
+   },
+   {
+    "category": "Fake Website Frauds",
+    "paths": [
+     "Hosting a website for goods with pre-booking"
+    ],
+    "score": 2
+   },
+   {
+    "category": "Fake Website Frauds",
+    "paths": [
+     "Brand impersonation fraud using fake websites"
+    ],
+    "score": 2
+   },
+   {
+    "category": "Customer Care Fraud",
+    "paths": [
+     "SEO and Toll free number"
+    ],
+    "score": 1
+   },
+   {
+    "category": "Gift Fraud/Custom Frauds",
+    "paths": [
+     "Custom fraud"
+    ],
+    "score": 1
+   },
+   {
+    "category": "Matrimony Fraud",
+    "paths": [
+     "Pig Butchering"
+    ],
+    "score": 1
+   },
+   {
+    "category": "Matrimony Fraud",
+    "paths": [
+     "Custom fraud execution"
+    ],
+    "score": 1
+   }
+  ]
+ },
+ {
+  "qid": "T16",
+  "status": "ok",
+  "results": [
+   {
+    "category": "WhatsApp Hijacking",
+    "paths": [
+     "WhatsApp Hijacking via SIM Swapping",
+     "WhatsApp hijacking Via call forwarding"
+    ],
+    "score": null
+   },
+   {
+    "category": "Job Frauds",
+    "paths": [
+     "Installing stealer malware using LinkedIn"
+    ],
+    "score": 3
+   },
+   {
+    "category": "Sextortion",
+    "paths": [
+     "Sextortion via exploitation of romance"
+    ],
+    "score": 3
+   },
+   {
+    "category": "Sextortion",
+    "paths": [
+     "Sextortion via morphing"
+    ],
+    "score": 3
+   },
+   {
+    "category": "Sextortion",
+    "paths": [
+     "Sextortion via deepfake technology"
+    ],
+    "score": 3
+   },
+   {
+    "category": "WhatsApp Hijacking",
+    "paths": [
+     "WhatsApp hijacking Via call forwarding"
+    ],
+    "score": 3
+   },
+   {
+    "category": "WhatsApp Hijacking",
+    "paths": [
+     "WhatsApp Hijacking via SIM Swapping"
+    ],
+    "score": 3
+   },
+   {
+    "category": "Advertisement Frauds",
+    "paths": [
+     "OLX Fruad (Criminal as a buyer)"
+    ],
+    "score": 2
+   },
+   {
+    "category": "Advertisement Frauds",
+    "paths": [
+     "OLX Fraud (Criminal is the Seller)"
+    ],
+    "score": 2
+   },
+   {
+    "category": "Investment Fraud",
+    "paths": [
+     "Task fraud"
+    ],
+    "score": 2
+   },
+   {
+    "category": "Sextortion",
+    "paths": [
+     "Sextortion using multi-persona impersonation"
+    ],
+    "score": 2
+   },
+   {
+    "category": "Frauds using SIM Swap",
+    "paths": [
+     "Accessing transactional OTP after SIM Swap"
+    ],
+    "score": 2
+   },
+   {
+    "category": "Gift Fraud/Custom Frauds",
+    "paths": [
+     "Custom fraud"
+    ],
+    "score": 1
+   },
+   {
+    "category": "Impersonation Fraud",
+    "paths": [
+     "Frauds using Fake High Profiled Identity"
+    ],
+    "score": 1
+   },
+   {
+    "category": "Job Frauds",
+    "paths": [
+     "Taking bankloans using Job Trap"
+    ],
+    "score": 1
+   },
+   {
+    "category": "Matrimony Fraud",
+    "paths": [
+     "Pig Butchering"
+    ],
+    "score": 1
+   },
+   {
+    "category": "Matrimony Fraud",
+    "paths": [
+     "Custom fraud execution"
+    ],
+    "score": 1
+   }
+  ]
+ },
+ {
+  "qid": "E16",
+  "status": "ok",
+  "results": [
+   {
+    "category": "Advertisement Frauds",
+    "paths": [
+     "OLX Fraud (Criminal is the Seller)",
+     "OLX Fruad (Criminal as a buyer)"
+    ],
+    "score": null
+   },
+   {
+    "category": "Advertisement Frauds",
+    "paths": [
+     "OLX Fruad (Criminal as a buyer)"
+    ],
+    "score": 14
+   },
+   {
+    "category": "Advertisement Frauds",
+    "paths": [
+     "OLX Fraud (Criminal is the Seller)"
+    ],
+    "score": 10
+   },
+   {
+    "category": "Gift Fraud/Custom Frauds",
+    "paths": [
+     "Custom fraud"
+    ],
+    "score": 10
+   },
+   {
+    "category": "Matrimony Fraud",
+    "paths": [
+     "Custom fraud execution"
+    ],
+    "score": 9
+   },
+   {
+    "category": "Business Fraud",
+    "paths": [
+     "Business Fraud using impersonation"
+    ],
+    "score": 8
+   },
+   {
+    "category": "Investment Fraud",
+    "paths": [
+     "Task fraud"
+    ],
+    "score": 8
+   },
+   {
+    "category": "Loan Scams",
+    "paths": [
+     "Loan fraud via Fake app"
+    ],
+    "score": 6
+   },
+   {
+    "category": "Matrimony Fraud",
+    "paths": [
+     "Pig Butchering"
+    ],
+    "score": 6
+   },
+   {
+    "category": "Insurance Fraud",
+    "paths": [
+     "Insurance fraud using vishing"
+    ],
+    "score": 5
+   },
+   {
+    "category": "Sextortion",
+    "paths": [
+     "Sextortion using multi-persona impersonation"
+    ],
+    "score": 5
+   },
+   {
+    "category": "WhatsApp Hijacking",
+    "paths": [
+     "WhatsApp hijacking Via call forwarding"
+    ],
+    "score": 5
+   },
+   {
+    "category": "WhatsApp Hijacking",
+    "paths": [
+     "WhatsApp Hijacking via SIM Swapping"
+    ],
+    "score": 5
+   },
+   {
+    "category": "Customer Care Fraud",
+    "paths": [
+     "SEO and Toll free number"
+    ],
+    "score": 4
+   },
+   {
+    "category": "Impersonation Fraud",
+    "paths": [
+     "Frauds using Fake High Profiled Identity"
+    ],
+    "score": 4
+   },
+   {
+    "category": "Job Frauds",
+    "paths": [
+     "Taking bankloans using Job Trap"
+    ],
+    "score": 4
+   },
+   {
+    "category": "KYC Frauds",
+    "paths": [
+     "KYC fraud using vishing"
+    ],
+    "score": 4
+   },
+   {
+    "category": "KYC Frauds",
+    "paths": [
+     "KYC fraud using smishing"
+    ],
+    "score": 4
+   },
+   {
+    "category": "Sextortion",
+    "paths": [
+     "Sextortion via exploitation of romance"
+    ],
+    "score": 4
+   },
+   {
+    "category": "Sextortion",
+    "paths": [
+     "Sextortion via morphing"
+    ],
+    "score": 4
+   },
+   {
+    "category": "Sextortion",
+    "paths": [
+     "Sextortion via deepfake technology"
+    ],
+    "score": 4
+   },
+   {
+    "category": "Fake Website Frauds",
+    "paths": [
+     "Hosting a website for goods with pre-booking"
+    ],
+    "score": 4
+   },
+   {
+    "category": "Frauds using SIM Swap",
+    "paths": [
+     "Accessing transactional OTP after SIM Swap"
+    ],
+    "score": 4
+   },
+   {
+    "category": "Gambling and Online Gaming Fraud",
+    "paths": [
+     "Gambling using fake websites"
+    ],
+    "score": 3
+   },
+   {
+    "category": "Job Frauds",
+    "paths": [
+     "Installing stealer malware using LinkedIn"
+    ],
+    "score": 2
+   },
+   {
+    "category": "Loan Scams",
+    "paths": [
+     "Loan fraud via Fake advertisement"
+    ],
+    "score": 2
+   },
+   {
+    "category": "Trading Fraud",
+    "paths": [
+     "Fake trading apps"
+    ],
+    "score": 2
+   },
+   {
+    "category": "Fake Website Frauds",
+    "paths": [
+     "Brand impersonation fraud using fake websites"
+    ],
+    "score": 2
+   },
+   {
+    "category": "Fake Website Frauds",
+    "paths": [
+     "Fake websites offering franchies"
+    ],
+    "score": 2
+   }
+  ]
+ },
+ {
+  "qid": "T17",
+  "status": "ok",
+  "results": [
+   {
+    "category": "GST Frauds",
+    "paths": [
+     "GST fraud using Shell Company"
+    ],
+    "score": null
+   },
+   {
+    "category": "GST Frauds",
+    "paths": [
+     "GST fraud using Shell Company"
+    ],
+    "score": 2
+   }
+  ]
+ },
+ {
+  "qid": "E17",
+  "status": "ok",
+  "results": [
+   {
+    "category": "GST Frauds",
+    "paths": [
+     "GST fraud using Shell Company"
+    ],
+    "score": null
+   },
+   {
+    "category": "Gift Fraud/Custom Frauds",
+    "paths": [
+     "Custom fraud"
+    ],
+    "score": 3
+   },
+   {
+    "category": "Matrimony Fraud",
+    "paths": [
+     "Custom fraud execution"
+    ],
+    "score": 3
+   },
+   {
+    "category": "GST Frauds",
+    "paths": [
+     "GST fraud using Shell Company"
+    ],
+    "score": 3
+   },
+   {
+    "category": "Advertisement Frauds",
+    "paths": [
+     "OLX Fruad (Criminal as a buyer)"
+    ],
+    "score": 2
+   },
+   {
+    "category": "Advertisement Frauds",
+    "paths": [
+     "OLX Fraud (Criminal is the Seller)"
+    ],
+    "score": 2
+   },
+   {
+    "category": "Business Fraud",
+    "paths": [
+     "Business Fraud using impersonation"
+    ],
+    "score": 2
+   }
+  ]
+ },
+ {
+  "qid": "T18",
+  "status": "ok",
+  "results": [
+   {
+    "category": "Exam Fraud",
+    "paths": [
+     "Accessing PC using Remote Access Tools"
+    ],
+    "score": 3
+   }
+  ]
+ },
+ {
+  "qid": "E18",
+  "status": "ok",
+  "results": [
+   {
+    "category": "Fake Website Frauds",
+    "paths": [
+     "Brand impersonation fraud using fake websites"
+    ],
+    "score": null
+   },
+   {
+    "category": "Sextortion",
+    "paths": [
+     "Sextortion using multi-persona impersonation"
+    ],
+    "score": null
+   },
+   {
+    "category": "Business Fraud",
+    "paths": [
+     "Business Fraud using impersonation"
+    ],
+    "score": null
+   },
+   {
+    "category": "Trading Fraud",
+    "paths": [
+     "Fake trading apps"
+    ],
+    "score": 7
+   },
+   {
+    "category": "Investment Fraud",
+    "paths": [
+     "Task fraud"
+    ],
+    "score": 6
+   },
+   {
+    "category": "Gift Fraud/Custom Frauds",
+    "paths": [
+     "Custom fraud"
+    ],
+    "score": 5
+   },
+   {
+    "category": "KYC Frauds",
+    "paths": [
+     "KYC fraud using smishing"
+    ],
+    "score": 5
+   },
+   {
+    "category": "Insurance Fraud",
+    "paths": [
+     "Insurance fraud using vishing"
+    ],
+    "score": 4
+   },
+   {
+    "category": "Matrimony Fraud",
+    "paths": [
+     "Custom fraud execution"
+    ],
+    "score": 4
+   },
+   {
+    "category": "Advertisement Frauds",
+    "paths": [
+     "OLX Fruad (Criminal as a buyer)"
+    ],
+    "score": 3
+   },
+   {
+    "category": "Advertisement Frauds",
+    "paths": [
+     "OLX Fraud (Criminal is the Seller)"
+    ],
+    "score": 3
+   },
+   {
+    "category": "Business Fraud",
+    "paths": [
+     "Business Fraud using impersonation"
+    ],
+    "score": 3
+   },
+   {
+    "category": "Impersonation Fraud",
+    "paths": [
+     "Frauds using Fake High Profiled Identity"
+    ],
+    "score": 3
+   },
+   {
+    "category": "KYC Frauds",
+    "paths": [
+     "KYC fraud using vishing"
+    ],
+    "score": 3
+   },
+   {
+    "category": "Matrimony Fraud",
+    "paths": [
+     "Pig Butchering"
+    ],
+    "score": 3
+   },
+   {
+    "category": "Gambling and Online Gaming Fraud",
+    "paths": [
+     "Gambling using fake websites"
+    ],
+    "score": 3
+   },
+   {
+    "category": "Sextortion",
+    "paths": [
+     "Sextortion via deepfake technology"
+    ],
+    "score": 3
+   },
+   {
+    "category": "WhatsApp Hijacking",
+    "paths": [
+     "WhatsApp hijacking Via call forwarding"
+    ],
+    "score": 3
+   },
+   {
+    "category": "Customer Care Fraud",
+    "paths": [
+     "SEO and Toll free number"
+    ],
+    "score": 2
+   },
+   {
+    "category": "Job Frauds",
+    "paths": [
+     "Installing stealer malware using LinkedIn"
+    ],
+    "score": 2
+   },
+   {
+    "category": "Job Frauds",
+    "paths": [
+     "Taking bankloans using Job Trap"
+    ],
+    "score": 2
+   },
+   {
+    "category": "Sextortion",
+    "paths": [
+     "Sextortion via morphing"
+    ],
+    "score": 2
+   },
+   {
+    "category": "WhatsApp Hijacking",
+    "paths": [
+     "WhatsApp Hijacking via SIM Swapping"
+    ],
+    "score": 2
+   },
+   {
+    "category": "Exam Fraud",
+    "paths": [
+     "Accessing PC using Remote Access Tools"
+    ],
+    "score": 2
+   },
+   {
+    "category": "Fake Website Frauds",
+    "paths": [
+     "Hosting a website for goods with pre-booking"
+    ],
+    "score": 2
+   },
+   {
+    "category": "Fake Website Frauds",
+    "paths": [
+     "Brand impersonation fraud using fake websites"
+    ],
+    "score": 2
+   },
+   {
+    "category": "Fake Website Frauds",
+    "paths": [
+     "Fake websites offering franchies"
+    ],
+    "score": 2
+   },
+   {
+    "category": "Frauds using SIM Swap",
+    "paths": [
+     "Accessing transactional OTP after SIM Swap"
+    ],
+    "score": 2
+   },
+   {
+    "category": "Loan Scams",
+    "paths": [
+     "Loan fraud via Fake advertisement"
+    ],
+    "score": 1
+   },
+   {
+    "category": "Loan Scams",
+    "paths": [
+     "Loan fraud via Fake app"
+    ],
+    "score": 1
+   },
+   {
+    "category": "Sextortion",
+    "paths": [
+     "Sextortion via exploitation of romance"
+    ],
+    "score": 1
+   },
+   {
+    "category": "Sextortion",
+    "paths": [
+     "Sextortion using multi-persona impersonation"
+    ],
+    "score": 1
+   }
+  ]
+ },
+ {
+  "qid": "T19",
+  "status": "ok",
+  "results": [
+   {
+    "category": "Fake Website Frauds",
+    "paths": [
+     "Fake websites offering franchies",
+     "Brand impersonation fraud using fake websites",
+     "Hosting a website for goods with pre-booking"
+    ],
+    "score": null
+   },
+   {
+    "category": "Trading Fraud",
+    "paths": [
+     "Fake trading apps"
+    ],
+    "score": null
+   },
+   {
+    "category": "Sextortion",
+    "paths": [
+     "Sextortion via deepfake technology"
+    ],
+    "score": null
+   },
+   {
+    "category": "Gambling and Online Gaming Fraud",
+    "paths": [
+     "Gambling using fake websites"
+    ],
+    "score": null
+   },
+   {
+    "category": "Loan Scams",
+    "paths": [
+     "Loan fraud via Fake app",
+     "Loan fraud via Fake advertisement"
+    ],
+    "score": null
+   },
+   {
+    "category": "Impersonation Fraud",
+    "paths": [
+     "Frauds using Fake High Profiled Identity"
+    ],
+    "score": null
+   },
+   {
+    "category": "Gambling and Online Gaming Fraud",
+    "paths": [
+     "Gambling using fake websites"
+    ],
+    "score": 13
+   },
+   {
+    "category": "Gift Fraud/Custom Frauds",
+    "paths": [
+     "Custom fraud"
+    ],
+    "score": 12
+   },
+   {
+    "category": "Matrimony Fraud",
+    "paths": [
+     "Custom fraud execution"
+    ],
+    "score": 11
+   },
+   {
+    "category": "Fake Website Frauds",
+    "paths": [
+     "Hosting a website for goods with pre-booking"
+    ],
+    "score": 11
+   },
+   {
+    "category": "Advertisement Frauds",
+    "paths": [
+     "OLX Fraud (Criminal is the Seller)"
+    ],
+    "score": 10
+   },
+   {
+    "category": "Advertisement Frauds",
+    "paths": [
+     "OLX Fruad (Criminal as a buyer)"
+    ],
+    "score": 9
+   },
+   {
+    "category": "Fake Website Frauds",
+    "paths": [
+     "Fake websites offering franchies"
+    ],
+    "score": 9
+   },
+   {
+    "category": "Impersonation Fraud",
+    "paths": [
+     "Frauds using Fake High Profiled Identity"
+    ],
+    "score": 8
+   },
+   {
+    "category": "Investment Fraud",
+    "paths": [
+     "Task fraud"
+    ],
+    "score": 8
+   },
+   {
+    "category": "KYC Frauds",
+    "paths": [
+     "KYC fraud using vishing"
+    ],
+    "score": 8
+   },
+   {
+    "category": "Trading Fraud",
+    "paths": [
+     "Fake trading apps"
+    ],
+    "score": 7
+   },
+   {
+    "category": "Fake Website Frauds",
+    "paths": [
+     "Brand impersonation fraud using fake websites"
+    ],
+    "score": 7
+   },
+   {
+    "category": "Business Fraud",
+    "paths": [
+     "Business Fraud using impersonation"
+    ],
+    "score": 6
+   },
+   {
+    "category": "Customer Care Fraud",
+    "paths": [
+     "SEO and Toll free number"
+    ],
+    "score": 6
+   },
+   {
+    "category": "KYC Frauds",
+    "paths": [
+     "KYC fraud using smishing"
+    ],
+    "score": 6
+   },
+   {
+    "category": "Sextortion",
+    "paths": [
+     "Sextortion via deepfake technology"
+    ],
+    "score": 6
+   },
+   {
+    "category": "Sextortion",
+    "paths": [
+     "Sextortion via morphing"
+    ],
+    "score": 5
+   },
+   {
+    "category": "Insurance Fraud",
+    "paths": [
+     "Insurance fraud using vishing"
+    ],
+    "score": 4
+   },
+   {
+    "category": "Job Frauds",
+    "paths": [
+     "Taking bankloans using Job Trap"
+    ],
+    "score": 4
+   },
+   {
+    "category": "Loan Scams",
+    "paths": [
+     "Loan fraud via Fake advertisement"
+    ],
+    "score": 4
+   },
+   {
+    "category": "Loan Scams",
+    "paths": [
+     "Loan fraud via Fake app"
+    ],
+    "score": 4
+   },
+   {
+    "category": "Matrimony Fraud",
+    "paths": [
+     "Pig Butchering"
+    ],
+    "score": 4
+   },
+   {
+    "category": "WhatsApp Hijacking",
+    "paths": [
+     "WhatsApp hijacking Via call forwarding"
+    ],
+    "score": 4
+   },
+   {
+    "category": "Sextortion",
+    "paths": [
+     "Sextortion using multi-persona impersonation"
+    ],
+    "score": 3
+   },
+   {
+    "category": "Job Frauds",
+    "paths": [
+     "Installing stealer malware using LinkedIn"
+    ],
+    "score": 2
+   },
+   {
+    "category": "Sextortion",
+    "paths": [
+     "Sextortion via exploitation of romance"
+    ],
+    "score": 2
+   },
+   {
+    "category": "GST Frauds",
+    "paths": [
+     "GST fraud using Shell Company"
+    ],
+    "score": 2
+   },
+   {
+    "category": "Fingerprint Cloning",
+    "paths": [
+     "Fingerprint cloning and using of AEPS portal"
+    ],
+    "score": 1
+   },
+   {
+    "category": "Frauds using SIM Swap",
+    "paths": [
+     "Accessing transactional OTP after SIM Swap"
+    ],
+    "score": 1
+   }
+  ]
+ },
+ {
+  "qid": "E19",
+  "status": "ok",
+  "results": [
+   {
+    "category": "Fake Website Frauds",
+    "paths": [
+     "Fake websites offering franchies",
+     "Brand impersonation fraud using fake websites"
+    ],
+    "score": null
+   },
+   {
+    "category": "Trading Fraud",
+    "paths": [
+     "Fake trading apps"
+    ],
+    "score": null
+   },
+   {
+    "category": "Sextortion",
+    "paths": [
+     "Sextortion via deepfake technology"
+    ],
+    "score": null
+   },
+   {
+    "category": "Gambling and Online Gaming Fraud",
+    "paths": [
+     "Gambling using fake websites"
+    ],
+    "score": null
+   },
+   {
+    "category": "Matrimony Fraud",
+    "paths": [
+     "Custom fraud execution"
+    ],
+    "score": null
+   },
+   {
+    "category": "Loan Scams",
+    "paths": [
+     "Loan fraud via Fake app",
+     "Loan fraud via Fake advertisement"
+    ],
+    "score": null
+   },
+   {
+    "category": "Impersonation Fraud",
+    "paths": [
+     "Frauds using Fake High Profiled Identity"
+    ],
+    "score": null
+   },
+   {
+    "category": "Gambling and Online Gaming Fraud",
+    "paths": [
+     "Gambling using fake websites"
+    ],
+    "score": 15
+   },
+   {
+    "category": "Gift Fraud/Custom Frauds",
+    "paths": [
+     "Custom fraud"
+    ],
+    "score": 12
+   },
+   {
+    "category": "Investment Fraud",
+    "paths": [
+     "Task fraud"
+    ],
+    "score": 12
+   },
+   {
+    "category": "Matrimony Fraud",
+    "paths": [
+     "Custom fraud execution"
+    ],
+    "score": 11
+   },
+   {
+    "category": "Fake Website Frauds",
+    "paths": [
+     "Hosting a website for goods with pre-booking"
+    ],
+    "score": 11
+   },
+   {
+    "category": "Advertisement Frauds",
+    "paths": [
+     "OLX Fraud (Criminal is the Seller)"
+    ],
+    "score": 10
+   },
+   {
+    "category": "Advertisement Frauds",
+    "paths": [
+     "OLX Fruad (Criminal as a buyer)"
+    ],
+    "score": 9
+   },
+   {
+    "category": "Trading Fraud",
+    "paths": [
+     "Fake trading apps"
+    ],
+    "score": 9
+   },
+   {
+    "category": "Fake Website Frauds",
+    "paths": [
+     "Fake websites offering franchies"
+    ],
+    "score": 8
+   },
+   {
+    "category": "Business Fraud",
+    "paths": [
+     "Business Fraud using impersonation"
+    ],
+    "score": 6
+   },
+   {
+    "category": "Customer Care Fraud",
+    "paths": [
+     "SEO and Toll free number"
+    ],
+    "score": 6
+   },
+   {
+    "category": "Sextortion",
+    "paths": [
+     "Sextortion via deepfake technology"
+    ],
+    "score": 6
+   },
+   {
+    "category": "Fake Website Frauds",
+    "paths": [
+     "Brand impersonation fraud using fake websites"
+    ],
+    "score": 6
+   },
+   {
+    "category": "Sextortion",
+    "paths": [
+     "Sextortion via morphing"
+    ],
+    "score": 5
+   },
+   {
+    "category": "Impersonation Fraud",
+    "paths": [
+     "Frauds using Fake High Profiled Identity"
+    ],
+    "score": 4
+   },
+   {
+    "category": "Insurance Fraud",
+    "paths": [
+     "Insurance fraud using vishing"
+    ],
+    "score": 4
+   },
+   {
+    "category": "Job Frauds",
+    "paths": [
+     "Taking bankloans using Job Trap"
+    ],
+    "score": 4
+   },
+   {
+    "category": "KYC Frauds",
+    "paths": [
+     "KYC fraud using vishing"
+    ],
+    "score": 4
+   },
+   {
+    "category": "Loan Scams",
+    "paths": [
+     "Loan fraud via Fake advertisement"
+    ],
+    "score": 4
+   },
+   {
+    "category": "Loan Scams",
+    "paths": [
+     "Loan fraud via Fake app"
+    ],
+    "score": 4
+   },
+   {
+    "category": "Matrimony Fraud",
+    "paths": [
+     "Pig Butchering"
+    ],
+    "score": 4
+   },
+   {
+    "category": "WhatsApp Hijacking",
+    "paths": [
+     "WhatsApp hijacking Via call forwarding"
+    ],
+    "score": 4
+   },
+   {
+    "category": "Sextortion",
+    "paths": [
+     "Sextortion using multi-persona impersonation"
+    ],
+    "score": 3
+   },
+   {
+    "category": "Job Frauds",
+    "paths": [
+     "Installing stealer malware using LinkedIn"
+    ],
+    "score": 2
+   },
+   {
+    "category": "KYC Frauds",
+    "paths": [
+     "KYC fraud using smishing"
+    ],
+    "score": 2
+   },
+   {
+    "category": "Sextortion",
+    "paths": [
+     "Sextortion via exploitation of romance"
+    ],
+    "score": 2
+   },
+   {
+    "category": "GST Frauds",
+    "paths": [
+     "GST fraud using Shell Company"
+    ],
+    "score": 2
+   },
+   {
+    "category": "Fingerprint Cloning",
+    "paths": [
+     "Fingerprint cloning and using of AEPS portal"
+    ],
+    "score": 1
+   },
+   {
+    "category": "Frauds using SIM Swap",
+    "paths": [
+     "Accessing transactional OTP after SIM Swap"
+    ],
+    "score": 1
+   }
+  ]
+ },
+ {
+  "qid": "T20",
+  "status": "ok",
+  "results": [
+   {
+    "category": "Frauds using SIM Swap",
+    "paths": [
+     "Accessing transactional OTP after SIM Swap"
+    ],
+    "score": null
+   },
+   {
+    "category": "WhatsApp Hijacking",
+    "paths": [
+     "WhatsApp Hijacking via SIM Swapping"
+    ],
+    "score": null
+   },
+   {
+    "category": "Frauds using SIM Swap",
+    "paths": [
+     "Accessing transactional OTP after SIM Swap"
+    ],
+    "score": 9
+   },
+   {
+    "category": "Advertisement Frauds",
+    "paths": [
+     "OLX Fraud (Criminal is the Seller)"
+    ],
+    "score": 7
+   },
+   {
+    "category": "WhatsApp Hijacking",
+    "paths": [
+     "WhatsApp Hijacking via SIM Swapping"
+    ],
+    "score": 7
+   },
+   {
+    "category": "Advertisement Frauds",
+    "paths": [
+     "OLX Fruad (Criminal as a buyer)"
+    ],
+    "score": 6
+   },
+   {
+    "category": "WhatsApp Hijacking",
+    "paths": [
+     "WhatsApp hijacking Via call forwarding"
+    ],
+    "score": 5
+   },
+   {
+    "category": "Fake Website Frauds",
+    "paths": [
+     "Hosting a website for goods with pre-booking"
+    ],
+    "score": 5
+   },
+   {
+    "category": "Insurance Fraud",
+    "paths": [
+     "Insurance fraud using vishing"
+    ],
+    "score": 4
+   },
+   {
+    "category": "Investment Fraud",
+    "paths": [
+     "Task fraud"
+    ],
+    "score": 4
+   },
+   {
+    "category": "Fake Website Frauds",
+    "paths": [
+     "Brand impersonation fraud using fake websites"
+    ],
+    "score": 4
+   },
+   {
+    "category": "Fake Website Frauds",
+    "paths": [
+     "Fake websites offering franchies"
+    ],
+    "score": 4
+   },
+   {
+    "category": "Business Fraud",
+    "paths": [
+     "Business Fraud using impersonation"
+    ],
+    "score": 3
+   },
+   {
+    "category": "KYC Frauds",
+    "paths": [
+     "KYC fraud using vishing"
+    ],
+    "score": 3
+   },
+   {
+    "category": "Gambling and Online Gaming Fraud",
+    "paths": [
+     "Gambling using fake websites"
+    ],
+    "score": 3
+   },
+   {
+    "category": "Loan Scams",
+    "paths": [
+     "Loan fraud via Fake advertisement"
+    ],
+    "score": 2
+   },
+   {
+    "category": "Loan Scams",
+    "paths": [
+     "Loan fraud via Fake app"
+    ],
+    "score": 2
+   },
+   {
+    "category": "Sextortion",
+    "paths": [
+     "Sextortion via morphing"
+    ],
+    "score": 2
+   },
+   {
+    "category": "Gift Fraud/Custom Frauds",
+    "paths": [
+     "Custom fraud"
+    ],
+    "score": 1
+   },
+   {
+    "category": "Impersonation Fraud",
+    "paths": [
+     "Frauds using Fake High Profiled Identity"
+    ],
+    "score": 1
+   },
+   {
+    "category": "Job Frauds",
+    "paths": [
+     "Taking bankloans using Job Trap"
+    ],
+    "score": 1
+   },
+   {
+    "category": "KYC Frauds",
+    "paths": [
+     "KYC fraud using smishing"
+    ],
+    "score": 1
+   },
+   {
+    "category": "Matrimony Fraud",
+    "paths": [
+     "Custom fraud execution"
+    ],
+    "score": 1
+   },
+   {
+    "category": "Fingerprint Cloning",
+    "paths": [
+     "Fingerprint cloning and using of AEPS portal"
+    ],
+    "score": 1
+   },
+   {
+    "category": "Exam Fraud",
+    "paths": [
+     "Accessing PC using Remote Access Tools"
+    ],
+    "score": 1
+   }
+  ]
+ },
+ {
+  "qid": "E20",
+  "status": "ok",
+  "results": [
+   {
+    "category": "Frauds using SIM Swap",
+    "paths": [
+     "Accessing transactional OTP after SIM Swap"
+    ],
+    "score": 4
+   },
+   {
+    "category": "Advertisement Frauds",
+    "paths": [
+     "OLX Fruad (Criminal as a buyer)"
+    ],
+    "score": 2
+   },
+   {
+    "category": "Advertisement Frauds",
+    "paths": [
+     "OLX Fraud (Criminal is the Seller)"
+    ],
+    "score": 2
+   },
+   {
+    "category": "Business Fraud",
+    "paths": [
+     "Business Fraud using impersonation"
+    ],
+    "score": 2
+   },
+   {
+    "category": "Customer Care Fraud",
+    "paths": [
+     "SEO and Toll free number"
+    ],
+    "score": 2
+   },
+   {
+    "category": "Gift Fraud/Custom Frauds",
+    "paths": [
+     "Custom fraud"
+    ],
+    "score": 2
+   },
+   {
+    "category": "Insurance Fraud",
+    "paths": [
+     "Insurance fraud using vishing"
+    ],
+    "score": 2
+   },
+   {
+    "category": "Investment Fraud",
+    "paths": [
+     "Task fraud"
+    ],
+    "score": 2
+   },
+   {
+    "category": "Job Frauds",
+    "paths": [
+     "Installing stealer malware using LinkedIn"
+    ],
+    "score": 2
+   },
+   {
+    "category": "KYC Frauds",
+    "paths": [
+     "KYC fraud using smishing"
+    ],
+    "score": 2
+   },
+   {
+    "category": "Matrimony Fraud",
+    "paths": [
+     "Pig Butchering"
+    ],
+    "score": 2
+   },
+   {
+    "category": "Matrimony Fraud",
+    "paths": [
+     "Custom fraud execution"
+    ],
+    "score": 2
+   },
+   {
+    "category": "Trading Fraud",
+    "paths": [
+     "Fake trading apps"
+    ],
+    "score": 2
+   },
+   {
+    "category": "WhatsApp Hijacking",
+    "paths": [
+     "WhatsApp hijacking Via call forwarding"
+    ],
+    "score": 2
+   },
+   {
+    "category": "Fake Website Frauds",
+    "paths": [
+     "Hosting a website for goods with pre-booking"
+    ],
+    "score": 2
+   },
+   {
+    "category": "Fake Website Frauds",
+    "paths": [
+     "Brand impersonation fraud using fake websites"
+    ],
+    "score": 2
+   },
+   {
+    "category": "Fake Website Frauds",
+    "paths": [
+     "Fake websites offering franchies"
+    ],
+    "score": 2
+   }
+  ]
+ }
+]

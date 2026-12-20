@@ -1,0 +1,4 @@
+# Hashes of the frozen instrument as run (released as is: redacted complaint text, rule words, labels)
+60418f041fcd938dc0ea674fea6b199c70cbbf804eb9c186643a767397c54345  queries_v1.0.json
+063d67601925ebfca73f348da453eae68ea82b4c5010115a4e97f47249168a79  queries_v1.0_top5.json
+fd90d5d9a89a8a53017040e0f2d8e183f62a2993b40aca8cd5c00600eb4ad424  narratives_from_text.py

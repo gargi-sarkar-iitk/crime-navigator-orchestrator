@@ -1,0 +1,320 @@
+const db = require("../model/index");
+const validationData = db.validationData;
+const crimePaths = db.crimepaths;
+const subTechniques = db.subTechnique;
+const techniques = db.technique;
+const tactics = db.tactics;
+const Typo = require("typo-js");
+const navDummy = require("../model/navigator-data");
+
+const searchItems = async (req, res, next) => {
+  req.validationResult = [];
+  req.searchResults = [];
+  await crimePaths
+    .find({
+      $or: req.body.searchItems.map((keyword) => ({
+        title: {
+          $regex: keyword,
+          $options: "i", // 'i' for case-insensitive search
+        },
+      })),
+    })
+
+    .then((searchResults) => {
+      if (!searchResults.length) {
+        next();
+        return;
+      }
+      searchResults = searchResults.reverse();
+
+      getCrimepathResults(searchResults).then((result) => {
+        getValidationResults(result).then((final) => {
+          if (final) {
+            req.validationResult = final;
+          }
+          next();
+          return;
+        });
+      });
+      return;
+    });
+};
+
+const getCrimepathResults = (searchResults) => {
+  return new Promise((resolve, reject) => {
+    const hashMap = {};
+    searchResults.forEach(async (result) => {
+      if (hashMap[result.uniqueId]) {
+        hashMap[result.uniqueId].push(result);
+      } else {
+        hashMap[result.uniqueId] = [];
+        hashMap[result.uniqueId].push(result);
+      }
+    });
+    resolve(hashMap);
+  });
+};
+
+const getValidationResults = async (hashMap, path) => {
+  return new Promise(async (resolve, reject) => {
+    const finalresult = [];
+    for (let [key, value] of Object.entries(hashMap)) {
+      await validationData.find({ uniqueId: key }).then((data) => {
+        if (!data[0]) {
+          reject(false);
+        }
+
+        finalresult.push({
+          title: data[0].title,
+          desc: data[0].desc,
+          path: value,
+        });
+      });
+    }
+    resolve(finalresult);
+  });
+};
+
+const searchTechnique = (req, res, next) => {
+  techniques
+    .aggregate([
+      {
+        $match: {
+          $or: req.body.searchItems.map((keyword) => ({
+            title: {
+              $regex: keyword,
+              $options: "i", // 'i' for case-insensitive search
+            },
+          })),
+        },
+      },
+      {
+        $group: {
+          _id: "$parentID",
+          techniques: { $push: "$$ROOT" },
+        },
+      },
+    ])
+    .then((results) => {
+      processTechniqueResult(results).then(async (finalResult) => {
+        if (!req.searchResults) {
+          req.searchResults = [];
+        }
+        if (!finalResult.length) {
+          next();
+          return;
+        } else {
+          req.searchResults.push(...finalResult);
+          next();
+          return;
+        }
+      });
+    });
+};
+
+const processTechniqueResult = (results) => {
+  const promises = [];
+  const mappingIDs = [];
+  results.map((result) => {
+    result.techniques.forEach((technique) => {
+      let stnid = [];
+      if (technique.subtechniques) {
+        technique.subtechniques.forEach((subs) => {
+          stnid.push(subs.id);
+        });
+      }
+      mappingIDs.push({
+        tid: technique.id[2] + technique.id[3],
+        tnid: technique.id,
+        stnid,
+      });
+    });
+  });
+  return Promise.all(mappingIDs);
+};
+
+const searchSubTechnique = async (req, res, next) => {
+  await subTechniques
+    .aggregate([
+      {
+        $match: {
+          $or: req.body.searchItems.map((keyword) => ({
+            title: {
+              $regex: keyword,
+              $options: "i", // 'i' for case-insensitive search
+            },
+          })),
+        },
+      },
+      {
+        $group: {
+          _id: "$parentID",
+          subtechniques: { $push: "$$ROOT" },
+        },
+      },
+    ])
+    .then((searchResults) => {
+      processSubtechniqueResult(searchResults).then((data) => {
+        if (!data.length) {
+          if (!req.searchResults.length && !req.validationResult.length) {
+            res.status(200).send({ message: "No result" });
+            return;
+          }
+          compareAgainstValidationData(req.searchResults, res, next, req);
+          return;
+        }
+        processTechniqueResult(data).then(async (finalResult) => {
+          if (!finalResult.length) {
+            next();
+            return;
+          }
+          if (!req.searchResults) {
+            req.searchResults = [];
+          }
+          req.searchResults.push(...finalResult);
+          compareAgainstValidationData(req.searchResults, res, next, req);
+        });
+      });
+    })
+    .catch((err) => {
+      console.log("Error executing MongoDB query:", err);
+      res.status(500).send({ success: false, message: "Search failed" });
+    });
+};
+
+const processSubtechniqueResult = (searchResults) => {
+  const promises = [];
+  searchResults.map(async (searchResult) => {
+    promises.push(
+      new Promise(async (resolve, reject) => {
+        await techniques
+          .findOne({
+            _id: searchResult._id,
+          })
+          .then(async (technique) => {
+            await tactics
+              .findOne({
+                _id: technique.parentID,
+              })
+              .then((tacticResult) => {
+                Object.assign(searchResult, {
+                  title: technique.title,
+                  id: technique.id,
+                  parentID: technique.parentID,
+                });
+                searchResult = {
+                  title: tacticResult.title,
+                  desc: tacticResult.desc,
+                  techniques: [searchResult],
+                };
+                resolve(searchResult);
+              });
+          });
+        //
+      })
+    );
+  });
+  return Promise.all(promises);
+};
+
+const searchSubtechniqeDummy = (req, res) => {
+  res.status(200).send({
+    success: true,
+    ...navDummy,
+  });
+};
+
+const fuzzySearch = (req, res) => {
+  const dictionary = new Typo("en_US");
+  const suggestions = dictionary.suggest(req.params.searchItem);
+
+  res.send({
+    corrected: suggestions,
+  });
+};
+
+const compareAgainstValidationData = (searchedIDs, res, next, req) => {
+  console.log("Search IDs:: ", searchedIDs);
+  crimePaths.find({}).then((paths) => {
+    generateScores(paths, searchedIDs).then((scores) => {
+      scores[0].sort((a, b) => b.score - a.score);
+      console.log("Scores: ", scores);
+      getMatchedValidationData(scores[0]).then((valData) => {
+        console.log(req.validationResult, "VALIDATION RESULT");
+        let finalresult = [];
+        if (!req.validationResult || !req.validationResult.length) {
+          finalresult = [...valData];
+        } else {
+          finalresult = [...req.validationResult, ...valData];
+        }
+        res.status(200).send({
+          success: true,
+          result: finalresult,
+        });
+      });
+    });
+  });
+};
+
+// sigma(pi, Q) of Eq. 1. Q is the *set* of technique identifiers and
+// (technique, sub-technique) pairs matched by the keywords, so a technique
+// found by both Stage 2 and Stage 3 counts once. The released version kept
+// only the score against the first query triple that matched.
+const buildQuerySets = (searchedIDs) => {
+  const QE = new Set();
+  const QP = new Set();
+  searchedIDs.forEach((spath) => {
+    QE.add(spath.tnid);
+    (spath.stnid || []).forEach((s) => QP.add(spath.tnid + "/" + s));
+  });
+  return { QE, QP };
+};
+
+const calcScore = (path, QE, QP) => {
+  let score = 0;
+  path.path.forEach((vpath) => {
+    if (QE.has(vpath.tnid)) {
+      score += 1;
+      (vpath.stnid || []).forEach((s) => {
+        if (QP.has(vpath.tnid + "/" + s)) score += 1;
+      });
+    }
+  });
+  return score;
+};
+
+const generateScores = async (paths, searchedIDs) => {
+  const { QE, QP } = buildQuerySets(searchedIDs);
+  const scores = [];
+  paths.forEach((path) => {
+    const total = calcScore(path, QE, QP);
+    if (total > 0) scores.push({ score: total, id: path._id });
+  });
+  return [scores];
+};
+
+const getMatchedValidationData = (scores) => {
+  const promises = scores.map(async (score) => {
+    const paths = await crimePaths.findOne({ _id: score.id });
+    const result = await validationData.findOne({
+      uniqueId: paths.uniqueId,
+    });
+    const newData = {
+      title: result.title,
+      desc: result.desc,
+      path: [paths],
+      score: score.score,
+    };
+    return newData;
+  });
+
+  return Promise.all(promises);
+};
+
+module.exports = {
+  searchItems,
+  searchTechnique,
+  searchSubTechnique,
+  searchSubtechniqeDummy,
+  fuzzySearch,
+};

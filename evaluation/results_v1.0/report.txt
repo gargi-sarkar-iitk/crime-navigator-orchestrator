@@ -1,0 +1,50 @@
+check: B3-v1.1 (patched JS) and B3-fixed (Python Eq. 1) give identical top-10 rankings on 175/175 queries
+Instrument CN-QS v1.0: 175 queries
+system        type         n   P@1            CI   S@3   MRR   MAP
+B1            title       20  0.65  [0.41, 0.85]  0.70  0.68  0.65
+B1            technique   20  0.15  [0.03, 0.38]  0.25  0.20  0.18
+B1            narrative  135  0.13  [0.08, 0.19]  0.27  0.23  0.22
+B1            all        175  0.19  [0.13, 0.25]  0.31  0.28  0.26
+B2            title       20  0.70  [0.46, 0.88]  0.80  0.75  0.74
+B2            technique   20  0.40  [0.19, 0.64]  0.60  0.56  0.51
+B2            narrative  135  0.15  [0.09, 0.22]  0.31  0.31  0.30
+B2            all        175  0.24  [0.18, 0.31]  0.40  0.38  0.37
+B3-fixed      title       20  0.75  [0.51, 0.91]  0.90  0.82  0.80
+B3-fixed      technique   20  0.40  [0.19, 0.64]  0.60  0.54  0.50
+B3-fixed      narrative  135  0.13  [0.08, 0.20]  0.35  0.31  0.31
+B3-fixed      all        175  0.23  [0.17, 0.30]  0.44  0.39  0.38
+B3-released   title       20  0.55  [0.32, 0.77]  0.65  0.60  0.58
+B3-released   technique   20  0.15  [0.03, 0.38]  0.30  0.26  0.24
+B3-released   narrative  135  0.13  [0.08, 0.19]  0.30  0.28  0.27
+B3-released   all        175  0.18  [0.12, 0.24]  0.34  0.31  0.30
+B3-v1.1       title       20  0.75  [0.51, 0.91]  0.90  0.82  0.80
+B3-v1.1       technique   20  0.40  [0.19, 0.64]  0.60  0.54  0.50
+B3-v1.1       narrative  135  0.13  [0.08, 0.20]  0.35  0.31  0.31
+B3-v1.1       all        175  0.23  [0.17, 0.30]  0.44  0.39  0.38
+BM25-title    title       20  0.85  [0.62, 0.97]  1.00  0.92  0.92
+BM25-title    technique   20  0.80  [0.56, 0.94]  1.00  0.88  0.78
+BM25-title    narrative  135  0.33  [0.25, 0.41]  0.56  0.47  0.46
+BM25-title    all        175  0.44  [0.37, 0.52]  0.66  0.57  0.55
+BM25-full     title       20  0.75  [0.51, 0.91]  0.85  0.82  0.82
+BM25-full     technique   20  0.85  [0.62, 0.97]  0.95  0.91  0.80
+BM25-full     narrative  135  0.24  [0.17, 0.33]  0.43  0.40  0.39
+BM25-full     all        175  0.37  [0.30, 0.45]  0.54  0.50  0.49
+Dense-spacy   title       20  0.20  [0.06, 0.44]  0.35  0.33  0.32
+Dense-spacy   technique   20  0.15  [0.03, 0.38]  0.55  0.37  0.36
+Dense-spacy   narrative  135  0.13  [0.08, 0.19]  0.27  0.26  0.25
+Dense-spacy   all        175  0.14  [0.09, 0.20]  0.31  0.28  0.27
+B3-released endpoint outcomes: {'title': {'crashed': 3, 'no_result_message': 3, 'ok': 14}, 'technique': {'crashed': 8, 'no_result_message': 0, 'ok': 12}, 'narrative': {'crashed': 8, 'no_result_message': 1, 'ok': 126}}
+B3-v1.1 vs B1 [narrative]                     dAP=+0.09 [0.07, 0.11] McNemar b/c=1/0 p=1.000
+B3-v1.1 vs B1 [all]                           dAP=+0.12 [0.09, 0.16] McNemar b/c=8/0 p=0.008
+B3-v1.1 vs B2 [narrative]                     dAP=+0.01 [-0.01, 0.02] McNemar b/c=0/2 p=0.500
+B3-v1.1 vs B2 [all]                           dAP=+0.01 [-0.00, 0.03] McNemar b/c=1/2 p=1.000
+B3-v1.1 vs B3-fixed [narrative]               dAP=+0.00 [0.00, 0.00] McNemar b/c=0/0 p=1.000
+B3-v1.1 vs B3-fixed [all]                     dAP=+0.00 [0.00, 0.00] McNemar b/c=0/0 p=1.000
+B3-v1.1 vs B3-released [narrative]            dAP=+0.03 [0.01, 0.05] McNemar b/c=1/0 p=1.000
+B3-v1.1 vs B3-released [all]                  dAP=+0.08 [0.05, 0.12] McNemar b/c=10/0 p=0.002
+B3-v1.1 vs BM25-title [narrative]             dAP=-0.15 [-0.21, -0.09] McNemar b/c=5/31 p=0.000
+B3-v1.1 vs BM25-title [all]                   dAP=-0.16 [-0.21, -0.11] McNemar b/c=8/44 p=0.000
+B3-v1.1 vs BM25-full [narrative]              dAP=-0.09 [-0.15, -0.02] McNemar b/c=10/25 p=0.017
+B3-v1.1 vs BM25-full [all]                    dAP=-0.10 [-0.16, -0.05] McNemar b/c=15/39 p=0.001
+B3-v1.1 vs Dense-spacy [narrative]            dAP=+0.06 [-0.01, 0.12] McNemar b/c=13/12 p=1.000
+B3-v1.1 vs Dense-spacy [all]                  dAP=+0.12 [0.05, 0.18] McNemar b/c=31/14 p=0.016

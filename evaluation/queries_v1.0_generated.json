@@ -1,0 +1,492 @@
+{
+ "instrument": "CN-QS",
+ "version": "1.0",
+ "categories": [
+  "Advertisement Frauds",
+  "Business Fraud",
+  "Customer Care Fraud",
+  "Gift Fraud/Custom Frauds",
+  "Impersonation Fraud",
+  "Insurance Fraud",
+  "Investment Fraud",
+  "Job Frauds",
+  "KYC Frauds",
+  "Loan Scams",
+  "Matrimony Fraud",
+  "Gambling and Online Gaming Fraud",
+  "Sextortion",
+  "Trading Fraud",
+  "Fingerprint Cloning",
+  "WhatsApp Hijacking",
+  "GST Frauds",
+  "Exam Fraud",
+  "Fake Website Frauds",
+  "Frauds using SIM Swap"
+ ],
+ "n_paths": 31,
+ "rules": {
+  "title": "content words of category title minus generic fraud/scam words",
+  "technique": "content words (max 4) of the category's least-shared technique title",
+  "narrative": "annotator-written, adjudicated; see ANNOTATION_PROTOCOL.md"
+ },
+ "queries": [
+  {
+   "qid": "T01",
+   "type": "title",
+   "target_category": "Advertisement Frauds",
+   "keywords": [
+    "advertisement"
+   ],
+   "source": "rule:title",
+   "generated_by": "make_queries.py"
+  },
+  {
+   "qid": "E01",
+   "type": "technique",
+   "target_category": "Advertisement Frauds",
+   "keywords": [
+    "bribing",
+    "stores",
+    "collecting",
+    "copies"
+   ],
+   "source": "rule:technique:CN0210",
+   "generated_by": "make_queries.py"
+  },
+  {
+   "qid": "T02",
+   "type": "title",
+   "target_category": "Business Fraud",
+   "keywords": [
+    "business"
+   ],
+   "source": "rule:title",
+   "generated_by": "make_queries.py"
+  },
+  {
+   "qid": "E02",
+   "type": "technique",
+   "target_category": "Business Fraud",
+   "keywords": [
+    "advance",
+    "fee",
+    "seller",
+    "pays"
+   ],
+   "source": "rule:technique:CN0403",
+   "generated_by": "make_queries.py"
+  },
+  {
+   "qid": "T03",
+   "type": "title",
+   "target_category": "Customer Care Fraud",
+   "keywords": [
+    "customer",
+    "care"
+   ],
+   "source": "rule:title",
+   "generated_by": "make_queries.py"
+  },
+  {
+   "qid": "E03",
+   "type": "technique",
+   "target_category": "Customer Care Fraud",
+   "keywords": [
+    "search",
+    "engine",
+    "optimization",
+    "technique"
+   ],
+   "source": "rule:technique:CN0307",
+   "generated_by": "make_queries.py"
+  },
+  {
+   "qid": "T04",
+   "type": "title",
+   "target_category": "Gift Fraud/Custom Frauds",
+   "keywords": [
+    "gift",
+    "custom"
+   ],
+   "source": "rule:title",
+   "generated_by": "make_queries.py"
+  },
+  {
+   "qid": "E04",
+   "type": "technique",
+   "target_category": "Gift Fraud/Custom Frauds",
+   "keywords": [
+    "customs"
+   ],
+   "source": "rule:technique:CN0406",
+   "generated_by": "make_queries.py"
+  },
+  {
+   "qid": "T05",
+   "type": "title",
+   "target_category": "Impersonation Fraud",
+   "keywords": [
+    "impersonation"
+   ],
+   "source": "rule:title",
+   "generated_by": "make_queries.py"
+  },
+  {
+   "qid": "E05",
+   "type": "technique",
+   "target_category": "Impersonation Fraud",
+   "keywords": [
+    "gathering",
+    "victim",
+    "identity",
+    "information"
+   ],
+   "source": "rule:technique:CN0101",
+   "generated_by": "make_queries.py"
+  },
+  {
+   "qid": "T06",
+   "type": "title",
+   "target_category": "Insurance Fraud",
+   "keywords": [
+    "insurance"
+   ],
+   "source": "rule:title",
+   "generated_by": "make_queries.py"
+  },
+  {
+   "qid": "E06",
+   "type": "technique",
+   "target_category": "Insurance Fraud",
+   "keywords": [
+    "collecting",
+    "information",
+    "corrupting",
+    "insider"
+   ],
+   "source": "rule:technique:CN0106",
+   "generated_by": "make_queries.py"
+  },
+  {
+   "qid": "T07",
+   "type": "title",
+   "target_category": "Investment Fraud",
+   "keywords": [
+    "investment"
+   ],
+   "source": "rule:title",
+   "generated_by": "make_queries.py"
+  },
+  {
+   "qid": "E07",
+   "type": "technique",
+   "target_category": "Investment Fraud",
+   "keywords": [
+    "task",
+    "offer",
+    "jobs",
+    "tasks"
+   ],
+   "source": "rule:technique:CN0310",
+   "generated_by": "make_queries.py"
+  },
+  {
+   "qid": "T08",
+   "type": "title",
+   "target_category": "Job Frauds",
+   "keywords": [
+    "job"
+   ],
+   "source": "rule:title",
+   "generated_by": "make_queries.py"
+  },
+  {
+   "qid": "E08",
+   "type": "technique",
+   "target_category": "Job Frauds",
+   "keywords": [
+    "hijacking",
+    "social",
+    "media",
+    "account"
+   ],
+   "source": "rule:technique:CN0437",
+   "generated_by": "make_queries.py"
+  },
+  {
+   "qid": "T09",
+   "type": "title",
+   "target_category": "KYC Frauds",
+   "keywords": [
+    "kyc"
+   ],
+   "source": "rule:title",
+   "generated_by": "make_queries.py"
+  },
+  {
+   "qid": "E09",
+   "type": "technique",
+   "target_category": "KYC Frauds",
+   "keywords": [
+    "bulk",
+    "sms"
+   ],
+   "source": "rule:technique:CN0209",
+   "generated_by": "make_queries.py"
+  },
+  {
+   "qid": "T10",
+   "type": "title",
+   "target_category": "Loan Scams",
+   "keywords": [
+    "loan"
+   ],
+   "source": "rule:title",
+   "generated_by": "make_queries.py"
+  },
+  {
+   "qid": "E10",
+   "type": "technique",
+   "target_category": "Loan Scams",
+   "keywords": [
+    "apps",
+    "privileged",
+    "unnecessary",
+    "permission"
+   ],
+   "source": "rule:technique:CN0601",
+   "generated_by": "make_queries.py"
+  },
+  {
+   "qid": "T11",
+   "type": "title",
+   "target_category": "Matrimony Fraud",
+   "keywords": [
+    "matrimony"
+   ],
+   "source": "rule:title",
+   "generated_by": "make_queries.py"
+  },
+  {
+   "qid": "E11",
+   "type": "technique",
+   "target_category": "Matrimony Fraud",
+   "keywords": [
+    "esclating",
+    "higher",
+    "crimes",
+    "exploitation"
+   ],
+   "source": "rule:technique:CN0602",
+   "generated_by": "make_queries.py"
+  },
+  {
+   "qid": "T12",
+   "type": "title",
+   "target_category": "Gambling and Online Gaming Fraud",
+   "keywords": [
+    "gambling",
+    "online",
+    "gaming"
+   ],
+   "source": "rule:title",
+   "generated_by": "make_queries.py"
+  },
+  {
+   "qid": "E12",
+   "type": "technique",
+   "target_category": "Gambling and Online Gaming Fraud",
+   "keywords": [
+    "execution",
+    "gambling",
+    "apps"
+   ],
+   "source": "rule:technique:CN0423",
+   "generated_by": "make_queries.py"
+  },
+  {
+   "qid": "T13",
+   "type": "title",
+   "target_category": "Sextortion",
+   "keywords": [
+    "sextortion"
+   ],
+   "source": "rule:title",
+   "generated_by": "make_queries.py"
+  },
+  {
+   "qid": "E13",
+   "type": "technique",
+   "target_category": "Sextortion",
+   "keywords": [
+    "tools",
+    "create",
+    "synthetic",
+    "media"
+   ],
+   "source": "rule:technique:CN0212",
+   "generated_by": "make_queries.py"
+  },
+  {
+   "qid": "T14",
+   "type": "title",
+   "target_category": "Trading Fraud",
+   "keywords": [
+    "trading"
+   ],
+   "source": "rule:title",
+   "generated_by": "make_queries.py"
+  },
+  {
+   "qid": "E14",
+   "type": "technique",
+   "target_category": "Trading Fraud",
+   "keywords": [
+    "initial",
+    "contact",
+    "crypto",
+    "investment"
+   ],
+   "source": "rule:technique:CN0316",
+   "generated_by": "make_queries.py"
+  },
+  {
+   "qid": "T15",
+   "type": "title",
+   "target_category": "Fingerprint Cloning",
+   "keywords": [
+    "fingerprint",
+    "cloning"
+   ],
+   "source": "rule:title",
+   "generated_by": "make_queries.py"
+  },
+  {
+   "qid": "E15",
+   "type": "technique",
+   "target_category": "Fingerprint Cloning",
+   "keywords": [
+    "gathering",
+    "victim",
+    "technical",
+    "information"
+   ],
+   "source": "rule:technique:CN0103",
+   "generated_by": "make_queries.py"
+  },
+  {
+   "qid": "T16",
+   "type": "title",
+   "target_category": "WhatsApp Hijacking",
+   "keywords": [
+    "whatsapp",
+    "hijacking"
+   ],
+   "source": "rule:title",
+   "generated_by": "make_queries.py"
+  },
+  {
+   "qid": "E16",
+   "type": "technique",
+   "target_category": "WhatsApp Hijacking",
+   "keywords": [
+    "criminal",
+    "enables",
+    "two",
+    "step"
+   ],
+   "source": "rule:technique:CN0511",
+   "generated_by": "make_queries.py"
+  },
+  {
+   "qid": "T17",
+   "type": "title",
+   "target_category": "GST Frauds",
+   "keywords": [
+    "gst"
+   ],
+   "source": "rule:title",
+   "generated_by": "make_queries.py"
+  },
+  {
+   "qid": "E17",
+   "type": "technique",
+   "target_category": "GST Frauds",
+   "keywords": [
+    "setting",
+    "shell",
+    "companies"
+   ],
+   "source": "rule:technique:CN0215",
+   "generated_by": "make_queries.py"
+  },
+  {
+   "qid": "T18",
+   "type": "title",
+   "target_category": "Exam Fraud",
+   "keywords": [
+    "exam"
+   ],
+   "source": "rule:title",
+   "generated_by": "make_queries.py"
+  },
+  {
+   "qid": "E18",
+   "type": "technique",
+   "target_category": "Exam Fraud",
+   "keywords": [
+    "person",
+    "initial",
+    "contacts"
+   ],
+   "source": "rule:technique:CN0315",
+   "generated_by": "make_queries.py"
+  },
+  {
+   "qid": "T19",
+   "type": "title",
+   "target_category": "Fake Website Frauds",
+   "keywords": [
+    "fake",
+    "website"
+   ],
+   "source": "rule:title",
+   "generated_by": "make_queries.py"
+  },
+  {
+   "qid": "E19",
+   "type": "technique",
+   "target_category": "Fake Website Frauds",
+   "keywords": [
+    "fake",
+    "customer",
+    "care",
+    "execution"
+   ],
+   "source": "rule:technique:CN0411",
+   "generated_by": "make_queries.py"
+  },
+  {
+   "qid": "T20",
+   "type": "title",
+   "target_category": "Frauds using SIM Swap",
+   "keywords": [
+    "sim",
+    "swap"
+   ],
+   "source": "rule:title",
+   "generated_by": "make_queries.py"
+  },
+  {
+   "qid": "E20",
+   "type": "technique",
+   "target_category": "Frauds using SIM Swap",
+   "keywords": [
+    "email",
+    "bombing"
+   ],
+   "source": "rule:technique:CN0318",
+   "generated_by": "make_queries.py"
+  }
+ ]
+}

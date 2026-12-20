@@ -1,0 +1,21 @@
+qid,adjudicated_category,narrative,keywords,source,include
+N01,Advertisement Frauds,"I listed my sofa for sale online. A man said he was in the army and sent a QR code so I could receive payment. When I scanned it money was deducted instead.",sofa;sale;army;QR;deducted,claude-pilot,yes
+N02,Business Fraud,"I got a WhatsApp message with my director's photo asking me to buy gift cards urgently for a client and send the codes.",director;gift cards;urgent;client;codes,claude-pilot,yes
+N03,Customer Care Fraud,"I searched Google for the helpline number to get a refund. The person who answered told me to install AnyDesk and then money left my account.",helpline;Google;refund;AnyDesk,claude-pilot,yes
+N04,Gift Fraud/Custom Frauds,"A foreign friend I met online said he sent me a parcel. Then an airport officer called asking for clearance charges before delivery.",parcel;foreign;airport;clearance;charges,claude-pilot,yes
+N05,Impersonation Fraud,"Someone made a Facebook profile with the photo of a senior police officer I know and asked me for money for a medical emergency.",police officer;profile;photo;emergency,claude-pilot,yes
+N06,Insurance Fraud ,"A caller said the bonus on my policy would lapse unless I paid a processing fee today.",policy;bonus;lapse;processing fee,claude-pilot,yes
+N07,Investment Fraud ,"I was paid small amounts for liking YouTube videos, then a Telegram group asked me to deposit money for higher commission.",YouTube;likes;Telegram;deposit;commission,claude-pilot,yes
+N08,Job Frauds,"After an online interview the HR sent an offer letter and asked me to pay a registration fee before joining.",HR;offer letter;registration fee;joining,claude-pilot,yes
+N09,KYC Frauds,"I got an SMS saying my bank account will be blocked today unless I update my PAN. I clicked the link.",account blocked;PAN;update;link,claude-pilot,yes
+N10,Loan Scams,"I took money from an instant app. Now they have my contacts and are sending edited photos to relatives demanding repayment.",instant;contacts;relatives;repayment;photos,claude-pilot,yes
+N11,Matrimony Fraud,"I met a man on Shaadi.com who said he is a doctor in the UK. He said he sent gold for our marriage and I had to pay at the airport.",Shaadi;doctor;UK;marriage;gold,claude-pilot,yes
+N12,Gambling and Online Gaming Fraud,"A cricket betting site showed my winnings growing but would not let me withdraw unless I paid tax first.",betting;cricket;winnings;withdraw,claude-pilot,yes
+N13,Sextortion,"A girl video called me, the call was recorded and now they threaten to send the video to my family.",video call;recorded;threaten;family,claude-pilot,yes
+N14,Trading Fraud,"A WhatsApp group gave stock tips. The app showed big profit on IPO shares but I cannot withdraw.",stock tips;profit;IPO;withdraw,claude-pilot,yes
+N15,Fingerprint Cloning ,"Money was withdrawn from my bank account through Aadhaar although I never shared OTP or went to a bank.",Aadhaar;withdrawn;never shared OTP;bank,claude-pilot,yes
+N16,WhatsApp Hijacking ,"A caller asked me to dial a code. My chat app logged out and my friends received messages asking for money.",dial code;logged out;friends;asking money,claude-pilot,yes
+N17,GST Frauds,"I received a tax notice for a company I never registered. My PAN was used without my knowledge.",tax notice;company;never registered;PAN,claude-pilot,yes
+N18,Exam Fraud,"An agent took money and someone else answered my online exam by controlling my computer from outside.",exam;agent;computer;controlling,claude-pilot,yes
+N19,Fake Website Frauds,"I paid a booking amount on a bike dealership website but no delivery came and the site disappeared.",booking amount;dealership;delivery;bike,claude-pilot,yes
+N20,Frauds using SIM Swap,"My phone suddenly had no signal. The next day money had gone from my net banking.",no signal;phone;net banking;money gone,claude-pilot,yes
