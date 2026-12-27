@@ -1,0 +1,30 @@
+# Runs one release of the CN backend with MongoDB and a stand-in roles service.
+# Usage (from this folder):
+#   CN_SRC=/path/to/crime-navigator-orchestrator JWT_SECRET=<secret> docker compose up --build
+# For v1.0 and v1.1, JWT_SECRET is ignored by the backend (it uses the value in its code);
+# set JWT_SECRET=vin787898123 so the roles stand-in accepts the same tokens.
+services:
+  mongo:
+    image: mongo:6
+    ports: ["27017:27017"]
+  roles:
+    image: node:18-alpine
+    working_dir: /verify
+    volumes: [".:/verify:ro"]
+    environment:
+      JWT_SECRET: ${JWT_SECRET}
+      MOCK_ROLES_PORT: "9100"
+    command: ["node", "mock_roles.js"]
+  backend:
+    build:
+      context: ${CN_SRC}
+      args: { BASE_DIR: /app }
+    ports: ["8082:8082"]
+    environment:
+      DB_HOST: mongo
+      DB_PORT: "27017"
+      DB_NAME: cn
+      PORT: "8082"
+      JWT_SECRET: ${JWT_SECRET}
+      ROLES_BASE_URL: http://roles:9100
+    depends_on: [mongo, roles]
