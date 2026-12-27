@@ -1,0 +1,153 @@
+item_id,coder_a,coder_b,coder_b_unsure,scored
+R001,Impersonation Fraud,None,yes,yes
+R002,None,None,yes,no
+R003,Fingerprint Cloning,Fingerprint Cloning,,yes
+R004,Gambling and Online Gaming Fraud,Gambling and Online Gaming Fraud,,yes
+R005,Sextortion,Sextortion,,yes
+R006,None,None,,no
+R007,Trading Fraud,None,yes,yes
+R008,Fingerprint Cloning,None,,yes
+R009,Job Frauds,Job Frauds,,yes
+R010,Customer Care Fraud,None,yes,yes
+R011,Investment Fraud,Investment Fraud,,yes
+R012,Loan Scams,Loan Scams,,yes
+R013,Impersonation Fraud,None,,yes
+R014,KYC Frauds,KYC Frauds,,yes
+R015,Gift Fraud/Custom Frauds,None,,yes
+R016,Advertisement Frauds,Advertisement Frauds,,yes
+R017,Matrimony Fraud,Sextortion,,yes
+R018,Sextortion,Sextortion,,yes
+R019,Fake Website Frauds,Business Fraud,,yes
+R020,Insurance Fraud,Insurance Fraud,,yes
+R021,Insurance Fraud,Insurance Fraud,,yes
+R022,Fake Website Frauds,None,yes,yes
+R023,None,Business Fraud,,no
+R024,None,None,,no
+R025,Trading Fraud,Trading Fraud,,yes
+R026,Advertisement Frauds,Advertisement Frauds,,yes
+R027,None,None,,no
+R028,Trading Fraud,Trading Fraud,,yes
+R029,Gambling and Online Gaming Fraud,Gambling and Online Gaming Fraud,,yes
+R030,None,None,,no
+R031,Job Frauds,Job Frauds,,yes
+R032,KYC Frauds,KYC Frauds,,yes
+R033,Gift Fraud/Custom Frauds,None,yes,yes
+R034,Trading Fraud,Trading Fraud,,yes
+R035,Fake Website Frauds,Fake Website Frauds,,yes
+R036,Investment Fraud,Investment Fraud,,yes
+R037,Matrimony Fraud,Matrimony Fraud,,yes
+R038,Trading Fraud,Trading Fraud,yes,yes
+R039,None,None,,no
+R040,Impersonation Fraud,Impersonation Fraud,,yes
+R041,Gift Fraud/Custom Frauds,None,,yes
+R042,Impersonation Fraud,Impersonation Fraud,,yes
+R043,Insurance Fraud,Insurance Fraud,,yes
+R044,Impersonation Fraud,Impersonation Fraud,,yes
+R045,Job Frauds,Job Frauds,,yes
+R046,Advertisement Frauds,Advertisement Frauds,,yes
+R047,Gambling and Online Gaming Fraud,None,,yes
+R048,Job Frauds,Job Frauds,,yes
+R049,None,Business Fraud,,no
+R050,Gift Fraud/Custom Frauds,None,,yes
+R051,Loan Scams,Sextortion,,yes
+R052,Job Frauds,Job Frauds,,yes
+R053,Fake Website Frauds,None,yes,yes
+R054,Gift Fraud/Custom Frauds,Gift Fraud/Custom Frauds,,yes
+R055,Gambling and Online Gaming Fraud,Gambling and Online Gaming Fraud,,yes
+R056,Sextortion,Sextortion,,yes
+R057,Investment Fraud,Investment Fraud,,yes
+R058,Impersonation Fraud,Impersonation Fraud,,yes
+R059,Gambling and Online Gaming Fraud,None,yes,yes
+R060,Customer Care Fraud,Fake Website Frauds,,yes
+R061,Gift Fraud/Custom Frauds,None,,yes
+R062,Matrimony Fraud,Matrimony Fraud,,yes
+R063,Impersonation Fraud,Impersonation Fraud,,yes
+R064,Insurance Fraud,Insurance Fraud,yes,yes
+R065,None,None,,no
+R066,None,Business Fraud,,no
+R067,Gift Fraud/Custom Frauds,None,,yes
+R068,Job Frauds,Job Frauds,,yes
+R069,KYC Frauds,KYC Frauds,,yes
+R070,Loan Scams,Loan Scams,,yes
+R071,Impersonation Fraud,Impersonation Fraud,,yes
+R072,Fingerprint Cloning,Fingerprint Cloning,,yes
+R073,Gambling and Online Gaming Fraud,None,,yes
+R074,Advertisement Frauds,Advertisement Frauds,,yes
+R076,Insurance Fraud,Insurance Fraud,,yes
+R077,Trading Fraud,Investment Fraud,yes,yes
+R078,None,None,,no
+R079,Fake Website Frauds,Fake Website Frauds,yes,yes
+R080,WhatsApp Hijacking,WhatsApp Hijacking,,yes
+R081,Fingerprint Cloning,Fingerprint Cloning,,yes
+R082,Customer Care Fraud,Customer Care Fraud,,yes
+R083,Job Frauds,Job Frauds,,yes
+R084,KYC Frauds,KYC Frauds,,yes
+R085,Job Frauds,Job Frauds,,yes
+R086,Sextortion,Sextortion,,yes
+R087,Impersonation Fraud,Impersonation Fraud,,yes
+R088,Impersonation Fraud,Impersonation Fraud,,yes
+R089,Insurance Fraud,Insurance Fraud,,yes
+R090,KYC Frauds,None,yes,yes
+R091,KYC Frauds,KYC Frauds,,yes
+R092,Trading Fraud,Investment Fraud,,yes
+R093,Fake Website Frauds,Business Fraud,yes,yes
+R094,Insurance Fraud,None,,yes
+R095,Advertisement Frauds,Advertisement Frauds,,yes
+R096,Fingerprint Cloning,Fingerprint Cloning,,yes
+R097,Advertisement Frauds,Advertisement Frauds,,yes
+R098,Customer Care Fraud,Customer Care Fraud,,yes
+R099,Digital Arrest,Digital Arrest,,no
+R100,KYC Frauds,KYC Frauds,,yes
+R101,Loan Scams,Loan Scams,,yes
+R102,None,None,,no
+R103,Loan Scams,Loan Scams,,yes
+R104,Advertisement Frauds,Advertisement Frauds,,yes
+R106,None,None,,no
+R107,Fingerprint Cloning,Fingerprint Cloning,,yes
+R108,Gift Fraud/Custom Frauds,None,yes,yes
+R109,Sextortion,None,,yes
+R110,Investment Fraud,Investment Fraud,,yes
+R111,Gambling and Online Gaming Fraud,Gambling and Online Gaming Fraud,,yes
+R112,Investment Fraud,Investment Fraud,,yes
+R113,Sextortion,Sextortion,,yes
+R114,Matrimony Fraud,Matrimony Fraud,,yes
+R115,Customer Care Fraud,None,yes,yes
+R116,Fingerprint Cloning,Fingerprint Cloning,,yes
+R117,Gift Fraud/Custom Frauds,None,,yes
+R118,Matrimony Fraud,Matrimony Fraud,,yes
+R119,Trading Fraud,Trading Fraud,,yes
+R120,Fingerprint Cloning,Fingerprint Cloning,,yes
+R121,Investment Fraud,Trading Fraud,,yes
+R122,Gift Fraud/Custom Frauds,None,yes,yes
+R123,Gift Fraud/Custom Frauds,None,,yes
+R124,Gambling and Online Gaming Fraud,Gambling and Online Gaming Fraud,,yes
+R125,Impersonation Fraud,None,yes,yes
+R126,Customer Care Fraud,Customer Care Fraud,yes,yes
+R127,Investment Fraud,None,yes,yes
+R128,Sextortion,Sextortion,,yes
+R129,Sextortion,Sextortion,,yes
+R130,Matrimony Fraud,Matrimony Fraud,,yes
+R131,None,None,,no
+R132,Investment Fraud,Investment Fraud,,yes
+R133,Job Frauds,Job Frauds,,yes
+R134,Digital Arrest,Digital Arrest,,no
+R136,Trading Fraud,Trading Fraud,,yes
+R137,Fingerprint Cloning,Fingerprint Cloning,,yes
+R138,Sextortion,Sextortion,,yes
+R139,Trading Fraud,Trading Fraud,,yes
+R140,Advertisement Frauds,None,,yes
+R141,Loan Scams,Loan Scams,,yes
+R142,Loan Scams,Loan Scams,,yes
+R143,KYC Frauds,Fake Website Frauds,yes,yes
+R144,Investment Fraud,Investment Fraud,,yes
+R145,Sextortion,Sextortion,,yes
+R146,KYC Frauds,None,,yes
+R147,Gift Fraud/Custom Frauds,None,,yes
+R148,Advertisement Frauds,Advertisement Frauds,,yes
+R149,Fake Website Frauds,Business Fraud,,yes
+R150,Loan Scams,Loan Scams,,yes
+R151,Trading Fraud,Trading Fraud,,yes
+R152,Gift Fraud/Custom Frauds,Gift Fraud/Custom Frauds,,yes
+R153,Advertisement Frauds,Advertisement Frauds,,yes
+R154,Gambling and Online Gaming Fraud,Gambling and Online Gaming Fraud,,yes
+R155,Digital Arrest,Digital Arrest,,no

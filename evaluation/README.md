@@ -14,6 +14,7 @@ Everything here runs on the two Cybercrime Navigator repositories:
 | `narratives_from_text.py` | Builds the narrative queries from the redacted complaint text by a fixed rule (full text; `--top 5` for the sensitivity run). Complaints labelled NONE or Digital Arrest get include=no |
 | `failure_analysis.py` | Assigns each narrative P@1 failure of the reference pipeline one root cause by fixed rules (Table 12) |
 | `tg/sample.py`, `tg/clean2.py` | Stratified random sample from the TGCSB master data (seed 20261217) and redaction |
+| `labels_two_labellers.csv` | Reference label (first author) and blind second label for all 152 sampled complaints (`scored` = yes for the 135 scored queries); `python3 kappa.py labels_two_labellers.csv` reproduces the agreement reported in Appendix C |
 | `queries_v1.0.json`, `queries_v1.0_top5.json`, `FROZEN_SHA256.txt` | The frozen instrument (175 queries each) and its hashes |
 | `results_v1.0/`, `results_v1.0_top5/` | Outputs of the reported runs |
 | `kappa.py` | Cohen's kappa (bootstrap CI), Krippendorff's alpha, per-label agreement; `--multilabel` for tactic coding |

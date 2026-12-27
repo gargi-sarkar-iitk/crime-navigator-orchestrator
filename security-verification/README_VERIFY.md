@@ -12,6 +12,54 @@ the paper under review:
 You run the same checks on the old release (v1.0) and on the fixed release (v1.2). Each check
 should show **DEFECT** on v1.0 and **FIXED** on v1.2. Allow about an hour.
 
+## Quickest route: GitHub Codespaces (no local install, about one hour)
+
+A Codespace is a Linux machine in the browser with Docker, Node and git already installed.
+Any GitHub account can create one on a public repository (the free monthly allowance is enough).
+
+1. Open https://github.com/gargi-sarkar-iitk/crime-navigator-orchestrator and choose
+   **Code → Codespaces → Create codespace on main**.
+2. In the file panel on the left, right-click → **Upload...** and upload this zip file.
+3. In the terminal at the bottom, run each block below and keep the output.
+
+```bash
+# set up
+cd /workspaces && unzip -o crime-navigator-orchestrator/cn_reverification_kit.zip -d verify
+rm crime-navigator-orchestrator/cn_reverification_kit.zip
+cd crime-navigator-orchestrator && git fetch --tags && npm install --silent
+
+# v1.0: every check except C2 and C8 should show DEFECT
+git checkout -q ea2d9fb
+cd /workspaces/verify && CN_SRC=/workspaces/crime-navigator-orchestrator JWT_SECRET=vin787898123 docker compose up --build -d; sleep 40
+cd /workspaces/crime-navigator-orchestrator
+BASE_URL=http://localhost:8082 JWT_SECRET=vin787898123 MONGO_URL=mongodb://localhost:27017/cn node /workspaces/verify/run_checks.js | tee /workspaces/v10_results.txt
+cd /workspaces/verify && JWT_SECRET=x CN_SRC=x docker compose down -v
+
+# v1.2: every check should show FIXED (C8 OK)
+cd /workspaces/crime-navigator-orchestrator && git checkout -q v1.2 && npm install --silent
+export SECRET=$(openssl rand -base64 48)
+cd /workspaces/verify && CN_SRC=/workspaces/crime-navigator-orchestrator JWT_SECRET=$SECRET docker compose up --build -d; sleep 40
+cd /workspaces/crime-navigator-orchestrator
+BASE_URL=http://localhost:8082 JWT_SECRET=$SECRET MONGO_URL=mongodb://localhost:27017/cn node /workspaces/verify/run_checks.js | tee /workspaces/v12_results.txt
+
+# v1.2 tamper test: delete one audit entry; the chain check should report BROKEN
+cd /workspaces/verify && docker compose exec -T mongo mongosh cn --quiet --eval 'const e=db.auditlogs.find().sort({timestamp:1}).toArray(); print("entries:", e.length); db.auditlogs.deleteOne({_id:e[0]._id});'
+cd /workspaces/crime-navigator-orchestrator && node /workspaces/verify/verify_chain.js mongodb://localhost:27017/cn | tee /workspaces/tamper_result.txt
+
+# v1.2 fail-closed test: with the database stopped, a write should get 503 after about 30 s
+cd /workspaces/verify && docker compose stop mongo
+TOKEN=$(cd /workspaces/crime-navigator-orchestrator && JWT_SECRET=$SECRET node /workspaces/verify/run_checks.js token test-investigator)
+curl -s -m 120 -w "\nHTTP %{http_code}\n" -X POST http://localhost:8082/user/layers/create -H "Content-Type: application/json" -H "x-access-token: $TOKEN" -d '{"name":"t","permission":"OWNER"}' | tee /workspaces/failclosed_result.txt
+JWT_SECRET=x CN_SRC=x docker compose down -v
+
+# print everything to copy into the results form
+cat /workspaces/v10_results.txt /workspaces/v12_results.txt /workspaces/tamper_result.txt /workspaces/failclosed_result.txt
+```
+
+Stop the Codespace afterwards (Code → Codespaces → … → Stop codespace).
+
+## Other route: your own machine
+
 ## What you need
 
 - Docker with Compose, Node.js 18 or later, git.
