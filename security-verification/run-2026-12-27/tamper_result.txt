@@ -1,0 +1,2 @@
+Chain BROKEN:
+- 1 entries are not reachable from the start of the chain (an entry was removed or altered)

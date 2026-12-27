@@ -1,0 +1,13 @@
+Target http://localhost:8082
+
+C1   T7  DEFECT  200        Token signed with the published secret (GET /user/checkUser)
+C2   T7  FIXED   401        Unsigned token, alg none (GET /user/checkUser)
+C3   T4  DEFECT  200        Upsert technique, no token
+C4   T4  DEFECT  200        Upsert technique, investigator token (no contributor role)
+C5   T4  DEFECT  200        Upsert technique, published-secret token for an admin
+C6   T4  DEFECT  no answer  POST /appendNavigationData, no token
+C7   T4  DEFECT  200        POST /appendValidationData, no token
+C8   T4  OK      200        Positive control: contributor token is let through
+C9   T3  DEFECT  none       Workspace write leaves an audit entry (no audit collection exists)
+
+DEFECT on v1.0 and FIXED on the fixed release is the expected pattern. Copy these lines into the results form.
