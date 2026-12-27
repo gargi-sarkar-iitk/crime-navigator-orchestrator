@@ -8,7 +8,7 @@ const catchError = (err, res) => {
       .status(401)
       .send({ message: "Unauthorized! Access Token was expired!" });
   }
-  return res.sendStatus(401).send({ message: "Unauthorized!" });
+  return res.status(401).send({ message: "Unauthorized!" });
 };
 const verifyToken = (req, res, next) => {
   let token = req.headers["x-access-token"];
@@ -16,7 +16,7 @@ const verifyToken = (req, res, next) => {
   if (!token) {
     return res.status(403).send({ message: "No token provided!" });
   }
-  jwt.verify(token, config.secret, (err, decoded) => {
+  jwt.verify(token, config.secret, { algorithms: ["HS256"] }, (err, decoded) => {
     if (err) {
       return catchError(err, res);
     }

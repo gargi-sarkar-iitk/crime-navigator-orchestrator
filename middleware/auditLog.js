@@ -30,18 +30,33 @@ const AuditLog =
 
 const sha256 = (s) => crypto.createHash("sha256").update(s).digest("hex");
 
+// Entries are written one at a time, so each one links to the entry written
+// just before it, also when requests arrive together. The chain head moves only
+// after an entry has been stored.
 let lastHash = null;
+let queue = Promise.resolve();
 const chainHead = async () => {
   if (lastHash) return lastHash;
-  const last = await AuditLog.findOne({}).sort({ timestamp: -1 }).lean();
-  lastHash = last ? last.entryHash : "GENESIS";
-  return lastHash;
+  const last = await AuditLog.findOne({}).sort({ timestamp: -1, _id: -1 }).lean();
+  return last ? last.entryHash : "GENESIS";
+};
+
+const appendEntry = (fields) => {
+  const run = queue.then(async () => {
+    const prevHash = await chainHead();
+    const record = { ...fields, prevHash };
+    record.entryHash = sha256(prevHash + JSON.stringify(record));
+    const doc = await AuditLog.create(record);
+    lastHash = record.entryHash;
+    return doc;
+  });
+  queue = run.catch(() => {});
+  return run;
 };
 
 const auditLog = (action) => async (req, res, next) => {
   try {
-    const prevHash = await chainHead();
-    const record = {
+    const doc = await appendEntry({
       timestamp: new Date(),
       userId: req.userId ? String(req.userId) : "anonymous",
       action,
@@ -49,11 +64,7 @@ const auditLog = (action) => async (req, res, next) => {
       method: req.method,
       path: req.originalUrl,
       deltaHash: sha256(JSON.stringify(req.body || {})),
-      prevHash,
-    };
-    record.entryHash = sha256(prevHash + JSON.stringify(record));
-    lastHash = record.entryHash;
-    const doc = await AuditLog.create(record);
+    });
     res.on("finish", () => {
       // Response status is recorded as a separate field update only once;
       // the hashed fields above are immutable.
